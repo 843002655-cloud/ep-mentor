@@ -9,6 +9,8 @@ export type ExampleLibraryProps = {
   selectedId: string | null;
   initialNodeFilter?: string | null;
   onSelect: (id: string | null) => void;
+  onBack?: () => void;
+  backLabel?: string;
   onAskAI: (exampleId: string) => void;
   onGoNode: (nodeId: string) => void;
 };
@@ -26,6 +28,8 @@ export default function ExampleLibrary({
   selectedId,
   initialNodeFilter,
   onSelect,
+  onBack,
+  backLabel,
   onAskAI,
   onGoNode,
 }: ExampleLibraryProps) {
@@ -58,12 +62,22 @@ export default function ExampleLibrary({
     return (
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <button
-            onClick={() => onSelect(null)}
-            className="text-sm px-3 py-1.5 rounded-lg border border-[#C5D3E0] dark:border-slate-600 text-[#3D5166] dark:text-slate-300 hover:border-[#1B4F8A] dark:hover:border-blue-400"
-          >
-            ← 返回列表
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {onBack && (
+              <button
+                onClick={onBack}
+                className="text-sm px-3 py-1.5 rounded-lg bg-[#1B4F8A] text-white hover:bg-[#154070]"
+              >
+                ← 返回{backLabel ? `：${backLabel}` : "决策地图"}
+              </button>
+            )}
+            <button
+              onClick={() => onSelect(null)}
+              className="text-sm px-3 py-1.5 rounded-lg border border-[#C5D3E0] dark:border-slate-600 text-[#3D5166] dark:text-slate-300 hover:border-[#1B4F8A] dark:hover:border-blue-400"
+            >
+              ← 返回列表
+            </button>
+          </div>
           <span className="text-xs text-[#8FA0B4] dark:text-slate-500">
             {selected.id} · {KIND_LABEL[selected.kind]}
             {!selected.reviewed && " · 待校对"}

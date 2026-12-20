@@ -33,6 +33,7 @@ function Inner() {
   const [nodeId, setNodeId] = useState(sp.get("node") || nodes[0].id);
   const [exId, setExId] = useState<string | null>(sp.get("ex"));
   const [exampleNodeFilter, setExampleNodeFilter] = useState<string | null>(null);
+  const [exampleOrigin, setExampleOrigin] = useState<{ nodeId: string } | null>(null);
   const [askTarget, setAskTarget] = useState<AskTarget | null>(null);
 
   const syncUrl = (next: { tab: Tab; node?: string; ex?: string | null }) => {
@@ -45,7 +46,10 @@ function Inner() {
 
   const switchTab = (t: Tab) => {
     const keepEx = t === "examples" ? exId : null;
-    if (t !== "examples") setExId(null);
+    if (t !== "examples") {
+      setExId(null);
+      setExampleOrigin(null);
+    }
     setTab(t);
     syncUrl({ tab: t, node: nodeId, ex: keepEx });
   };
@@ -65,15 +69,27 @@ function Inner() {
   };
 
   const selectExample = (id: string | null) => {
+    setExampleOrigin(null);
     setExId(id);
     syncUrl({ tab: "examples", node: nodeId, ex: id });
   };
 
   const openExample = (id: string) => {
     setExampleNodeFilter(null);
+    setExampleOrigin({ nodeId });
     setExId(id);
     setTab("examples");
     syncUrl({ tab: "examples", node: nodeId, ex: id });
+  };
+
+  const backToOriginNode = () => {
+    if (!exampleOrigin) return;
+    const targetNode = exampleOrigin.nodeId;
+    setExampleOrigin(null);
+    setExId(null);
+    setNodeId(targetNode);
+    setTab("map");
+    syncUrl({ tab: "map", node: targetNode, ex: null });
   };
 
   const askNode = (id: string) => {
@@ -134,6 +150,12 @@ function Inner() {
             selectedId={exId}
             initialNodeFilter={exampleNodeFilter}
             onSelect={selectExample}
+            onBack={exampleOrigin ? backToOriginNode : undefined}
+            backLabel={
+              exampleOrigin
+                ? `决策地图 · ${nodes.find((n) => n.id === exampleOrigin.nodeId)?.title || exampleOrigin.nodeId}`
+                : undefined
+            }
             onAskAI={askExample}
             onGoNode={goNode}
           />
