@@ -11,6 +11,7 @@ export type SvtNode = {
   title: string;
   parents: string[];
   criteria: string[];
+  howto?: string[];
   advantages: string[];
   limitations: string[];
   refs: string[];
@@ -75,6 +76,7 @@ export function validateNodes(nodes: SvtNode[]): string[] {
       errors.push(`${tag}: parents must be string[]`);
     }
     if (!isNonEmptyStringArray(n.criteria)) errors.push(`${tag}: criteria required`);
+    if (n.howto !== undefined && !isNonEmptyStringArray(n.howto)) errors.push(`${tag}: howto must be non-empty string[]`);
     if (!isNonEmptyStringArray(n.advantages)) errors.push(`${tag}: advantages required`);
     if (!isNonEmptyStringArray(n.limitations)) errors.push(`${tag}: limitations required`);
     if (!isNonEmptyStringArray(n.refs)) errors.push(`${tag}: refs required`);

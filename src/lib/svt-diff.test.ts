@@ -63,6 +63,11 @@ describe("svt-diff validation", () => {
     assert.ok(validateNodes([{ ...node, parents: ["ghost"] }]).length > 0);
     assert.ok(validateNodes([root, root]).length > 0);
   });
+  it("accepts optional howto steps and rejects malformed howto", () => {
+    assert.deepEqual(validateNodes([{ ...root, howto: ["步骤一", "步骤二"] }]), []);
+    assert.ok(validateNodes([{ ...root, howto: ["ok", ""] }]).length > 0);
+    assert.ok(validateNodes([{ ...root, howto: "not-array" as unknown as string[] }]).length > 0);
+  });
 });
 
 describe("svt-diff helpers", () => {

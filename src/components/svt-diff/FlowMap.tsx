@@ -84,8 +84,22 @@ export default function FlowMap({ nodes, examples, currentId, onNavigate, onOpen
           <h2 className="text-lg sm:text-xl font-bold text-[#1A2332] dark:text-slate-100 font-serif">{current.title}</h2>
         </div>
 
+        {current.howto && current.howto.length > 0 && (
+          <div className="mb-5 rounded-xl bg-[#F4F8FC] dark:bg-slate-800 border border-[#D6E4F0] dark:border-slate-700 p-4">
+            <h3 className="text-sm font-semibold text-[#1B4F8A] dark:text-blue-300 mb-2">🛠 怎么做（操作步骤）</h3>
+            <ol className="space-y-1.5">
+              {current.howto.map((t, i) => (
+                <li key={i} className="text-sm text-[#1A2332] dark:text-slate-200 leading-relaxed flex gap-2">
+                  <span className="shrink-0 font-semibold text-[#1B4F8A] dark:text-blue-300">{i + 1}.</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
         <div className="grid md:grid-cols-2 gap-5">
-          <Section title="判据 / 操作" items={current.criteria} icon="🧭" />
+          <Section title={current.howto && current.howto.length > 0 ? "判读标准 / 要点" : "判据 / 操作"} items={current.criteria} icon="🧭" />
           <div className="space-y-5">
             <Section title="优势" items={current.advantages} icon="✅" />
             <Section title="局限 / 失败条件" items={current.limitations} icon="⚠️" />
