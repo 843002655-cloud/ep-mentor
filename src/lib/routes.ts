@@ -29,6 +29,7 @@ export const ROUTES = {
   TERMS: "/terms",
   TOOLS: "/tools",
   AI_CONSULT: "/ai-consult",
+  SVT_DIFF: "/svt-diff",
 
   // ── 子页面（带参数用工厂函数） ──
   CASE_DETAIL: (id: string) => `/cases/${id}`,
@@ -52,6 +53,7 @@ export const ROUTES = {
   API_CASE: (id: string) => `/api/cases/${id}`,
   API_CHAT: "/api/chat",
   API_CHAT_FEEDBACK: "/api/chat/feedback",
+  API_SVT_ASK: "/api/svt-diff/ask",
   API_GENERATE_CASE: "/api/generate-case",
   API_PROGRESS: "/api/progress",
   API_PROGRESS_COMPLETE: "/api/progress/complete",

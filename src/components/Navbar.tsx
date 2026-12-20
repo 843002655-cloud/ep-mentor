@@ -10,6 +10,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 const mainLinks = [
   { href: ROUTES.CASES, label: "病例库", short: "病例" },
+  { href: ROUTES.SVT_DIFF, label: "SVT 鉴别", short: "SVT" },
   { href: ROUTES.QUIZ, label: "知识测验", short: "测验" },
   { href: ROUTES.AI_CONSULT, label: "AI 顾问", short: "顾问" },
   { href: ROUTES.TOOLS, label: "EP 工具", short: "工具" },

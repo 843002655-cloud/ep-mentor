@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import AppLayout from "@/components/AppLayout";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import { usePageTitle } from "@/lib/hooks/usePageTitle";
+import { ROUTES } from "@/lib/routes";
 
 const HeartModel = dynamic(() => import("@/components/HeartModel"), {
   ssr: false,
@@ -163,6 +165,16 @@ export default function ToolsPage() {
 
         {/* 3D Heart Model */}
         <HeartModel className="mb-8" />
+
+        <Link href={ROUTES.SVT_DIFF} className="card mb-8 block hover:border-[#1B4F8A] dark:hover:border-blue-400 transition-colors">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-semibold text-[#1A2332] dark:text-slate-100 font-serif">🫀 室上速鉴别 · 从心电图到导管室</h2>
+              <p className="text-sm text-[#6B7F96] dark:text-slate-400 mt-1">互动决策地图 + 文献病例练习 + AI 问答</p>
+            </div>
+            <span className="text-[#1B4F8A] dark:text-blue-400 text-sm whitespace-nowrap">进入 →</span>
+          </div>
+        </Link>
 
         <div className="grid lg:grid-cols-2 gap-6">
           <div className="card">
