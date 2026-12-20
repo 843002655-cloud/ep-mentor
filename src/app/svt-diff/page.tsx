@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import AppLayout from "@/components/AppLayout";
 import { usePageTitle } from "@/lib/hooks/usePageTitle";
@@ -39,6 +39,18 @@ function Inner() {
   const fromParam = sp.get("from");
   const backNodeId = fromParam && nodes.some((n) => n.id === fromParam) ? fromParam : null;
   const filterParam = sp.get("filter");
+
+  // 浏览器前进/后退（popstate）时 URL 变了但组件状态还在——把状态同步回 URL
+  useEffect(() => {
+    const t = sp.get("tab");
+    if (t === "map" || t === "examples" || t === "practice") {
+      setTab(t);
+      const n = sp.get("node");
+      if (n && nodes.some((x) => x.id === n)) setNodeId(n);
+      setExId(sp.get("ex"));
+      setExampleNodeFilter(sp.get("filter"));
+    }
+  }, [sp]);
 
   const syncUrl = (next: {
     tab: Tab;
