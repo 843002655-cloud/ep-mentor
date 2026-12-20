@@ -52,11 +52,11 @@ describe("svt-diff validation", () => {
     assert.ok(validateExamples([{ ...ex, options: ["A", "B", "C", ""] }], [root, entry, node]).length > 0);
     assert.ok(validateExamples([{ ...ex, answerIndex: 4 }], [root, entry, node]).length > 0);
   });
-  it("rejects duplicate ids, unknown node tags, bad figure src, missing figure for non-background", () => {
+  it("rejects duplicate ids, unknown node tags, bad figure src; allows empty figures", () => {
     assert.ok(validateExamples([ex, ex], [root, entry, node]).length > 0);
     assert.ok(validateExamples([{ ...ex, tags: { nodes: ["nope"], traps: [] } }], [root, entry, node]).length > 0);
     assert.ok(validateExamples([{ ...ex, figures: [{ src: "/img/x.png", label: "F1" }] }], [root, entry, node]).length > 0);
-    assert.ok(validateExamples([{ ...ex, figures: [] }], [root, entry, node]).length > 0);
+    assert.deepEqual(validateExamples([{ ...ex, figures: [] }], [root, entry, node]), []);
     assert.deepEqual(validateExamples([{ ...ex, kind: "background", figures: [] }], [root, entry, node]), []);
   });
   it("rejects nodes with unknown parent, duplicate id, or no root", () => {

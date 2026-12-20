@@ -66,16 +66,18 @@ export default function QuizRunner({ examples, nodes, initialExampleId, onAskAI,
     return m;
   }, [nodes]);
 
+  const pool = useMemo(() => examples.filter((e) => e.kind !== "background"), [examples]);
+
   const wrongExamples = useMemo(
-    () => progress.wrong.map((id) => examples.find((e) => e.id === id)).filter((e): e is SvtExample => !!e),
-    [progress.wrong, examples]
+    () => progress.wrong.map((id) => pool.find((e) => e.id === id)).filter((e): e is SvtExample => !!e),
+    [progress.wrong, pool]
   );
 
   const start = (m: Mode) => {
     let ids: string[];
     if (m === "wrong") ids = wrongExamples.map((e) => e.id);
-    else if (m === "random") ids = shuffle(examples).slice(0, Math.min(10, examples.length)).map((e) => e.id);
-    else ids = examples.map((e) => e.id);
+    else if (m === "random") ids = shuffle(pool).slice(0, Math.min(10, pool.length)).map((e) => e.id);
+    else ids = pool.map((e) => e.id);
     if (ids.length === 0) return;
     setMode(m);
     setQueue(ids);
@@ -114,13 +116,13 @@ export default function QuizRunner({ examples, nodes, initialExampleId, onAskAI,
               onClick={() => start("sequential")}
               className="text-sm px-4 py-2 rounded-lg bg-[#1B4F8A] text-white hover:bg-[#154070]"
             >
-              顺序练习（全部 {examples.length} 题）
+              顺序练习（全部 {pool.length} 题）
             </button>
             <button
               onClick={() => start("random")}
               className="text-sm px-4 py-2 rounded-lg border border-[#1B4F8A] text-[#1B4F8A] dark:border-blue-400 dark:text-blue-400 hover:bg-[#EBF2FA] dark:hover:bg-slate-700"
             >
-              随机 {Math.min(10, examples.length)} 题
+              随机 {Math.min(10, pool.length)} 题
             </button>
             <button
               onClick={() => start("wrong")}

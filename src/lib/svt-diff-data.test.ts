@@ -41,10 +41,12 @@ describe("svt-diff data", () => {
   it("examples.json passes validation", () => {
     assert.deepEqual(validateExamples(examples, nodes), []);
   });
-  it("has exactly 10 examples e001..e010", () => {
+  it("has sequential example ids e001..e224", () => {
+    assert.equal(examples.length, 224);
+    const expected = Array.from({ length: 224 }, (_, i) => `e${String(i + 1).padStart(3, "0")}`);
     assert.deepEqual(
       examples.map((e) => e.id),
-      ["e001", "e002", "e003", "e004", "e005", "e006", "e007", "e008", "e009", "e010"]
+      expected
     );
   });
   it("every figure file exists under public/", () => {

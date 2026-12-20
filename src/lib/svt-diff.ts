@@ -136,7 +136,7 @@ export function validateExamples(examples: SvtExample[], nodes: SvtNode[]): stri
     if (!Array.isArray(e.figures)) {
       errors.push(`${tag}: figures must be an array`);
     } else {
-      if (!isBg && e.figures.length === 0) errors.push(`${tag}: at least one figure required`);
+      // 允许 figures 为空（P1 有极少数文献无可抽取的图），但非空时每张都要合法
       e.figures.forEach((f, k) => {
         if (!f || typeof f !== "object" || !isNonEmptyString(f.src) || !f.src.startsWith("/svt-diff/")) {
           errors.push(`${tag}: figure[${k}] src must start with /svt-diff/`);
