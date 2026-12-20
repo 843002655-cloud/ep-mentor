@@ -1,1 +1,468 @@
-[]
+[
+  {
+    "id": "e001",
+    "kind": "mechanism",
+    "title_zh": "His 旁起搏：刺激-心房间期缩短但 QRS 不变，机制是什么？",
+    "source": {
+      "citation": "Bhargav A, Velayutham R, Selvaraj RJ. Pacing Clin Electrophysiol. 2025;48(7):722-724.",
+      "doi": "10.1111/pace.15212",
+      "files": [
+        "希氏束旁起搏期间刺激-心房间期缩短但 QRS 波群形态无改变。其机制是什么.pdf"
+      ]
+    },
+    "tags": {
+      "nodes": [
+        "lab.para-hisian"
+      ],
+      "traps": [
+        "his-capture-surrogate",
+        "pseudo-ap-response"
+      ]
+    },
+    "figures": [
+      {
+        "src": "/svt-diff/e001/fig1.webp",
+        "label": "Figure 1",
+        "caption_zh": "His 旁起搏：前 2 搏 QRS 宽、可见 His 电位（*）；后 2 搏 His 电位并入起搏钉而消失，但 QRS 未变窄，心房激动顺序不变。"
+      }
+    ],
+    "stem": "50 岁男性，因反复心悸并记录到窄 QRS 心动过速行电生理检查。心室起搏示 VA 传导、心房激动顺序居中。His 旁起搏时逐渐增加起搏输出（10 V → 10.5 V），刺激-心房间期（SA）突然缩短，但 QRS 形态和心房激动顺序都没有改变（图 1）。",
+    "question": "该现象最可能的机制是？",
+    "options": [
+      "存在逆向传导的旁路，属于旁路逆传反应",
+      "高输出直接夺获心房",
+      "房室结逆传：His 已被夺获，但一过性 HV 阻滞使 QRS 不变窄",
+      "快-慢径跳跃伴房室结折返"
+    ],
+    "answerIndex": 2,
+    "explanation": [
+      "His 旁起搏以 QRS 是否变窄作为 His 夺获的替代指标：房室结逆传时，His 夺获后 SA 缩短；旁路逆传时 SA 不变。",
+      "图中前 2 搏 QRS 宽、His 电位清晰（*），为单纯心室肌夺获；后 2 搏 His 电位并入起搏钉、His 消失，提示已直接夺获 His。",
+      "HH 间期骤然缩短可引起一过性 HV 阻滞，使心室仍只被起搏心肌激动，故 QRS 不变窄；此时 SA 仍缩短，易被误判为旁路逆传。",
+      "直接夺获心房可排除：近端 CS 的 SA 为 62 ms，大于直接心房夺获的切点（60 ms）；心房激动顺序也无变化。",
+      "有 His 电位可见时，以 His 电位是否被夺获为准；起搏从高输出改为低输出的方案可避免该现象。"
+    ],
+    "takeaway": "His 旁起搏别只看 QRS 变窄：His 夺获可被一过性 HV 阻滞掩盖，看得见 His 电位时以 His 电位为准。",
+    "reviewed": false
+  },
+  {
+    "id": "e002",
+    "kind": "mechanism",
+    "title_zh": "消融后 His 旁起搏仍呈「旁路样」反应：2:1 His 夺获的假象",
+    "source": {
+      "citation": "Co ML, Ho RT. Heart Rhythm. 2022;19(10):1747-1750.",
+      "doi": "10.1016/j.hrthm.2022.06.010",
+      "files": [
+        "希氏束旁起搏在长 RP 间期心动过速患者中的应用——其机制是什么？.pdf"
+      ]
+    },
+    "tags": {
+      "nodes": [
+        "lab.para-hisian"
+      ],
+      "traps": [
+        "pseudo-ap-response",
+        "2-1-his-capture"
+      ]
+    },
+    "figures": [
+      {
+        "src": "/svt-diff/e002/fig1.webp",
+        "label": "Figure 2",
+        "caption_zh": "消融后 His 旁起搏：上为消融后记录；中为固定 500 ms 起搏下 2:1 His 夺获、HH 间期交替（425/573 ms）；下为 600 ms 起搏——逆传实际经房室结，不再诱发心动过速。"
+      }
+    ],
+    "stem": "29 岁男性，反复长 RP 室上速。基线 AH 86 ms、HV 52 ms，逆传 VA 居中且递减。His 旁起搏可反复诱发临床心动过速（图 1 上）；His 不应期室早终止心动过速伴 VA 阻滞；心室拖带 PPI−TCL=78 ms，诊断为经递减传导旁路的顺向型 AVRT，并消融后间隔三尖瓣环最早心房激动点成功。但消融后逆传 VA 仍在，复查 His 旁起搏见 His/RV 夺获与纯 RV 夺获时 VA 间期几乎相同，似「旁路反应」（图 2）。",
+    "question": "消融后 His 旁起搏显示的「旁路样」反应，最可能的解释是？",
+    "options": [
+      "旁路未消融完全，仍有旁路逆传",
+      "高输出直接夺获心房",
+      "房室结逆传；固定 500 ms 起搏下 2:1 His 夺获使 HH 间期交替（425/573 ms），VA 一短一长相抵消造成假性旁路反应",
+      "旁路前传恢复"
+    ],
+    "answerIndex": 2,
+    "explanation": [
+      "消融前诊断明确：His 旁起搏从纯 RV 夺获转为 His/RV 夺获可诱发心动过速；His 不应期室早终止心动过速伴 VA 阻滞（排除房速/非典型 AVNRT）；PPI−TCL=78 ms 支持顺向型 AVRT；ΔAH=15 ms 不支持结室折返。",
+      "消融后固定 500 ms 心室起搏下呈 2:1 His 夺获，HH 间期交替为 425 ms 与 573 ms。短 HH 后接 His/RV 夺获，房室结不应期被侵占 → 随后的 VA 延长；长 HH 后接纯 RV 夺获，房室结恢复 → VA 缩短。",
+      "在该起搏周长下，His 夺获带来的 VA 缩短与短 HH 造成的 VA 延长几乎正好抵消，使 His/RV 与纯 RV 夺获时 VA 看似相同，模拟旁路反应。",
+      "把起搏周长放慢到 600 ms 后这种抵消被打破，显示逆传实际经房室结，也不再诱发心动过速（图 2 下）。",
+      "因此未追加消融；随访无心律失常发作。"
+    ],
+    "takeaway": "His 旁起搏的假性旁路反应还可以来自 2:1 His 夺获 + HH 交替：换几个起搏周长（尤其更慢的周期）再下结论。",
+    "reviewed": false
+  },
+  {
+    "id": "e003",
+    "kind": "mechanism",
+    "title_zh": "房早刺激后的 A-V-V-A 反应：快-慢型 AVNRT 伴上部共同通路",
+    "source": {
+      "citation": "Yoshimura S, Nakatani Y, Kaseno K, Nakamura K, Naito S. J Arrhythm. 2023;39(6):965-968.",
+      "doi": "10.1002/joa3.12924",
+      "files": [
+        "窄 QRS 心动过速中单个房性期前收缩的 A-V-V-A 反应：机制是什么？.pdf"
+      ]
+    },
+    "tags": {
+      "nodes": [
+        "lab.atrial-extrastimulus"
+      ],
+      "traps": [
+        "avva-not-at-specific",
+        "upper-common-pathway"
+      ]
+    },
+    "figures": [
+      {
+        "src": "/svt-diff/e003/fig1.webp",
+        "label": "Figure 1",
+        "caption_zh": "（A）心房超速起搏停止后 A-V-V-A 反应；（B）心动过速伴 VA 分离；（C）心房期外刺激（联律间期 280 ms）后的 A-V-V-A 反应伴 VA 阻滞。"
+      }
+    ],
+    "stem": "51 岁女性，反复阵发心悸，记录到窄 QRS 心动过速。基线 AH 131 ms、HV 42 ms；心房程序刺激见 AH 曲线两处中断（提示三条前传房室结径路）；心室刺激示长 VA、递减传导。异丙肾下自发出现长 RP 心动过速，心房激动顺序居中；心动过速期间出现 VA 分离（心房周期 615 ms，图 1B）；His 不应期室早不能重置；心室超速起搏不能逆传夺获心房。心动过速中发放房早（联律间期 280 ms）：His 电位被提前 20 ms，随后出现 VA 阻滞，阻滞后 His 延迟 55 ms，呈 A-V-V-A（图 1C）；房早前后两个 HH 间期为 300 ms 与 375 ms（心动过速周长 320 ms）。",
+    "question": "该 A-V-V-A 反应最可能的机制是？",
+    "options": [
+      "交界区异位心动过速（JET）",
+      "房性心动过速",
+      "快-慢型 AVNRT 合并上部共同通路（UCP）阻滞",
+      "经隐匿性结室/结束旁路的顺向型 AVRT"
+    ],
+    "answerIndex": 2,
+    "explanation": [
+      "心动过速可伴 VA 分离持续（图 1B），排除房速与经房室旁路的顺向型 AVRT（心房是环路的必需部分）。",
+      "His 不应期室早不能重置心动过速，使经隐匿性结室/结束旁路的 ORT 可能性低。",
+      "房早刺激可区分 AVNRT 与 JET：JET 时 His 不应期心房刺激不能重置心动过速，而 AVNRT 可以提前或延迟。本例房早提前 His 20 ms，随后 VA 阻滞、His 延迟 55 ms。",
+      "房早前后两个 HH 间期为 300+375=675 ms，大于 2 个心动过速周长（2×320=640 ms），不符合 JET，支持 AVNRT。",
+      "机制：房早经快径前传侵入逆传慢径；慢径逆传因上部共同通路尚在不应期而未能激动心房，但前传仍维持心动过速；上部共同通路恢复后再经慢径逆传，形成 A-V-V-A。"
+    ],
+    "takeaway": "A-V-V-A 不是房速专属：快-慢型 AVNRT 合并上部共同通路时，房早后也可出现 A-V-V-A 伴 VA 阻滞。",
+    "reviewed": false
+  },
+  {
+    "id": "e004",
+    "kind": "mechanism",
+    "title_zh": "His 同步室早的「提前」与「延迟」样反应：伪重置",
+    "source": {
+      "citation": "Korkmaz A, Kara M, Ozeke O, Cay S, Ozcan F, Topaloglu S, Aras D. J Innov Card Rhythm Manag. 2021;12(1):4376-4380.",
+      "doi": "10.19102/icrm.2021.120108",
+      "files": [
+        "窄 QRS 波群心动过速期间对希氏束同步性室性期前收缩的终止、提前和延迟反应：可能的机制是什么.pdf"
+      ]
+    },
+    "tags": {
+      "nodes": [
+        "lab.his-refractory-pvc"
+      ],
+      "traps": [
+        "pseudo-resetting",
+        "cl-alternans"
+      ]
+    },
+    "figures": [
+      {
+        "src": "/svt-diff/e004/fig1.webp",
+        "label": "Figure 4",
+        "caption_zh": "第 1 个 His 不应期室早后心房激动似「延迟」，第 2 个室早后似「提前」，心房激动顺序均不变。"
+      }
+    ],
+    "stem": "27 岁女性，反复窄 QRS 心动过速，最早心房激动位于 His 束区。心动过速可被室早诱发（图 1、2）；腺苷终止时见逆传 P 波后出现 A-H 阻滞（图 2C）；一次自发 His 不应期室早终止心动过速且无心房逆传（图 3），但这一现象不可重复。重复发放 His 不应期室早时，第 1 个室早后心房激动似「延迟」、第 2 个室早后似「提前」，心房激动顺序不变（图 4）；每个室早前后的两个 HH 间期均等于 2 倍心动过速 HH 间期（图 5）。心室超速起搏未能拖带心房，反而使心室与心动过速分离（图 6）。",
+    "question": "对图 4 这两次 His 不应期室早反应最恰当的解释是？",
+    "options": [
+      "第一次为真正延迟、第二次为真正提前——证明旁路参与",
+      "伪重置：心动过速周长交替，两次室早前后的两个 HH 间期均为 2 倍心动过速 HH 间期",
+      "室早能提前或延迟心房，故诊断房速",
+      "心房超速起搏抑制了窦房结"
+    ],
+    "answerIndex": 1,
+    "explanation": [
+      "腺苷终止伴逆传 P 波后 A-H 阻滞，排除房速。",
+      "His 不应期室早终止心动过速且无逆向心房激动，排除房速；这种「无心房逆传」的终止可见于 AVRT 或结室旁路折返，也可为不典型 AVNRT 伴旁观者旁路的偶发现象，且本例不可重复。",
+      "图 4 的「提前/延迟」样反应是假象：室早前后两个 HH 间期各自等于室早前、后基础 HH 间期的 2 倍，是心动过速周长交替造成的伪重置。",
+      "心室超速起搏未拖带心房、反而使心室与心动过速分离，排除 AVRT 或经结室/结束旁路的折返；V-A-H-V 反应也排除房速。",
+      "综合诊断不典型 AVNRT（考虑两条慢径或慢径纵向分离），慢径消融成功。"
+    ],
+    "takeaway": "His 不应期室早的反应必须先看可重复性和周长交替：「提前/延迟」可能只是伪重置。",
+    "reviewed": false
+  },
+  {
+    "id": "e005",
+    "kind": "mechanism",
+    "title_zh": "长 RP 心动过速中 His 不应期室早引起心房「推迟」（postexcitation）",
+    "source": {
+      "citation": "Kakarla S, Abhilash SP, Vijay J, Namboodiri N. J Arrhythm. 2024;40(1):148-149.",
+      "doi": "10.1002/joa3.12958",
+      "files": [
+        "长 RP 心动过速期间对自发和诱发的 His 束不应期室性期前收缩的反应：机制是什么？.pdf"
+      ]
+    },
+    "tags": {
+      "nodes": [
+        "lab.his-refractory-pvc",
+        "ecg.long-rp"
+      ],
+      "traps": [
+        "postexcitation-decremental-ap",
+        "false-negative"
+      ]
+    },
+    "figures": [
+      {
+        "src": "/svt-diff/e005/fig1.webp",
+        "label": "Figure 1",
+        "caption_zh": "长 RP 心动过速对 His 不应期室早及随后自发的导管诱发性室早的反应。"
+      }
+    ],
+    "stem": "43 岁女性，反复心悸，外院记录到窄 QRS 规则心动过速，静脉腺苷 12 mg 无效。基线无预激，AH 70 ms、HV 48 ms；诱发持续性长 RP 心动过速，心房激动顺序居中。右室间隔部超速起搏（短于心动过速周长 20 ms）停止后呈 pseudo-V-A-A-V 且存在 VA linking。心动过速中发放 His 不应期室早（联律间期 272 ms）→ 心房波被推迟（postexcitation）26 ms；随后自发（导管触及）的室早 QRS 更窄、联律间期 302 ms → 心房波推迟 14 ms（图 1）。",
+    "question": "上述现象最可能的机制/诊断是？",
+    "options": [
+      "经逆传慢传导（递减）旁路的顺向型 AVRT——His 不应期室早推迟心房，且联律间期越短推迟越明显",
+      "房性心动过速",
+      "不典型 AVNRT",
+      "经结室/结束旁路的顺向型 AVRT"
+    ],
+    "answerIndex": 0,
+    "explanation": [
+      "心室超速起搏停止后呈 pseudo-V-A-A-V，但伴 VA linking，房速可能性低。",
+      "His 不应期室早后心房激动顺序与心动过速相同，仅被推迟（postexcitation），证明逆传旁路参与且逆传支存在递减传导。",
+      "自发室早联律间期更长（302 ms > 272 ms）时推迟幅度更小（14 ms < 26 ms）——联律间期越短推迟越多，符合递减传导。",
+      "结室/结束旁路可能性低：心动过速时 AH 72 ms（AH <40 ms 更支持经 NF/NV 的折返），且拖带 ΔAH <40 ms。",
+      "在冠状窦口外成功消融该递减传导旁路，术后不能诱发心动过速。"
+    ],
+    "takeaway": "His 不应期室早也可能表现为心房「推迟」而非提前——慢传导（递减）旁路的征象是推迟幅度随联律间期缩短而增大。",
+    "reviewed": false
+  },
+  {
+    "id": "e006",
+    "kind": "mechanism",
+    "title_zh": "诱发时的 V-A-A-V：高位慢径逆传的快-慢型 AVNRT（假性 V-A-A-V）",
+    "source": {
+      "citation": "Kaneko Y, Nakajima T, Tamura S, Hasegawa H, Kobari T, Kurabayashi M. J Cardiovasc Electrophysiol. 2021;32(2):540-544.",
+      "doi": "10.1111/jce.14844",
+      "files": [
+        "V-A-A-V 激动序列随后诱发的长 RP 心动过速：其机制是什么.pdf"
+      ]
+    },
+    "tags": {
+      "nodes": [
+        "lab.vop",
+        "lab.vop-vaav"
+      ],
+      "traps": [
+        "pseudo-vaav"
+      ]
+    },
+    "figures": [
+      {
+        "src": "/svt-diff/e006/fig1.webp",
+        "label": "Figure 1",
+        "caption_zh": "心房+心室同步超速起搏后发放右室心尖期外刺激诱发心动过速：（A）多数联律间期呈 V-A-A-V（A1、A2）；（B）少数呈 V-A-V。"
+      }
+    ],
+    "stem": "76 岁女性，反复长 RP 心动过速，下壁导联 P 波双向。心房期外刺激未诱出双径路前传；基线无恒定 VA 传导。改用高位右房+右室同步超速起搏（S1-S1 430 ms）后加右室期外刺激（S2），反复诱发临床心动过速；诱发时起始 A-V 顺序不固定：12 种联律间期（220–420 ms）为 V-A-A-V（图 1A），2 种为 V-A-V（图 1B）。心动过速时最早心房激动在 His 束区；His 不应期室早不能重置心房周期；ATP 2 mg 以心室波结束终止心动过速。心房 burst 430 ms 诱发时首个心房波与最后一个心房刺激的间期，与 V-A-A-V 中的 A1 相同。",
+    "question": "该 V-A-A-V 与 V-A-V 诱发起始最可能的机制是？",
+    "options": [
+      "起源于房室结附近的房速；V-A-A-V 是 S2 逆传经快径诱发",
+      "经慢传导旁路的顺向型 AVRT",
+      "经结室/结束旁路的折返性心动过速",
+      "高位慢径逆传的快-慢型 AVNRT：最后一个心房 S1 已诱发心动过速，S2 造成低位共同通路阻滞 → 假性 V-A-A-V"
+    ],
+    "answerIndex": 3,
+    "explanation": [
+      "基线无恒定 VA 传导 → 不支持经旁路 AVRT。",
+      "His 不应期心室早搏不能重置心房周期 → 不支持结室/结束旁路折返。",
+      "心动过速过渡区（融合 QRS）心室超速起搏不扰动心房周期 → 排除 AVRT；不同心房部位拖带的 VA linking → 排除房速。",
+      "V-A-A-V 中的 A1 与心房 burst 诱发时首个心房波同前一个心房刺激的间期一致 → A1 来自最后一个心房 S1 诱发的心动过速第一个心房波（不是 S2 逆传）；S2 使低位共同通路处于不应期 → 房室阻滞 → 呈现假性 V-A-A-V。",
+      "V-A-V 则由 S2 经高位慢径逆传夺获心房并诱发心动过速。在无冠窦消融成功后不再诱发。"
+    ],
+    "takeaway": "诱发时的 V-A-A-V 也可能是假性的：先确认每个 A 是逆传 A，还是前一个心房刺激诱发的前传 A。",
+    "reviewed": false
+  },
+  {
+    "id": "e007",
+    "kind": "mechanism",
+    "title_zh": "短 HV 间期的窄 QRS 心动过速：左侧房-束 Mahaim 纤维",
+    "source": {
+      "citation": "Chen H, Wang H, Jin Y, Ehdaie A, Wang X, He L, Chen M. Pacing Clin Electrophysiol. 2025;48(1):63-67.",
+      "doi": "10.1111/pace.15052",
+      "files": [
+        "短 HV 间期的窄 QRS 波心动过速：其机制是什么？.pdf"
+      ]
+    },
+    "tags": {
+      "nodes": [
+        "lab.baseline",
+        "dx.avrt"
+      ],
+      "traps": [
+        "short-hv-tachycardia",
+        "mahaim-fiber"
+      ]
+    },
+    "figures": [
+      {
+        "src": "/svt-diff/e007/fig1.webp",
+        "label": "Figure 1",
+        "caption_zh": "（A）窦律 AH 100 ms、HV 55 ms，诱发心动过速时 HV 22 ms、CS 激动偏心；（B）房性异位心律时 QRS 渐融合、HV 缩短；（C）His 旁起搏呈房室结逆传；（D）心动过速时 His 由近端向远端激动。"
+      }
+    ],
+    "stem": "15 岁男性，阵发室上速药物无效，曾两次按 AVNRT 行慢径消融失败。窦律 AH 100 ms、HV 55 ms；心房程序刺激诱发短 RP 窄 QRS 心动过速（不完全性右束支阻滞+电轴右偏），心动过速时 HV 22 ms，CS 心房激动偏心分布（与基线 VA 一致）。His 不应期房早可提前并重置心动过速，QRS 形态不变、AV 间期延长（图 2A）；CS 与左室拖带均呈隐匿性拖带，PPI−TCL 90 ms。最终在二尖瓣环上部（左前分支附近）记录到旁路电位并消融成功。",
+    "question": "最可能的机制是？",
+    "options": [
+      "经隐匿性房室旁路的顺向型 AVRT",
+      "经左侧房-束（atrio-fascicular）Mahaim 型纤维的逆向型 AVRT，前传 Mahaim、逆传经左前分支-His-房室结",
+      "左前分支起源的分支型室速（FVT）",
+      "典型（慢-快型）AVNRT"
+    ],
+    "answerIndex": 1,
+    "explanation": [
+      "心动过速 HV 22 ms 短于窦律 55 ms → 首先考虑 Mahaim 介导的逆向型 AVRT 或分支型室速（FVT）。",
+      "His 不应期房早能提前并重置心动过速且 QRS 形态不变 → 证明心房参与环路，排除 FVT。",
+      "CS 与左室拖带均呈隐匿性拖带（PPI−TCL 90 ms）→ 左房与左室都在环路内。",
+      "基线 His 旁起搏为房室结逆传反应，且 ATP 下 RV 起搏出现 VA 分离 → 无逆传旁路；与逆向型 Mahaim 通路（前传递减）相符。",
+      "靶点记录到房-束（atrio-fascicular）电位，消融时出现 Mahaim 纤维自动节律（warm-up/cool-down），证实为左侧房-束纤维插入左前分支近端。"
+    ],
+    "takeaway": "窄 QRS 心动过速但心动过速 HV 短于窦律 → 想到 Mahaim 逆向型 AVRT 或 FVT；His 不应期房早能重置 + 隐匿性拖带把两者分开。",
+    "reviewed": false
+  },
+  {
+    "id": "e008",
+    "kind": "mechanism",
+    "title_zh": "长 RP 拖带：PPI 与 SAVA 结果矛盾时用 ΔHA 仲裁",
+    "source": {
+      "citation": "Rhim ES, Hillis MB, Mark GE, Ho RT. J Cardiovasc Electrophysiol. 2008;19(5):559-561.",
+      "doi": "10.1111/j.1540-8167.2008.01100.x",
+      "files": [
+        "长 RP 心动过速拖带期间的 DeltaHA 值：室上性心动过速诊断的另一个有用标准.pdf"
+      ]
+    },
+    "tags": {
+      "nodes": [
+        "lab.entrainment",
+        "ecg.long-rp"
+      ],
+      "traps": [
+        "delta-ha-arbitration",
+        "ppi-false-positive"
+      ]
+    },
+    "figures": [
+      {
+        "src": "/svt-diff/e008/fig1.webp",
+        "label": "Figure 2",
+        "caption_zh": "心室拖带心动过速：SA=339 ms、VA=262 ms、HA（拖带）=277 ms、HA（SVT）=322 ms、PPI=521 ms、TCL=400 ms。"
+      }
+    ],
+    "stem": "39 岁女性，9 个月反复心悸，记录到长 RP 室上速，β 阻滞剂及钙拮抗剂无效。窦律 AH 56 ms、HV 52 ms；逆传居中、递减，纯 His 与 His 旁起搏证实经房室结逆传（图 1）；心房期外刺激示房室结双径路。诱发临床心动过速：TCL 400 ms，VA 262 ms，最早心房激动在冠状窦口。心室拖带（PCL 370 ms）：SA 间期先增加 21 ms 后稳定在 339 ms，停止后呈「AV」反应，PPI 521 ms（PPI−TCL=121 ms；SA−VA=77 ms）。逆传 His 可记录：HA（SVT）=322 ms，HA（拖带）=277 ms（图 2）。",
+    "question": "PPI−TCL=121 ms 与 SA−VA=77 ms 给出相反提示时，最可能的确诊是？",
+    "options": [
+      "不典型 AVNRT",
+      "起源于冠状窦口的房性心动过速",
+      "经逆传慢传导、递减间隔/冠状窦口旁路的顺向型 AVRT；本例 PPI 延长由房室结和旁路的递减传导造成",
+      "交界区自律性心动过速"
+    ],
+    "answerIndex": 2,
+    "explanation": [
+      "停止起搏后呈「AV」反应（V-A-V），排除房速与交界区自律性心动过速。",
+      "PPI−TCL=121 ms 及纯 His/His 旁起搏显示房室结逆传，初看都像不典型 AVNRT。",
+      "但 SA−VA=77 ms（SAVA 标准）指向 AVRT，两条标准结论冲突。",
+      "按原文定义 ΔHA=HA（拖带）−HA（SVT）=−45 ms（277−322）；AVNRT 时 ΔHA 为正值，AVRT 为负值 → 支持 AVRT。（若按 Josephson 的 HAsvt−HApace 定义则为 +45 ms，>+30 ms → 间隔旁路。）",
+      "AVRT 中房室结与旁路的递减传导都会导致拖带后 PPI 假性延长，从而看起来像 AVNRT。",
+      "His 不应期心室早搏提前心房、验证了旁路参与（图 3）；消融冠状窦口内旁路成功。"
+    ],
+    "takeaway": "PPI 与 SAVA 冲突时用 ΔHA 仲裁；窦律下 His 旁/纯 His 起搏只显示房室结逆传，可能掩盖慢传导旁路。",
+    "reviewed": false
+  },
+  {
+    "id": "e009",
+    "kind": "mechanism",
+    "title_zh": "RBBB 下的「假性 orthodromic His 夺获」",
+    "source": {
+      "citation": "Nagashima K, Wakamatsu Y, Okumura Y. J Cardiovasc Electrophysiol. doi:10.1111/jce.14506 (accepted article).",
+      "doi": "10.1111/jce.14506",
+      "files": [
+        "长 RP 心动过速心室起搏期间的希氏束激活：机制是什么？.pdf"
+      ]
+    },
+    "tags": {
+      "nodes": [
+        "lab.vop",
+        "lab.vop-vav"
+      ],
+      "traps": [
+        "pseudo-orthodromic-his-capture",
+        "rbbb-pitfall"
+      ]
+    },
+    "figures": [
+      {
+        "src": "/svt-diff/e009/fig1.webp",
+        "label": "Figure 2",
+        "caption_zh": "右心室拖带时的腔内电图：HB p/HB d 通道的 His 电位呈现与心动过速相同的极性和顺序。"
+      }
+    ],
+    "stem": "61 岁女性，既往心肌炎，行室上速消融。基线为完全性右束支阻滞（RBBB）伴左前分支阻滞，PR 224 ms，无预激；窦律 CL 1090 ms、AH 150 ms、HV 66 ms。诱发持续性心动过速：CL 610–620 ms，VA 345–350 ms，无 AH 延长。His 不应期单个心室期外刺激不能重置心动过速（图 1）。右室拖带：停止后 V-A-V，校正/未校正 PPI−TCL 230/230 ms；但拖带期间 His 束区电位呈与心动过速相似的极性与顺序（图 2）。",
+    "question": "拖带期间所见「与心动过速同极性与顺序的 His 夺获」最可能的解释是？",
+    "options": [
+      "经间隔旁路的顺向型 AVRT——orthodromic His 夺获证明间隔旁路",
+      "房性心动过速",
+      "快-慢型 AVNRT：因存在 RBBB，His 导管记录到的是右束支近端电位，呈「假性 orthodromic His 夺获」",
+      "结室旁路介导的折返性心动过速"
+    ],
+    "answerIndex": 2,
+    "explanation": [
+      "拖带停止后 V-A-V → 排除房速。",
+      "His 不应期室早不能重置、无 V-V-A、PPI−TCL 230 ms（>115/110 ms）→ 提示 AVNRT。",
+      "但拖带时 His 束区电位看似 orthodromic 夺获（同极性、同顺序），通常用来提示间隔旁路、排除 AVNRT，造成矛盾。",
+      "机制：患者有 RBBB，且 His 导管位置无心房电位——导管记录到的是位于阻滞远端之前的右束支电位。右室拖带经左束支逆传进入 AVNRT 环路，同时经未阻滞的右束支近端向远端 orthodromic 传导，形成「假性 orthodromic His 夺获」。",
+      "真性 orthodromic His 夺获须同时满足：① 极性与顺序相似；② 出现于相应起搏周长（pacing CL）下。"
+    ],
+    "takeaway": "合并 RBBB 时 His 导管可能记录到右束支电位——「orthodromic His capture」可造假象，先确认记录到的确实是 His 电位。",
+    "reviewed": false
+  },
+  {
+    "id": "e010",
+    "kind": "mechanism",
+    "title_zh": "His 旁起搏的反常反应：慢径纵向分离",
+    "source": {
+      "citation": "Ho RT, Logue JP. J Cardiovasc Electrophysiol. doi:10.1111/jce.13884 (accepted article).",
+      "doi": "10.1111/jce.13884",
+      "files": [
+        "长 RP 心动过速伴对希氏束旁起搏的反常反应.pdf"
+      ]
+    },
+    "tags": {
+      "nodes": [
+        "lab.para-hisian",
+        "ecg.long-rp"
+      ],
+      "traps": [
+        "paradoxical-response",
+        "sp-longitudinal-dissociation"
+      ]
+    },
+    "figures": [
+      {
+        "src": "/svt-diff/e010/fig1.webp",
+        "label": "Figure 2",
+        "caption_zh": "His 旁起搏（PCL 700 ms）：纯 RV 夺获到 His/RV 夺获转换时 VA 反而延长；标出了 HH 间期。"
+      }
+    ],
+    "stem": "57 岁女性，记录到长 RP 室上速，周长交替（RP 340/280 ms）。基线心电图正常，AH 89 ms、HV 44 ms。心室起搏（PCL 630 ms）逆传最早在冠状窦口旁，递减伴 VA 突然延长（两个不同的 VA 间期家族），心房激动顺序不变（图 1 下）。His 旁起搏（PCL 700 ms）从纯 RV 夺获转为 His/RV 夺获时，VA 间期反而延长（图 2）。差异性右室起搏（PCL 600 ms）：心尖起搏 VA 比基底起搏更短（图 3）。",
+    "question": "His 旁起搏时 VA 反常延长最可能的解释是？",
+    "options": [
+      "旁路逆传（AP 型反应）",
+      "房室结逆传（典型 AV 结反应是缩短）",
+      "房室结双慢径纵向分离：转为 His/RV 夺获使 HH 间期缩短一搏，逆传从慢径转到更慢传导径路；这是一种更慢的慢径而非旁路",
+      "高输出直接夺获心房"
+    ],
+    "answerIndex": 2,
+    "explanation": [
+      "经典 His 旁起搏：房室结反应 VA 缩短，旁路反应 VA 不变；本例 VA 反而延长，属反常反应。",
+      "心室起搏（630 ms）时最早逆传位于冠状窦口旁、心房激动顺序不变而 VA 突然延长（两种 VA 间期）→ 提示慢径纵向分离（或间隔旁路/相邻慢径-旁路），也能解释心动过速周长交替，支持非房速。",
+      "纯 RV 夺获时 His 由心室肌逆传激动（晚于 QRS）；转为直接 His 夺获使 HH 间期缩短一搏（约 620–650 ms），逆传转到更慢的径路，随后该径路对原慢径的隐匿性传导使 VA 维持延长；转回纯 RV 夺获（HH 约 750–780 ms）后恢复原慢径。这种切换不会发生在心肌旁路上。",
+      "差异性右室起搏（PCL 600 ms）时心尖起搏 VA 短于基底起搏 → 该「更慢径路」是更慢的慢径而非旁路。",
+      "诊断：慢径纵向分离所致周长交替的不典型 AVNRT；常规慢径消融消除了两条逆传慢径，症状消失。"
+    ],
+    "takeaway": "His 旁起搏 VA 反常延长不是旁路证据：HH 周期缩短可以让逆传在两个慢径之间切换（纵向分离），差异性心室起搏有助鉴别。",
+    "reviewed": false
+  }
+]
