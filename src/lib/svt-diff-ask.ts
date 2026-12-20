@@ -92,9 +92,12 @@ function describeNode(n: SvtNode): string {
   return [
     "【当前节点】" + n.title,
     "判据：\n" + bullets(n.criteria),
+    ...(n.howto && n.howto.length > 0 ? ["怎么做：\n" + bullets(n.howto)] : []),
+    "易错陷阱：\n" + n.pitfalls.map((p) => `- ${p.text}`).join("\n"),
+    "鉴别诊断：\n" + n.differentials.map((d) => `- 易混：${d.dx}；区分要点：${d.how}`).join("\n"),
     "优势：\n" + bullets(n.advantages),
     "局限：\n" + bullets(n.limitations),
-    "依据：\n" + bullets(n.refs),
+    "依据：\n" + n.refs.map((r) => `- ${r.citation} —— ${r.note}`).join("\n"),
   ].join("\n");
 }
 

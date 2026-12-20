@@ -19,9 +19,11 @@ const node: SvtNode = {
   title: "心室超速起搏",
   parents: ["lab.entry"],
   criteria: ["判据"],
+  pitfalls: [{ text: "陷阱" }],
+  differentials: [{ dx: "易混", how: "区分" }],
   advantages: ["优势"],
   limitations: ["局限"],
-  refs: ["Josephson 7th ed., Ch.7"],
+  refs: [{ citation: "Josephson 7th ed., Ch.7", note: "依据" }],
 };
 const root: SvtNode = { ...node, id: "gate.qrs-width", layer: "gate", parents: [], title: "宽还是窄" };
 const entry: SvtNode = { ...node, id: "lab.entry", parents: ["gate.qrs-width"], title: "进入导管室" };
@@ -67,6 +69,26 @@ describe("svt-diff validation", () => {
     assert.deepEqual(validateNodes([{ ...root, howto: ["步骤一", "步骤二"] }]), []);
     assert.ok(validateNodes([{ ...root, howto: ["ok", ""] }]).length > 0);
     assert.ok(validateNodes([{ ...root, howto: "not-array" as unknown as string[] }]).length > 0);
+  });
+  it("validates pitfalls, differentials and structured refs", () => {
+    const ok = validateNodes([root, entry, node]);
+    assert.deepEqual(ok, []);
+    assert.ok(validateNodes([{ ...node, pitfalls: [] }]).length > 0);
+    assert.ok(validateNodes([{ ...node, pitfalls: [{ text: "" }] }]).length > 0);
+    assert.ok(validateNodes([{ ...node, differentials: [{ dx: "x", how: "" }] }]).length > 0);
+    assert.ok(validateNodes([{ ...node, refs: [{ citation: "c", note: "" }] }]).length > 0);
+    assert.ok(validateNodes([{ ...node, refs: ["old string ref" as unknown as SvtNode["refs"][number]] }]).length > 0);
+  });
+  it("checks pitfall/ref exampleId exists and ref citation matches the example source when examples are given", () => {
+    const n = {
+      ...node,
+      pitfalls: [{ text: "陷阱", exampleIds: ["e001"] }],
+      refs: [{ citation: ex.source.citation, note: "依据", exampleId: "e001" }],
+    };
+    assert.deepEqual(validateNodes([root, entry, n], [ex]), []);
+    assert.ok(validateNodes([root, entry, { ...n, pitfalls: [{ text: "陷阱", exampleIds: ["e999"] }] }], [ex]).length > 0);
+    assert.ok(validateNodes([root, entry, { ...n, refs: [{ citation: "wrong", note: "依据", exampleId: "e001" }] }], [ex]).length > 0);
+    assert.ok(validateNodes([root, entry, { ...n, refs: [{ citation: "c", note: "n", exampleId: "bad" }] }], [ex]).length > 0);
   });
 });
 

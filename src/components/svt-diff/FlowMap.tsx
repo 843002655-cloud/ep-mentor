@@ -107,11 +107,71 @@ export default function FlowMap({ nodes, examples, currentId, onNavigate, onOpen
           </div>
         </div>
 
+        {/* 易错陷阱 */}
+        {current.pitfalls.length > 0 && (
+          <div className="mt-5 rounded-xl bg-[#FFF8EB] dark:bg-amber-950/30 border border-[#F0DFC0] dark:border-amber-900/60 p-4">
+            <h3 className="text-sm font-semibold text-[#8A5A12] dark:text-amber-300 mb-2">🪤 易错陷阱</h3>
+            <ul className="space-y-2">
+              {current.pitfalls.map((p, i) => (
+                <li key={i} className="text-sm text-[#4A3B22] dark:text-slate-200 leading-relaxed flex gap-2">
+                  <span className="text-[#C08A2E] dark:text-amber-500 shrink-0">·</span>
+                  <span>
+                    {p.text}
+                    {p.exampleIds && p.exampleIds.length > 0 && (
+                      <span className="ml-1 inline-flex flex-wrap gap-1 align-middle">
+                        {p.exampleIds.map((id) => (
+                          <button
+                            key={id}
+                            onClick={() => onOpenExample(id)}
+                            title={examples.find((e) => e.id === id)?.title_zh || id}
+                            className="text-xs px-1.5 py-0.5 rounded-md border border-[#E0C48A] dark:border-amber-800 text-[#8A5A12] dark:text-amber-300 hover:bg-[#F8E9C8] dark:hover:bg-amber-900/40 transition-colors"
+                          >
+                            例子 {id} ›
+                          </button>
+                        ))}
+                      </span>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* 鉴别诊断 */}
+        {current.differentials.length > 0 && (
+          <div className="mt-5 rounded-xl bg-[#F4F8FC] dark:bg-slate-800 border border-[#D6E4F0] dark:border-slate-700 p-4">
+            <h3 className="text-sm font-semibold text-[#1B4F8A] dark:text-blue-300 mb-2">🔀 鉴别诊断（易混情况 → 怎么分）</h3>
+            <ul className="space-y-2">
+              {current.differentials.map((d, i) => (
+                <li key={i} className="text-sm text-[#2E4257] dark:text-slate-200 leading-relaxed">
+                  <span className="font-semibold text-[#1A2332] dark:text-slate-100">vs {d.dx}：</span>
+                  <span>{d.how}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <div className="mt-5 pt-4 border-t border-[#E8ECF0] dark:border-slate-700">
           <h3 className="text-sm font-semibold text-[#1A2332] dark:text-slate-100 mb-2">📚 依据</h3>
-          <ul className="space-y-1">
+          <ul className="space-y-2.5">
             {current.refs.map((r, i) => (
-              <li key={i} className="text-xs text-[#6B7F96] dark:text-slate-400">{r}</li>
+              <li key={i} className="text-xs leading-relaxed">
+                <div className="text-[#3D5166] dark:text-slate-300">
+                  {r.citation}
+                  {r.exampleId && (
+                    <button
+                      onClick={() => onOpenExample(r.exampleId as string)}
+                      title={examples.find((e) => e.id === r.exampleId)?.title_zh || r.exampleId}
+                      className="ml-1.5 inline-block px-1.5 py-0.5 rounded-md border border-[#C5D3E0] dark:border-slate-600 text-[#1B4F8A] dark:text-blue-400 hover:bg-[#EBF2FA] dark:hover:bg-slate-700 transition-colors"
+                    >
+                      例子 {r.exampleId} ›
+                    </button>
+                  )}
+                </div>
+                <div className="text-[#6B7F96] dark:text-slate-400 mt-0.5">— {r.note}</div>
+              </li>
             ))}
           </ul>
         </div>

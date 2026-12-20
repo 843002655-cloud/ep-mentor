@@ -5,6 +5,28 @@
 
 export type SvtLayer = "gate" | "ecg" | "lab" | "dx";
 
+export type SvtNodePitfall = {
+  text: string;
+  /** 可选的关联例子 id（e001–e999），页面上可直接打开 */
+  exampleIds?: string[];
+};
+
+export type SvtNodeDifferential = {
+  /** 易混诊断/情况 */
+  dx: string;
+  /** 区分要点 */
+  how: string;
+};
+
+export type SvtNodeRef = {
+  /** 完整出处（若 exampleId 存在，须与例子 source.citation 一致） */
+  citation: string;
+  /** 这条依据支持/说明了什么 */
+  note: string;
+  /** 该文献若已在例子库中，可直达例子 */
+  exampleId?: string;
+};
+
 export type SvtNode = {
   id: string;
   layer: SvtLayer;
@@ -12,9 +34,11 @@ export type SvtNode = {
   parents: string[];
   criteria: string[];
   howto?: string[];
+  pitfalls: SvtNodePitfall[];
+  differentials: SvtNodeDifferential[];
   advantages: string[];
   limitations: string[];
-  refs: string[];
+  refs: SvtNodeRef[];
 };
 
 export type SvtExampleKind = "mechanism" | "case" | "review_point" | "background";
@@ -53,10 +77,28 @@ function isNonEmptyStringArray(v: unknown): v is string[] {
   return Array.isArray(v) && v.length > 0 && v.every(isNonEmptyString);
 }
 
-export function validateNodes(nodes: SvtNode[]): string[] {
+export function validateNodes(nodes: SvtNode[], examples?: SvtExample[]): string[] {
   const errors: string[] = [];
   if (!Array.isArray(nodes)) return ["nodes must be an array"];
   const ids = new Set<string>();
+  const exampleById = new Map<string, SvtExample>(
+    Array.isArray(examples) ? examples.map((e) => [e.id, e]) : []
+  );
+  const checkExampleRef = (tag: string, exampleId: unknown, citation?: string) => {
+    if (!isNonEmptyString(exampleId) || !EXAMPLE_ID_RE.test(exampleId)) {
+      errors.push(`${tag}: invalid exampleId`);
+      return;
+    }
+    if (!examples) return;
+    const ex = exampleById.get(exampleId);
+    if (!ex) {
+      errors.push(`${tag}: unknown exampleId ${exampleId}`);
+      return;
+    }
+    if (citation !== undefined && citation !== ex.source.citation) {
+      errors.push(`${tag}: citation does not match ${exampleId} source.citation`);
+    }
+  };
   nodes.forEach((n, i) => {
     const tag = `node[${i}] ${n && typeof n === "object" ? n.id ?? "?" : "?"}`;
     if (!n || typeof n !== "object") {
@@ -77,9 +119,43 @@ export function validateNodes(nodes: SvtNode[]): string[] {
     }
     if (!isNonEmptyStringArray(n.criteria)) errors.push(`${tag}: criteria required`);
     if (n.howto !== undefined && !isNonEmptyStringArray(n.howto)) errors.push(`${tag}: howto must be non-empty string[]`);
+    if (!Array.isArray(n.pitfalls) || n.pitfalls.length === 0) {
+      errors.push(`${tag}: pitfalls required`);
+    } else {
+      n.pitfalls.forEach((p, k) => {
+        const ptag = `${tag} pitfalls[${k}]`;
+        if (!p || typeof p !== "object" || !isNonEmptyString(p.text)) {
+          errors.push(`${ptag}: text required`);
+        }
+        if (p && p.exampleIds !== undefined) {
+          if (!Array.isArray(p.exampleIds)) errors.push(`${ptag}: exampleIds must be array`);
+          else p.exampleIds.forEach((eid) => checkExampleRef(ptag, eid));
+        }
+      });
+    }
+    if (!Array.isArray(n.differentials) || n.differentials.length === 0) {
+      errors.push(`${tag}: differentials required`);
+    } else {
+      n.differentials.forEach((d, k) => {
+        if (!d || typeof d !== "object" || !isNonEmptyString(d.dx) || !isNonEmptyString(d.how)) {
+          errors.push(`${tag} differentials[${k}]: dx and how required`);
+        }
+      });
+    }
     if (!isNonEmptyStringArray(n.advantages)) errors.push(`${tag}: advantages required`);
     if (!isNonEmptyStringArray(n.limitations)) errors.push(`${tag}: limitations required`);
-    if (!isNonEmptyStringArray(n.refs)) errors.push(`${tag}: refs required`);
+    if (!Array.isArray(n.refs) || n.refs.length === 0) {
+      errors.push(`${tag}: refs required`);
+    } else {
+      n.refs.forEach((r, k) => {
+        const rtag = `${tag} refs[${k}]`;
+        if (!r || typeof r !== "object" || !isNonEmptyString(r.citation) || !isNonEmptyString(r.note)) {
+          errors.push(`${rtag}: citation and note required`);
+          return;
+        }
+        if (r.exampleId !== undefined) checkExampleRef(rtag, r.exampleId, r.citation);
+      });
+    }
   });
   for (const n of nodes) {
     if (n && Array.isArray(n.parents)) {

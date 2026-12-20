@@ -15,9 +15,11 @@ const node: SvtNode = {
   title: "心室超速起搏",
   parents: ["lab.entry"],
   criteria: ["V-A-V 提示 AVNRT/AVRT"],
+  pitfalls: [{ text: "别把 pseudo V-A-A-V 当真" }],
+  differentials: [{ dx: "房速", how: "V-A-A-V" }],
   advantages: ["a"],
   limitations: ["l"],
-  refs: ["Josephson 7th ed., Ch.7"],
+  refs: [{ citation: "Josephson 7th ed., Ch.7", note: "定义出处" }],
 };
 const ex: SvtExample = {
   id: "e001",
@@ -64,6 +66,17 @@ describe("svt-diff ask", () => {
     assert.ok(msgs[0].content.includes("题干内容"));
     assert.ok(msgs.some((m) => m.role === "user" && m.content.includes("为什么不是旁路")));
     assert.ok(msgs.some((m) => m.content === "上一个问题"));
+  });
+  it("includes pitfalls, differentials and refs notes in node context", () => {
+    const ctx = resolveAskContext({ scope: "node", nodeId: "lab.vop", question: "q" }, [node], [ex]);
+    assert.equal(ctx.ok, true);
+    const msgs = buildAskMessages({ scope: "node", nodeId: "lab.vop", question: "q" }, ctx.ok ? ctx.ctx : {});
+    const sys = msgs[0].content;
+    assert.ok(sys.includes("易错陷阱"));
+    assert.ok(sys.includes("别把 pseudo V-A-A-V 当真"));
+    assert.ok(sys.includes("鉴别诊断"));
+    assert.ok(sys.includes("房速"));
+    assert.ok(sys.includes("定义出处"));
   });
   it("free-scope system prompt does not assume attached material", () => {
     const msgs = buildAskMessages({ scope: "free", question: "q" }, {});

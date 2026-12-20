@@ -5,20 +5,71 @@
     "title": "第一步：QRS 宽还是窄？",
     "parents": [],
     "criteria": [
-      "心动过速时 QRS 时限 <120 ms 为窄 QRS，≥120 ms 为宽 QRS（以 12 导联同步记录为准）。",
+      "心动过速时 QRS 时限 <120 ms 为窄 QRS，≥120 ms 为宽 QRS；以 12 导联同步记录中最宽导联的测量为准，单导联或非同步记录各导联起始/终末不同步，可差 20–40 ms。",
       "窄 QRS：按「规则 / 不规则」分支；宽 QRS：先回答「这是不是室上速」——室上速伴差传或预激 vs 室性心动过速。",
-      "宽 QRS 不要直接套窄 QRS 流程：差传、预激、室速的鉴别优先级更高。"
+      "宽 QRS 不要直接套窄 QRS 流程：差传、预激、室速的鉴别优先级更高；有结构性心脏病、心梗史或心衰史时，默认按室速处理直到证明不是。",
+      "窄 QRS 也不能绝对排除室性起源：局灶室速中约 3% 可「较窄」（室间隔起源，QRS 约 110–120 ms），有结构性心脏病时仍需警惕。",
+      "先看基线心电图：既往已知束支阻滞、预激图形或起搏心律时，要把心动过速的 QRS 放在基线背景上解释，而不是孤立看那一份描记。",
+      "QRS 宽度只决定入口，不决定机制：同一机制可因差传或预激而变宽，同一宽 QRS 形态也可来自不同机制；宽度本身不能用来「确诊」。"
+    ],
+    "pitfalls": [
+      {
+        "text": "只凭「<120 ms 就是室上速」：少数室间隔/分支型室速 QRS 可较窄，希氏束旁室早/室速的 QRS 也常偏窄，不能机械排除室性起源。",
+        "exampleIds": ["e103", "e126"]
+      },
+      {
+        "text": "用单导联或非同步记录判断宽窄：各导联起始/终末不同步会造成假性窄或假性宽。"
+      },
+      {
+        "text": "把窦律就存在的束支阻滞当成「心动过速伴差传」的证据，或把基线预激图形当成室速。"
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "室上速伴差传",
+        "how": "与既往束支阻滞形态一致或呈典型束支阻滞图形；QRS 起始锐利；房室关系多为 1:1。"
+      },
+      {
+        "dx": "预激相关宽 QRS（逆向型 AVRT / 预激性房扑）",
+        "how": "起始粗钝、形态与窦律预激一致；WPW 患者规则的宽 QRS 心动过速很大一部分其实是房扑经旁路前传。"
+      },
+      {
+        "dx": "室性心动过速（含分支型、束支折返）",
+        "how": "结构性心脏病默认室速；房室分离、夺获/融合波、胸导联同向性；分支型室速 QRS 可相对较窄、HV 可负向。"
+      }
     ],
     "advantages": [
-      "一步分流，避免把宽 QRS 心动过速当窄 QRS 室上速处理。"
+      "一步分流，避免把宽 QRS 心动过速当窄 QRS 室上速处理。",
+      "同时提醒「窄 QRS 不绝对等于室上速」，减少反向漏诊。"
     ],
     "limitations": [
       "QRS 宽度本身不决定机制：同一机制可因差传或预激而变宽。",
-      "需结合基线心电图与 12 导联同步记录，单导联易误判。"
+      "需结合基线心电图与 12 导联同步记录，单导联易误判。",
+      "宽 QRS 的最终定性常需腔内电图（His 记录、HV 间期），见「宽 QRS」节点。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias",
-      "2019 ESC SVT guideline (Brugada J, et al. Eur Heart J. 2020;41(5):655-720)"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "窄/宽 QRS 分流，以及窄 QRS 规则心动过速的三类主要机制（AVNRT ~51%、AVRT ~38%、房速 ~11%）。"
+      },
+      {
+        "citation": "Brugada J, et al. 2019 ESC Guidelines for the management of patients with supraventricular tachycardia. Eur Heart J. 2020;41(5):655-720.",
+        "note": "室上速的定义与初始评估框架。"
+      },
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.8 Preexcitation Syndromes.",
+        "note": "预激相关宽 QRS 心动过速的机制谱。"
+      },
+      {
+        "citation": "Nair A, et al. JACC Asia. 2025;5(2):299-312.",
+        "exampleId": "e103",
+        "note": "希氏束旁室性心律失常 QRS 可较窄，提示「窄 QRS」不能机械排除室性起源。"
+      },
+      {
+        "citation": "Falcon HCS, Chokr MO, Pontes FB, Scanavacca MI. J Interv Card Electrophysiol. 2026. doi:10.1007/s10840-026-02256-3",
+        "exampleId": "e126",
+        "note": "分支型室速：QRS 相对不宽、HV 负向、夺获波不重整节律。"
+      }
     ]
   },
   {
@@ -29,48 +80,198 @@
       "gate.qrs-width"
     ],
     "criteria": [
-      "先按室速排除：有结构性心脏病或既往心梗史时，默认按室速处理。",
-      "支持室上速伴差传的线索：与既往心电图相同的束支阻滞形态、典型束支阻滞图形等（P0 简版，暂不展开）。",
-      "预激相关的宽 QRS 心动过速：警惕逆向型 AVRT 与房扑经旁路前传（Josephson 第 8 章：WPW 的规则宽 QRS 心动过速中很大一部分其实是房扑）。"
+      "先按室速排除：有结构性心脏病、既往心梗/心肌病或心衰史时，默认按室速处理，除非明确证明不是；血流动力学不稳定者直接电复律，不因鉴别拖延。",
+      "支持室上速伴差传的线索：① 与既往窦律心电图的束支阻滞形态一致，或呈典型右束支/左束支阻滞图形；② QRS 起始部锐利（经 His-Purkinje 系统下传的特征）；③ 房室关系 1:1、P 波在 QRS 前后固定出现，且 RP 关系符合心动过速机制；④ 可见典型 AVNRT/AVRT 的体表线索（QRS 末端假性 r'/S 等）且 QRS 形态与基线差传一致。",
+      "支持室速的线索：房室分离、夺获波、融合波（室速最强的体表证据）；胸前导联 QRS 同向性（全正向或全负向、无 RS 波）；RBBB 型时 V1 呈单相 R 或 qR、V6 R/S<1；LBBB 型时 V1/V2 R 波增宽、V1–V2 起始 r 缓慢、V6 呈 QS 或 rS；胸导联 RS 间期 ≥100 ms（Brugada 算法）；aVR 起始 R 波（Vereckei 算法）；DII 导联 R 波峰时间 ≥50 ms（Pava 标准）。",
+      "预激相关的宽 QRS 心动过速：WPW 患者规则的宽 QRS 心动过速中很大一部分其实是房扑经旁路前传（Josephson 第 8 章）；逆向型 AVRT 少见（约 5–10%）；递减传导的 Mahaim/房束旁路在窦律可无 delta 波（静息心电图正常不能排除）；房颤经旁路前传时心室率极快且 QRS 形态多变，属高危。",
+      "宽 QRS 伴「房室分离」或 P 波少于 QRS 也不一定是室速：AVNRT 伴逆传文氏阻滞、双房室结非折返性心动过速（1:2 传导，DAVNNT）都可呈 QRS 多于 P 的假象；宽窄 QRS 心动过速交替且周长差明显时，不要套用库梅尔定律（同一机制伴差传/旁路），警惕两种心律失常并存。",
+      "规范流程：稳定者先做 12 导联（尽量与既往心电图对比）→ 按室速处理 → 若考虑室上速伴差传/预激，则逐条寻找上述线索。",
+      "有 His 束记录时的腔内判读：HV 正常或延长 → 室上速伴差传；HV 缩短 → 预激（旁路前传）；HV 负向或房室分离 → 室速（含分支型室速，其 HV 可呈负向）；束支折返性室速的 HV 不变或延长。"
+    ],
+    "pitfalls": [
+      {
+        "text": "凭 Brugada/Vereckei 等体表算法「倾向室上速」就按差传处理：这些算法对调节束或分支型起源的室速可假阴性；夺获波、融合波、房室分离才是金标准。",
+        "exampleIds": ["e105", "e126"]
+      },
+      {
+        "text": "把「QRS 多于 P 波」直接当室速：AVNRT 逆传文氏阻滞、1:2 房室传导（DAVNNT）都可呈 QRS 多于 P 的假象。",
+        "exampleIds": ["e091", "e168"]
+      },
+      {
+        "text": "忽略 WPW 患者的规则宽 QRS 心动过速可能是房扑经旁路前传，而不是一律诊断逆向型 AVRT；预激性房颤/房扑需按高危处理。"
+      },
+      {
+        "text": "窦律无 delta 波就排除旁路相关宽 QRS：递减传导的 Mahaim/房束旁路静息可无预激，需心房递增起搏才暴露。",
+        "exampleIds": ["e101"]
+      },
+      {
+        "text": "宽窄 QRS 心动过速交替时套用库梅尔定律（宽 QRS 周长比窄 QRS 长 ≥35 ms 提示同一机制伴差传）：周长差更大或房室关系不一致时，可能是室速与室上速并存。",
+        "exampleIds": ["e105"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "室上速伴差传",
+        "how": "既往束支阻滞图形一致、QRS 起始锐利、HV 正常、房室 1:1；房室依赖型对迷走刺激/腺苷可终止（但腺苷也能终止部分室速，终止本身不证明室上速）。"
+      },
+      {
+        "dx": "预激性心动过速（逆向型 AVRT、预激性房扑/房颤）",
+        "how": "QRS 形态与窦律预激一致、起始粗钝；WPW 者规则宽 QRS 先想房扑；房颤经旁路时心室率极快、QRS 多变。"
+      },
+      {
+        "dx": "Mahaim/房束旁路介导的逆向型 AVRT",
+        "how": "窦律可无 delta 波；心房递增起搏出现递减传导的预激样宽 QRS（多呈 LBBB 型）；旁路无逆传。"
+      },
+      {
+        "dx": "室速（含分支型、束支折返）",
+        "how": "房室分离、夺获/融合波、胸导联同向性；分支型室速 QRS 相对较窄、HV 可负向；束支折返 HV 不变或延长、PPI 短。"
+      },
+      {
+        "dx": "AVNRT 伴逆传阻滞 / 双房室结非折返性心动过速（1:2 传导）",
+        "how": "P 波少于 QRS 且 QRS 窄；每个 QRS 前有 His 电位；食管/腔内电图见 1 个 P 后 2 个 QRS；消融慢径有效。"
+      }
     ],
     "advantages": [
-      "把最危险的误判（把室速当室上速）挡在前门。"
+      "把最危险的误判（把室速当室上速）挡在前门。",
+      "同时列出宽 QRS 中支持室上速的线索，避免把所有宽 QRS 一律当室速。"
     ],
     "limitations": [
-      "体表心电图算法对差传 vs 室速都有假阳性/假阴性。",
-      "宽 QRS 最终常需腔内电图（His 记录）定论，P0 不展开。"
+      "体表心电图算法对差传 vs 室速都有假阳性/假阴性，不能单凭算法定论。",
+      "宽 QRS 最终常需腔内电图（His 记录）定论：HV 正常/延长（室上速伴差传）、HV 缩短（预激）、HV 负向或房室分离（室速/分支型室速）、束支折返 HV 不变或延长。",
+      "预激性房颤/房扑的处理优先级高于鉴别本身：不稳定或极快心室率时应立即电复律。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.8 Preexcitation Syndromes",
-      "2019 ESC SVT guideline (Brugada J, et al. Eur Heart J. 2020;41(5):655-720)"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "宽/窄 QRS 分流与室上速三类机制；房室分离不能单一定位房速与 AVNRT。"
+      },
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.8 Preexcitation Syndromes.",
+        "note": "WPW 的规则宽 QRS 心动过速中很大一部分是房扑；逆向型 AVRT 少见；Mahaim 为前向递减传导；H-A 标准区分 AVNRT 伴旁观旁路。"
+      },
+      {
+        "citation": "Brugada P, Brugada J, Mont L, Smeets J, Andries EW. A new approach to the differential diagnosis of a regular tachycardia with a wide QRS complex. Circulation. 1991;83(5):1649-1659. doi:10.1161/01.cir.83.5.1649",
+        "note": "胸导联 RS 间期 ≥100 ms 等经典宽 QRS 鉴别算法。"
+      },
+      {
+        "citation": "Vereckei A, Duray G, Szénási G, Altemose GT, Miller JM. New algorithm using only lead aVR for differential diagnosis of wide QRS complex tachycardia. Heart Rhythm. 2008;5(1):89-98. doi:10.1016/j.hrthm.2007.09.020",
+        "note": "单 aVR 导联算法：aVR 起始 R 波支持室速。"
+      },
+      {
+        "citation": "Pava LF, Perafán P, Badiel M, et al. R-wave peak time at DII: a new criterion for differentiating between wide complex QRS tachycardias. Heart Rhythm. 2010;7(7):922-926. doi:10.1016/j.hrthm.2010.03.001",
+        "note": "DII 导联 R 波峰时间 ≥50 ms 支持室速。"
+      },
+      {
+        "citation": "Brugada J, et al. 2019 ESC Guidelines for the management of patients with supraventricular tachycardia. Eur Heart J. 2020;41(5):655-720.",
+        "note": "宽 QRS 心动过速的初始评估与处理原则。"
+      },
+      {
+        "citation": "He J, Wu Z, Liu Z. Pacing Clin Electrophysiol. 2026;0:1-5. doi:10.1111/pace.70155",
+        "exampleId": "e105",
+        "note": "宽窄 QRS 交替且周长差达 120 ms 时，体表算法假阴性，实为室速与 AVRT 并存。"
+      },
+      {
+        "citation": "Mo J, Jiang X, Zhang S, et al. Front Physiol. 2026;16:1732486.",
+        "exampleId": "e091",
+        "note": "AVNRT 逆传文氏阻滞表现为 QRS 多于 P，模拟室速的房室分离。"
+      }
     ]
   },
   {
     "id": "ecg.narrow-irregular",
-    "layer": "ecg",
+    "layer": "gate",
     "title": "窄 QRS、不规则",
     "parents": [
       "gate.qrs-width"
     ],
     "criteria": [
-      "先分「完全不规则」与「有规律的不规则」：完全不规则 → 房颤；成组或周期性不规则 → 房扑可变传导比、房速伴文氏、多源房速。",
-      "P 波是否可辨认、形态是否单一，是窄 QRS 不规则的核心分水岭。"
+      "先分「完全不规则」与「有规律的不规则」：完全不规则（R-R 绝对不等、无重复模式）→ 房颤（需排除伪差、频发早搏）；有规律的不规则（成组、周期性、文氏现象）→ 房扑可变传导比、房速伴文氏阻滞、多源房速、双房室结非折返性心动过速（DAVNNT）。",
+      "有规律的不规则时先找规律 P 波：每个 P 波后跟 2 个 QRS、第二个 PR 明显延长（1:2 房室传导）→ DAVNNT，不是房颤；成组搏动伴交替性束支阻滞也常是 DAVNNT。",
+      "P 波是否可辨认、形态是否单一，是窄 QRS 不规则的核心分水岭：单一形态 P、P-P 规律而 QRS 不规律 → 房速/房扑伴可变房室传导；无 P 波 → 房颤；≥3 种 P 波形态 → 多源房速。",
+      "心室率约 150 bpm 的「规则」心动过速仍要想到房扑 2:1 传导（另一个 F 波埋在 QRS/T 里）；颈动脉窦按摩或腺苷增加阻滞比例可暴露 F 波。",
+      "不规则窄 QRS 心动过速的完整清单：房颤、房扑可变传导、房速伴文氏阻滞、多源房速、窦速伴频发房早（二/三联律）、DAVNNT、以及房室结双径路相关的其他 1:2 传导。",
+      "「P 波消失」不等于房颤：双径路切换或 PR 突然延长可使 P 波与 T 波融合，先测 PP 间期。"
+    ],
+    "pitfalls": [
+      {
+        "text": "R-R 不齐就诊断房颤：1 个 P 波后跟 2 个 QRS（DAVNNT）伴差传常被误诊为房颤或频发室早；先找规律窦性 P 波与固定 P-P 间期。",
+        "exampleIds": ["e021", "e074"]
+      },
+      {
+        "text": "「P 波消失」就往房颤靠：PR 突然延长/双径路切换使 P 波与 T 波融合；测 PP 间期、换 II/V1 导联。",
+        "exampleIds": ["e150"]
+      },
+      {
+        "text": "心室率约 150 bpm 的规则心动过速忘记房扑 2:1 传导，把一个 F 波当成 T 波。"
+      },
+      {
+        "text": "认为「不规则一定不是折返」：房扑可变传导、房速伴文氏、以及宽 QRS 的 AVNRT 伴逆传文氏都可呈不规则。"
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "心房颤动",
+        "how": "R-R 绝对不齐、无重复模式、无规律 P 波，代之以 f 波；心室率常 <200 bpm（预激伴房颤可极快且宽 QRS，属高危）。"
+      },
+      {
+        "dx": "心房扑动伴可变房室传导",
+        "how": "下壁导联锯齿状 F 波、F-F 间期固定（约 300 bpm）；R-R 常成倍或规律不齐；按压颈动脉窦/腺苷增加阻滞比例暴露 F 波。"
+      },
+      {
+        "dx": "房速伴文氏/可变阻滞",
+        "how": "每个 QRS 前可见形态异常 P 波，P-P 规律；房室阻滞不终止心动过速。"
+      },
+      {
+        "dx": "双房室结非折返性心动过速（1:2 传导，DAVNNT）",
+        "how": "1 个窦性 P 波后跟 2 个 QRS（第二个 PR 明显延长），P-P 规律而 R-R 成组不齐；消融慢径可根治。"
+      },
+      {
+        "dx": "多源性房速",
+        "how": "≥3 种形态 P 波、等电位线清楚、P-P 与 P-R 间期均不等，多见于肺部疾病。"
+      }
     ],
     "advantages": [
-      "床旁即可完成初筛，多数不规则窄 QRS 不需要导管室确诊。"
+      "床旁即可完成初筛，多数不规则窄 QRS 不需要导管室确诊。",
+      "把 DAVNNT、房扑可变传导等「假房颤」从房颤里分出来，避免误处理。"
     ],
     "limitations": [
       "快速心室率时 P 波常被掩盖，体表难以分辨。",
-      "房扑 2:1 传导在体表可呈「规则」假象，心室率约 150 bpm 时要想到房扑。"
+      "房扑 2:1 传导在体表可呈「规则」假象，心室率约 150 bpm 时要想到房扑。",
+      "房颤伴预激属宽 QRS 不规则，不在本节点范围，按高危宽 QRS 处理。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.9 Atrial Flutter and Fibrillation",
-      "2019 ESC SVT guideline (Brugada J, et al. Eur Heart J. 2020;41(5):655-720)"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.9 Atrial Flutter and Fibrillation.",
+        "note": "房扑/房颤的体表与腔内心电图特征及传导比例。"
+      },
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "窄 QRS 心动过速机制谱与房室关系。"
+      },
+      {
+        "citation": "Brugada J, et al. 2019 ESC Guidelines for the management of patients with supraventricular tachycardia. Eur Heart J. 2020;41(5):655-720.",
+        "note": "不规则窄 QRS 心动过速的分类与处理。"
+      },
+      {
+        "citation": "Shu H, Yang CJ, Peng D. Circulation. 2025;152:1582-1585.",
+        "exampleId": "e021",
+        "note": "成组搏动 + 交替性束支阻滞 + 规律窦性 P 波，实为 DAVNNT 的 1:2 房室传导。"
+      },
+      {
+        "citation": "Lindmäe K, Kuusisto T. JACC Case Rep. 2026;■:106673.",
+        "exampleId": "e074",
+        "note": "DAVNNT 被误诊为房颤：1 个 P 后 2 个 QRS 是双径路非折返性心动过速的关键线索。"
+      },
+      {
+        "citation": "Peng R, et al. JACC Case Rep. 2026;31:106242.",
+        "exampleId": "e150",
+        "note": "P 波「消失」先测 PP 间期，PR 突然延长提示房室结双径路而非文氏阻滞/房颤。"
+      }
     ]
   },
   {
     "id": "ecg.narrow-regular",
-    "layer": "ecg",
+    "layer": "gate",
     "title": "窄 QRS、规则",
     "parents": [
       "gate.qrs-width"
@@ -78,18 +279,83 @@
     "criteria": [
       "阵发性室上速（PSVT）几乎都是折返：AVNRT 约 51%、经隐匿旁路的 AVRT 约 38%、房速约 11%（Josephson 第 7 章）。",
       "体表先做三件事：找 P 波与房室关系 → 量 RP 间期 → 看 P 波形态与电轴。",
-      "体表不能定论时，进入导管室做程序刺激与起搏 maneuver。"
+      "体表不能定论时，进入导管室做程序刺激与起搏 maneuver；确诊依靠「六轴评估」：起始方式、心房激动顺序与 P-QRS 关系、束支阻滞对周长的影响、是否需要心房/His/心室、对心房/心室刺激的反应、对药物/迷走刺激的反应。",
+      "少见但必须记住的窄 QRS 规则心动过速：交界性心动过速（JET，不能被期外刺激诱发或终止，腺苷仅短暂阻滞房室而不终止）、双房室结非折返性心动过速（DAVNNT，多呈成组不规则）、房扑 2:1 传导、以及少数「较窄」的分支型室速。",
+      "腺苷/迷走刺激的反应：房室依赖型（AVNRT/AVRT）常终止；房速不终止（可出现房室阻滞而心动过速持续，从而暴露 P 波）；JET 仅短暂阻滞房室。",
+      "RP 关系只是入口：短 RP 优先想典型 AVNRT，长 RP 优先想非典型 AVNRT/房速/PJRT，但没有一条体表标准能单独确诊。"
+    ],
+    "pitfalls": [
+      {
+        "text": "短 RP 就确诊 AVNRT、长 RP 就诊断房速：长 RP 的三大候选（房速、非典型 AVNRT、慢旁路/PJRT）体表常无法区分，必须起搏 maneuver。",
+        "exampleIds": ["e167"]
+      },
+      {
+        "text": "把所有窄 QRS 规则心动过速都当室上速处理，忘记交界性心动过速（JET）腺苷仅短暂阻滞房室、不被程序刺激诱发或终止的特点。",
+        "exampleIds": ["e120"]
+      },
+      {
+        "text": "体表看不到 P 波就认定是「典型 AVNRT」：P 波可被 QRS/T 波掩盖，需换导联、迷走刺激、腺苷或食管导联。"
+      },
+      {
+        "text": "把 1:2 房室传导（DAVNNT）或频发早搏当成房颤/心动过速，只截取一小段描记而没找规律 P 波。",
+        "exampleIds": ["e021"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "AVNRT（典型/非典型）",
+        "how": "典型：短 RP、QRS 末端假性 r'/S、最短 V-A <65 ms；非典型：长 RP，V-A 可 >150 ms；确诊靠 VOP、ΔHA、最短 V-A。"
+      },
+      {
+        "dx": "顺向型 AVRT",
+        "how": "RP 固定不随周期变化；最短 V-A >65 ms（间隔旁路 ≥70 ms）；His 不应期室早能提前心房。"
+      },
+      {
+        "dx": "房性心动过速",
+        "how": "可耐受房室阻滞/房室分离、P 波形态与电轴异常、VA 不 linking、VOP 后 V-A-A-V。"
+      },
+      {
+        "dx": "心房扑动 2:1 传导",
+        "how": "心室率常约 150 bpm；颈动脉窦按摩或腺苷增加阻滞比例以暴露 F 波。"
+      },
+      {
+        "dx": "交界性心动过速（JET）/ DAVNNT",
+        "how": "JET 不能被程序刺激诱发或终止、腺苷仅短暂阻滞房室；DAVNNT 为 1 个 P 波后 2 个 QRS。"
+      }
     ],
     "advantages": [
       "把窄 QRS 规则心动过速收敛到三种主要机制。",
-      "体表线索（RP、P 波形态）成本最低。"
+      "体表线索（RP、P 波形态）成本最低，可决定进入导管室后的 maneuver 顺序。"
     ],
     "limitations": [
       "体表 P 波常与 T 波重叠，RP 判读带主观性。",
-      "心率很快时 RP/PR 比值会随周期波动而漂移，不能单靠比值（Josephson 第 7 章）。"
+      "心率很快时 RP/PR 比值会随周期波动而漂移，不能单靠比值（Josephson 第 7 章）。",
+      "JET、DAVNNT、房扑 2:1 等少见/特殊机制体表容易漏诊，需导管室或食管导联确认。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "PSVT 三类机制比例与六轴评估（Table 7.1）的出处。"
+      },
+      {
+        "citation": "Brugada J, et al. 2019 ESC Guidelines for the management of patients with supraventricular tachycardia. Eur Heart J. 2020;41(5):655-720.",
+        "note": "窄 QRS 规则心动过速的临床分类与处理路径。"
+      },
+      {
+        "citation": "Schiedat F, Kloppe A. Herzschr Elektrophys. 2026;37:3-9.",
+        "exampleId": "e120",
+        "note": "交界性心动过速：不能被期外刺激诱发/终止，腺苷仅短暂阻滞房室。"
+      },
+      {
+        "citation": "Harvey M. Heart Rhythm Case Reports. 2024;10(10):769-770.",
+        "exampleId": "e167",
+        "note": "短 RP 窄 QRS 心动过速首先考虑典型 AVNRT，但确诊仍需电生理检查。"
+      },
+      {
+        "citation": "Knight BP, Ebinger M, Oral H, et al. J Am Coll Cardiol. 2000;36(2):574-582.",
+        "exampleId": "e214",
+        "note": "单一指标很少能确诊室上速，需多项观察与起搏操作联合。"
+      }
     ]
   },
   {
@@ -100,20 +366,81 @@
       "ecg.narrow-regular"
     ],
     "criteria": [
-      "在 QRS 前后找 P 波：RP 间期 < PR 为短 RP，RP > PR 为长 RP；看不到明确 P 波或房室分离单独成支。",
+      "在 QRS 前后找 P 波：RP 间期 < PR 为短 RP，RP > PR 为长 RP；看不到明确 P 波或房室分离单独成支。RP 用「QRS 起点到 P 波起点」，腔内局部 VA 用最早心室/心房激动。",
       "房室分离（P 与 QRS 无固定关系）不支持顺向型 AVRT（AVRT 必须 1:1 房室与室房传导）；房速与 AVNRT 都可耐受阻滞。",
-      "留意 QRS 末端的逆传 P 波（V1 假性 r'、下壁导联假性 S）——是典型 AVNRT 的常见线索。"
+      "留意 QRS 末端的逆传 P 波（V1 假性 r'、下壁导联假性 S）——是典型 AVNRT 的常见线索。",
+      "看不到 P 波时：换导联（II、V1）、提高走纸速度、颈动脉窦按摩或腺苷短暂阻滞房室以暴露 P 波、食管导联或腔内电图。",
+      "排除「假 P 波」：T 波后的 U 波、T 波切迹可伪装逆传 P 波而造成长 RP 假象；需与腔内房波同步核对，或看它在各导联是否与 T/U 形态一致。",
+      "短 RP/长 RP 只是分岔点而不是诊断：心率 >200 bpm 时 RP/PR 比值随周期漂移；顺向型 AVRT 的 RP 固定不随周期变化，是比比值更有用的线索（Josephson 第 7 章）。",
+      "P 波数少于 QRS 数（「P 波脱落」）时别急着诊断房室分离：典型 AVNRT 可伴 2:1 逆传阻滞或逆传文氏，DAVNNT 为 1 个 P 后 2 个 QRS。"
+    ],
+    "pitfalls": [
+      {
+        "text": "把一个 T 波后/上的小波当逆传 P 波：U 波或 T 波切迹可伪装长 RP；与腔内房波同步核对或换导联。",
+        "exampleIds": ["e087"]
+      },
+      {
+        "text": "用 RP/PR 比值判定短/长 RP：心率快时比值漂移；AVRT 的 RP 固定不随周期变化更有用。"
+      },
+      {
+        "text": "体表看不到 P 波就认定「无 P 波」直接进导管室，忘了迷走刺激/腺苷可以短暂阻滞房室暴露被埋的 P 波。"
+      },
+      {
+        "text": "P 波少于 QRS 就直接判房室分离/室速：AVNRT 可伴 2:1 传导或逆传文氏，DAVNNT 是 1 个 P 后 2 个 QRS。",
+        "exampleIds": ["e177", "e053"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "短 RP（典型 AVNRT vs 顺向型 AVRT）",
+        "how": "AVNRT：RP 很短（<70 ms）、QRS 末端假性 r'/S；AVRT：RP 固定、局部 V-A 约 30–60 ms，但最短 V-A >65 ms 更支持 AVRT。"
+      },
+      {
+        "dx": "长 RP（房速 vs 非典型 AVNRT vs PJRT/慢旁路）",
+        "how": "体表多无法区分，需导管室：P 波形态/电轴 + 起搏 maneuver。"
+      },
+      {
+        "dx": "房室分离",
+        "how": "P 与 QRS 无固定关系 → 房速或 AVNRT（非典型可伴阻滞），基本排除顺向型 AVRT。"
+      },
+      {
+        "dx": "P 波不可见",
+        "how": "可能埋在 QRS/T 内：迷走刺激、腺苷、食管导联；不要硬套短/长 RP。"
+      }
     ],
     "advantages": [
       "不限场地、成本最低的第一步。",
-      "RP 关系直接缩小 AVNRT / AVRT / 房速的范围。"
+      "RP 关系直接缩小 AVNRT / AVRT / 房速的范围，并决定导管室 maneuver 的顺序。"
     ],
     "limitations": [
       "P 波可能完全埋在 QRS 或 T 波里。",
-      "快速心率下假性 r' / 假性 S 与外周导联伪差易混淆。"
+      "快速心率下假性 r' / 假性 S 与外周导联伪差、U 波易混淆。",
+      "RP 比值不能单独定机制，需结合 RP 是否固定及起搏 maneuver。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "P-QRS 关系与 RP 关系在六轴评估中的地位；AVRT 的 RP 固定。"
+      },
+      {
+        "citation": "Brugada J, et al. 2019 ESC Guidelines for the management of patients with supraventricular tachycardia. Eur Heart J. 2020;41(5):655-720.",
+        "note": "体表 P 波识别与迷走刺激/腺苷在诊断中的作用。"
+      },
+      {
+        "citation": "Bogossian H, et al. Ann Noninvasive Electrocardiol. 2015;20(3):292-295.",
+        "exampleId": "e087",
+        "note": "U 波伪装长 RP 心动过速：T 波后额外波需与腔内房波同步核对。"
+      },
+      {
+        "citation": "Ribas CS, Baranchuk A, Connolly SJ, Morillo CA. Int J Cardiol. 2008;127(3):e57-e60.",
+        "exampleId": "e053",
+        "note": "典型 AVNRT 伴 2:1 传导：R-R 恰为 P-P 两倍 + 伪 R' 波。"
+      },
+      {
+        "citation": "Richmond HCT, Saucier NA, Littmann L. Ann Noninvasive Electrocardiol. 2006;11(1):95-97.",
+        "exampleId": "e177",
+        "note": "P 波脱落而 QRS 序列不变，是快-慢型 AVNRT 的标志性线索。"
+      }
     ]
   },
   {
@@ -124,19 +451,72 @@
       "ecg.p-wave"
     ],
     "criteria": [
-      "短 RP 最常见于典型（慢-快型）AVNRT：前传经慢径、逆传经快径，心房与心室几乎同时激动，RP 很短。",
-      "顺向型 AVRT：心室→旁路→心房，RP 固定（不随周期变化），局部 V-A 约 30–60 ms（Josephson 第 7 章）。",
-      "短 RP 的房速不常见；RP 相对偏长且 P 波形态异常时要想到房速。"
+      "短 RP 最常见于典型（慢-快型）AVNRT：前传经慢径、逆传经快径，心房与心室几乎同时激动，RP 很短（局部 V-A <70 ms，体表 RP 常 <70 ms）。",
+      "顺向型 AVRT：心室→旁路→心房，RP 固定（不随周期变化），局部 V-A 约 30–60 ms（Josephson 第 7 章）；但最短 V-A >65 ms（间隔旁路 ≥70 ms）更支持 AVRT。",
+      "短 RP 的房速不常见；RP 相对偏长、P 波形态与窦律明显不同时要想到房速。",
+      "QRS 末端假性 r'（V1）和下壁导联假性 S 是典型 AVNRT 的常见体表线索；没有这些改变不能排除 AVNRT。",
+      "伴 2:1 逆传阻滞时典型 AVNRT 可表现为「长 RP」或 R-R 恰为 P-P 的两倍（P 波落在 R-R 中点），需注意识别。",
+      "RP 极短且固定时，鉴别典型 AVNRT 与间隔旁路 AVRT：后者逆传 P 常落在 ST 段上、RP 稍长（>70 ms）；最终靠 VOP、最短 V-A、His 不应期室早确诊。"
+    ],
+    "pitfalls": [
+      {
+        "text": "短 RP 就断定 AVNRT：短 RP 并不特异，顺向型 AVRT（尤其间隔旁路）体表可几乎相同，确诊仍需电生理检查。",
+        "exampleIds": ["e167"]
+      },
+      {
+        "text": "把 QRS 末端的假性 r' 当作一个独立的 P 波来量 RP；假性 r' 本身就是逆传 P 的一部分。"
+      },
+      {
+        "text": "忽略 R-R 恰为 P-P 两倍的 AVNRT 伴 2:1 传导（可被误认为长 RP 心动过速或房扑）。",
+        "exampleIds": ["e053"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "典型（慢-快型）AVNRT",
+        "how": "短 RP、QRS 末端假性 r'/假性 S、最短 V-A <65 ms、ΔHA <0 ms（Josephson 定义）、His 不应期室早不能提前心房。"
+      },
+      {
+        "dx": "顺向型 AVRT（间隔旁路）",
+        "how": "RP 固定、最短 V-A >65 ms（间隔旁路 ≥70 ms）、His 不应期室早能提前心房；游离壁旁路最早 A 偏心。"
+      },
+      {
+        "dx": "房速（短 RP 型）",
+        "how": "P 波形态与窦律不同、可耐受房室阻滞、VA 不 linking、VOP 呈 V-A-A-V。"
+      },
+      {
+        "dx": "交界性心动过速（JET）",
+        "how": "体表可与典型 AVNRT 几乎相同；不能被程序刺激诱发/终止，腺苷仅短暂阻滞房室。"
+      }
     ],
     "advantages": [
       "体表最快把 AVNRT/AVRT 与长 RP 心动过速分开。"
     ],
     "limitations": [
-      "典型 AVNRT 与交界区心动过速在体表上可几乎相同。",
-      "未进导管室前不能凭 RP 固定就断定旁路。"
+      "典型 AVNRT 与交界性心动过速、间隔旁路 AVRT 在体表上可几乎相同。",
+      "未进导管室前不能凭 RP 固定就断定旁路。",
+      "体表 RP 测量受 QRS 宽度、假性 r'/S 影响，需结合腔内局部 V-A。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "典型 AVNRT 的短 RP 机制、AVRT 局部 V-A 30–60 ms 与 RP 固定。"
+      },
+      {
+        "citation": "Katritsis DG. Heart Rhythm. 2026;23(2):485-493.",
+        "exampleId": "e122",
+        "note": "典型 AVNRT 折返环在 Koch 三角内，慢径为下延伸、快径为房间隔连接。"
+      },
+      {
+        "citation": "Harvey M. Heart Rhythm Case Reports. 2024;10(10):769-770.",
+        "exampleId": "e167",
+        "note": "短 RP 窄 QRS 心动过速首先考虑典型 AVNRT，但确诊仍需电生理检查。"
+      },
+      {
+        "citation": "Ribas CS, Baranchuk A, Connolly SJ, Morillo CA. Int J Cardiol. 2008;127(3):e57-e60.",
+        "exampleId": "e053",
+        "note": "典型 AVNRT 伴 2:1 传导的体表表现：R-R 为 P-P 两倍 + 伪 R'。"
+      }
     ]
   },
   {
@@ -147,19 +527,87 @@
       "ecg.p-wave"
     ],
     "criteria": [
-      "长 RP 的候选：房速、非典型（快-慢/慢-慢型）AVNRT、经慢传导旁路的 AVRT（含持续性交界区心动过速）、部分间隔旁路。",
-      "长 RP 不等于某一种诊断：必须进入导管室用起搏 maneuver 区分。",
-      "心房激动顺序（偏心或居中）与对起搏的反应，比体表 RP 更有判别力。"
+      "长 RP 的候选：房速、非典型（快-慢/慢-慢型）AVNRT、经慢传导旁路的 AVRT（含持续性交界区心动过速 PJRT）、部分间隔旁路。",
+      "长 RP 不等于某一种诊断：必须进入导管室用起搏 maneuver 区分——VOP 的 V-A-V / V-A-A-V、His 不应期室早、PPI-TCL、ΔHA、最短 V-A。",
+      "心房激动顺序（偏心或居中）与对起搏的反应，比体表 RP 更有判别力。",
+      "房速线索：房室阻滞/分离时心动过速持续；P 波形态/电轴异常（I 导联负向或双相、V1 正向提示左房起源等）；VOP 呈 V-A-A-V（先排 pseudo）；VA 不 linking。",
+      "非典型 AVNRT 线索：I 导联 P 波正向或等电位支持（Ng 1996）；V-A 可 >150 ms；PPI-TCL >125 ms 更支持非典型 AVNRT；最早心房激动在 His/冠状窦口附近；His 不应期房早可重置。",
+      "PJRT / 慢旁路 AVRT 线索：年轻、持续无休止、长 RP、P 波电轴偏上（下壁深倒）；His 不应期室早可使心房延迟或提前且顺序不变；房室阻滞可终止心动过速；PPI-TCL <125 ms 支持 ORT（Ho 2013）。",
+      "长 RP 心动过速最容易被起搏 maneuver 的假象误导：pseudo V-A-A-V、慢传导旁路呈 AVNRT 样拖带指标、右室基底部起搏假性缩短 SA/PPI 等。"
+    ],
+    "pitfalls": [
+      {
+        "text": "长 RP 一律当房速或一律当非典型 AVNRT：三大候选体表常几乎相同，必须靠起搏 maneuver。",
+        "exampleIds": ["e196"]
+      },
+      {
+        "text": "长 RP + 房室阻滞/腺苷阻滞仍持续就直接诊断房速：AVNRT 心房是旁观者、也可耐受房室阻滞，腺苷致房室阻滞不终止不能排除 AVNRT。",
+        "exampleIds": ["e195"]
+      },
+      {
+        "text": "His 不应期室早不能「提前」心房就排除旁路：慢传导旁路可表现为心房延迟（post-excitation）而不是提前。",
+        "exampleIds": ["e031"]
+      },
+      {
+        "text": "把 pseudo V-A-A-V 当成真 V-A-A-V 而误判为房速。",
+        "exampleIds": ["e018", "e183"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "房性心动过速（含大折返房速）",
+        "how": "可耐受房室阻滞、VA 不 linking、VOP 后 V-A-A-V、心房拖带/隐匿性拖带 PPI 接近 TCL。"
+      },
+      {
+        "dx": "非典型 AVNRT（快-慢/慢-慢型）",
+        "how": "I 导联 P 波正向/等电位；V-A 可 >150 ms；PPI-TCL >125 ms；His/CS 口附近最早心房激动；His 不应期室早不能提前心房。"
+      },
+      {
+        "dx": "PJRT / 慢传导旁路 AVRT",
+        "how": "持续无休止、年轻；His 不应期室早提前或延迟心房且顺序不变；房室阻滞终止心动过速；PPI-TCL <125 ms 支持 ORT。"
+      },
+      {
+        "dx": "间隔旁路 AVRT",
+        "how": "最短 V-A ≥70 ms；ΔHA >+30 ms（Josephson 定义）；His 不应期室早提前心房。"
+      }
     ],
     "advantages": [
       "提示「不是典型 AVNRT」，把方向转向房速、非典型 AVNRT 与慢旁路。"
     ],
     "limitations": [
       "长 RP 的病因谱最杂，单靠体表心电图无法确诊。",
-      "长 RP 心动过速最容易被起搏 maneuver 的假象误导（如 pseudo V-A-A-V）。"
+      "长 RP 心动过速最容易被起搏 maneuver 的假象误导（如 pseudo V-A-A-V、慢旁路的 AVNRT 样拖带指标）。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "长 RP 心动过速的候选机制与起搏 maneuver 鉴别框架。"
+      },
+      {
+        "citation": "Ng KS, Lauer MR, Young C, et al. Am J Cardiol. 1996;77(12):1129-1132.",
+        "exampleId": "e017",
+        "note": "长 RP 心动过速 I 导联 P 波正向/等电位支持非典型 AVNRT，负向/双相不支持。"
+      },
+      {
+        "citation": "Ho RT, Frisch DR, Pavri BB, et al. Circ Arrhythm Electrophysiol. 2013;6:597-605.",
+        "exampleId": "e071",
+        "note": "长 RP 室上速拖带：PPI-TCL 界值用 125 ms 而非 115 ms。"
+      },
+      {
+        "citation": "Bennett MT, et al. Circ Arrhythm Electrophysiol. 2011;4:506-509.",
+        "exampleId": "e145",
+        "note": "慢传导间隔旁路的拖带指标可呈 AVNRT 样标准，需其他方法验证。"
+      },
+      {
+        "citation": "Crawford TC, Morady F, Pelosi F Jr. Heart Rhythm. 2007;4:1364-1365.",
+        "exampleId": "e018",
+        "note": "AH 超过心动过速周长时，非典型 AVNRT 可呈假 A-A-V 反应。"
+      },
+      {
+        "citation": "Ohgo T, Nagase S, Kusano KF, Ohe T. Heart Rhythm. 2007;4(4):534-536.",
+        "exampleId": "e195",
+        "note": "腺苷致房室阻滞而心动过速持续，不能据此排除 AVNRT。"
+      }
     ]
   },
   {
@@ -171,17 +619,80 @@
     ],
     "criteria": [
       "心动过速中见到房室分离（A 与 V 各自独立）：提示房速（顺向型 AVRT 必须 1:1 房室传导；AVNRT 中心房与 His 是旁观者，约 13% 可伴房室阻滞）。",
-      "P 波完全看不清时不要硬套短/长 RP，直接进入导管室流程。"
+      "窄 QRS 心动过速伴房室分离的鉴别：房速（最常见）、AVNRT 伴阻滞、交界性心动过速（JET 可伴房室/室房分离）。",
+      "宽 QRS 心动过速伴房室分离首先考虑室速，但也要排除 AVNRT 伴差传/逆传文氏、DAVNNT 1:2 传导、以及结室/结束旁路折返等模拟房室分离的情形。",
+      "P 波完全看不清时不要硬套短/长 RP，直接进入导管室流程；可用迷走刺激、腺苷或食管导联让 P 波显现。",
+      "房室分离本身不能单独区分房速与 AVNRT（两者都可耐受阻滞）；需看 V-A 关系、起搏反应或 His 电位：房室阻滞时先看 His 电位定阻滞水平，再看 His 夺获后心房是否被重置。",
+      "顺向型 AVRT 的房室传导是环路的必需部分：房室阻滞（自发、腺苷或机械）必终止心动过速；阻滞后心动过速持续即可排除 AVRT。",
+      "「P 波少于 QRS」不等于房室分离：典型 AVNRT 伴 2:1 逆传、逆传文氏、DAVNNT 1:2 传导、以及 U 波/T 波伪差都可呈此假象。"
+    ],
+    "pitfalls": [
+      {
+        "text": "窄 QRS + 房室分离就诊断房速：AVNRT 伴阻滞、交界性心动过速也可出现；且少数 AVNRT 逆传阻滞时 QRS 多于 P。",
+        "exampleIds": ["e091", "e107"]
+      },
+      {
+        "text": "宽 QRS + QRS 多于 P 就直接诊断室速：AVNRT 逆传文氏、DAVNNT 1:2 传导可制造假象。",
+        "exampleIds": ["e091", "e168"]
+      },
+      {
+        "text": "P 波不清就划入房室分离或直接跳到导管室：先尝试迷走刺激/腺苷、食管导联和换导联找被埋的 P 波。"
+      },
+      {
+        "text": "腺苷导致房室阻滞后心动过速持续，就排除 AVNRT：AVNRT 的心房是旁观者，可耐受房室阻滞。",
+        "exampleIds": ["e195"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "房性心动过速",
+        "how": "房室阻滞不终止；V-A 不 linking；VOP 后 V-A-A-V；P 波形态异常。"
+      },
+      {
+        "dx": "AVNRT 伴房室阻滞",
+        "how": "心房为旁观者，约 13% 可见阻滞；His 电位、起搏反应可证；VOP 呈 V-A-V（注意 pseudo V-A-A-V）。"
+      },
+      {
+        "dx": "交界性心动过速（JET）",
+        "how": "窄 QRS，可见室房分离；不能被期外刺激诱发/终止，腺苷仅短暂阻滞房室。"
+      },
+      {
+        "dx": "室速 / 分支型室速",
+        "how": "宽 QRS 为主；夺获/融合波、HV 负向或房室分离；房室分离是其金标准证据。"
+      }
     ],
     "advantages": [
-      "房室分离是体表上少数近乎特异的线索之一。"
+      "房室分离是体表上少数近乎特异的线索之一（指向房速或 AVNRT，排除 AVRT）。"
     ],
     "limitations": [
       "大多数房速在体表看不到房室分离。",
-      "AVNRT 也可出现房室阻滞，因此分离不能单独区分房速与 AVNRT。"
+      "AVNRT 也可出现房室阻滞，因此分离不能单独区分房速与 AVNRT。",
+      "P 波不清时需食管/腔内导联或药物试验，体表易漏诊。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "房室分离在 AVRT/AVNRT/房速中的意义（AVNRT 约 13% 可伴房室阻滞）。"
+      },
+      {
+        "citation": "Brugada J, et al. 2019 ESC Guidelines for the management of patients with supraventricular tachycardia. Eur Heart J. 2020;41(5):655-720.",
+        "note": "房室关系在窄 QRS 心动过速鉴别中的位置。"
+      },
+      {
+        "citation": "Mo J, Jiang X, Zhang S, et al. Front Physiol. 2026;16:1732486.",
+        "exampleId": "e091",
+        "note": "典型 AVNRT 伴逆传文氏阻滞：QRS 多于 P，模拟房室分离。"
+      },
+      {
+        "citation": "Matsunaga-Lee Y, et al. J Arrhythm. 2025;41:e70217.",
+        "exampleId": "e107",
+        "note": "窄 QRS 心动过速伴房室阻滞时，先看 His 电位定阻滞水平，再看 His 夺获后心房是否重置。"
+      },
+      {
+        "citation": "Xu L, Ni H, Gao Z, Sun X. J Electrocardiol. 2025;92:154095.",
+        "exampleId": "e168",
+        "note": "1:2 房室传导（DAVNNT）：P 波少于 QRS 不一定是室速。"
+      }
     ]
   },
   {
@@ -192,19 +703,97 @@
       "ecg.narrow-regular"
     ],
     "criteria": [
-      "P 波形态与电轴（与窦性 P 波比较）可提示房速的起源部位。",
-      "AVNRT 注意 QRS 末端的逆传 P 波：V1 假性 r'、下壁导联假性 S。",
-      "长 RP 时 P 波在 II/III/aVF 的极性与幅度有助于区分房速与非典型 AVNRT（P0 简版）。"
+      "P 波形态与电轴（与窦性 P 波比较）可提示房速的起源部位：下壁导联（II/III/aVF）正向 → 高位右房/窦房结附近；负向 → 低位心房（冠状窦口周围）或逆行激动；V1 正向 → 左房起源，V1 负向或双相 → 右房起源；aVL 正向或双相 → 右房起源（Obel & Camm 1997）；I 导联负向提示左房耳/左侧起源。",
+      "AVNRT 注意 QRS 末端的逆传 P 波：V1 假性 r'、下壁导联假性 S（典型慢-快型）；这是「P 波在 QRS 末端」，不是窦性 P 波。",
+      "长 RP 心动过速的 P 波特征：下壁导联 P 波倒置在房速、非典型 AVNRT、PJRT 中均常见，无鉴别价值（Ng 1996：23 例中所有患者 II/III/aVF 均倒置）；I 导联 P 波正向或等电位支持非典型 AVNRT，负向或双相不支持非典型 AVNRT（更提示 PJRT 或低位房速）；V6 导联 P 波倒置与机制无关。",
+      "P 波极性与起源高低的关系：起源越低位（冠状窦口/冠状窦内），下壁导联越偏负向；高位起源（右房上部、窦房结附近）下壁导联可正向。P 波与窦律几乎完全一致 → 窦房结折返性心动过速或窦房结附近房速；P 波与窦律明显不同 → 其他房速或逆行心房激动。",
+      "房扑的 F 波形态：V1 扑动波正向提示左房起源，负向/双相提示右房（Rostock 2015）；典型房扑出现非典型 F 波形态时，先看右房大小与既往心脏手术（Yang 2025）。",
+      "P 波形态受导联位置、心房解剖、右房增大、既往消融/心脏手术与解剖变异影响，单靠 P 波定位不可靠；临床特征可辅助（房颤史偏向肺静脉起源，无休止发作偏向心耳起源）。",
+      "对非典型 AVNRT 与 PJRT：两者体表可几乎相同（长 RP、下壁 P 倒置），最终需腔内最早心房激动位置、His 不应期室早与拖带指标区分，而非仅凭 P 波电轴。"
+    ],
+    "pitfalls": [
+      {
+        "text": "看到下壁导联 P 波倒置就诊断非典型 AVNRT 或 PJRT：长 RP 的房速也常下壁倒置，这三种机制共有该表现，无鉴别价值。",
+        "exampleIds": ["e017"]
+      },
+      {
+        "text": "用 V6 导联 P 波倒置来鉴别机制：Ng 1996 中 19/23 例 V6 P 波倒置，与机制无关。",
+        "exampleIds": ["e017"]
+      },
+      {
+        "text": "记反 I 导联 P 波极性的方向：I 导联 P 波负向或双相不支持非典型 AVNRT，更提示 PJRT 或低位房速。",
+        "exampleIds": ["e017"]
+      },
+      {
+        "text": "把 U 波或 T 波切迹当作 P 波来判形态，误判电轴与起源。",
+        "exampleIds": ["e087"]
+      },
+      {
+        "text": "忽略右房增大、既往消融/手术与解剖变异对 P 波形态的影响，单凭 P 波定起源。",
+        "exampleIds": ["e065", "e132", "e175"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "房速（起源定位）",
+        "how": "P 波与窦律不同；V1 正向 → 左房，V1 负向/双相 → 右房；aVL 正向/双相 → 右房；I 负向 → 左房耳；结合拖带/高密度标测确认。"
+      },
+      {
+        "dx": "非典型 AVNRT",
+        "how": "I 导联 P 波正向或等电位支持；下壁 P 波倒置；His/CS 口附近最早心房激动；V-A 可 >150 ms。"
+      },
+      {
+        "dx": "PJRT / 慢旁路 AVRT",
+        "how": "持续无休止、年轻；下壁 P 波深倒、电轴偏上；I 导联 P 波负向或双相；His 不应期室早延迟/提前心房。"
+      },
+      {
+        "dx": "典型房扑（F 波）",
+        "how": "下壁锯齿波、F 波无等电位线；V1 正向提示左房、负向/双相提示右房。"
+      },
+      {
+        "dx": "窦房结折返性心动过速",
+        "how": "P 波与窦律 P 波几乎完全一致，突发突止。"
+      }
     ],
     "advantages": [
-      "无创，可在术前初步提示房速起源。"
+      "无创，可在术前初步提示房速起源、缩小标测范围。",
+      "对长 RP 心动过速，I 导联 P 波极性提供简单的体表鉴别线索。"
     ],
     "limitations": [
-      "P 波形态受导联位置、心房解剖与既往消融影响。",
-      "解剖变异使单靠 P 波定位不可靠。"
+      "P 波形态受导联位置、心房解剖、右房增大与既往消融影响。",
+      "解剖变异使单靠 P 波定位不可靠。",
+      "非典型 AVNRT 与 PJRT/房速的 P 波可几乎相同，体表无法确诊。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "P 波形态与电轴在心房激动顺序分析中的作用。"
+      },
+      {
+        "citation": "Ng KS, Lauer MR, Young C, et al. Am J Cardiol. 1996;77(12):1129-1132.",
+        "exampleId": "e017",
+        "note": "长 RP 心动过速 I 导联 P 波极性鉴别非典型 AVNRT；下壁倒置与 V6 倒置无鉴别价值。"
+      },
+      {
+        "citation": "Obel OA, Camm AJ. Eur Heart J. 1997;18(Suppl C):C2-C11.",
+        "exampleId": "e085",
+        "note": "P 波极性与房速起源部位的关系（V1 正向提示左房、aVL 正向/双相提示右房等）。"
+      },
+      {
+        "citation": "Rostock T, Konrad T, Sonnenschein S, et al. Herzschr Elektrophys. 2015;26:208-213.",
+        "exampleId": "e076",
+        "note": "V1 导联扑动波极性判断房扑起源（正向提示左房，负向/双相提示右房）。"
+      },
+      {
+        "citation": "Yang JD, Sun Q, Zhou GB, et al. BMC Cardiovasc Disord. 2025;25:875.",
+        "exampleId": "e065",
+        "note": "典型房扑非典型 F 波形态与右房增大、既往心脏手术相关。"
+      },
+      {
+        "citation": "Qu YP, Guo XG, Ma J. Heart Rhythm O2. 2025;6(4):463-472.",
+        "exampleId": "e175",
+        "note": "房速起源定位需结合临床特征：房颤史偏向肺静脉起源，无休止发作偏向心耳起源。"
+      }
     ]
   },
   {
@@ -215,18 +804,47 @@
       "ecg.narrow-regular"
     ],
     "criteria": [
-      "先记录并验证各传导间期（尤其确认近端 His 电位），再做程序刺激。",
-      "诱发方式：心房程序刺激（期外刺激/短阵起搏），必要时加异丙肾上腺素；记录起始方式（期外刺激还是快速起搏）。",
-      "诱发成功后先记录稳定的心动过速：房室关系、心房/心室激动顺序、周长。"
+      "先记录并验证各传导间期（尤其确认近端 His 电位），再做程序刺激；所有起搏 maneuver 的判读都建立在 His 记录可靠的前提上。",
+      "起搏参数统一：以 2 倍舒张期阈值起搏，S1S1 8 搏 + S1S2 10 ms 递减；期外刺激一般不超过 2 个（3 个以上可诱发出约 40–50% 的非临床性室速/室颤，Josephson 第 1 章）。",
+      "诱发方式：心房程序刺激（期外刺激/短阵起搏），必要时加异丙肾上腺素或换刺激部位（冠状窦、左房）；记录起始方式（期外刺激还是快速起搏）。",
+      "诱发成功后先记录稳定的临床心动过速：周长、房室关系、心房/心室激动顺序、最早心房激动、QRS 形态，然后再做各起搏 maneuver。",
+      "能否诱发临床心动过速是前提：不诱发时加异丙肾、改刺激部位或周长重复；基线阴性不能排除隐匿性旁路（异丙肾可揭示）。",
+      "常规 maneuver 顺序（按体表线索与诱发情况取舍）：His 不应期室早 → 心室超速起搏（VOP）→ His 旁起搏（多在基线/窦律做）→ 心房期外刺激/重置 → 心房拖带。"
     ],
     "howto": [
       "导管到位：高位右房（HRA）、His 束区、冠状窦（CS，近端→远端）、右室（RV，心尖或间隔）；同步记录至少 3 个体表导联（含 V1）。",
-      "验证 His 电位：确认记录的是近端 His（A 波最大、H-V ≥35 ms）；必要时用 His 束起搏或主动脉无冠窦记录确认。",
-      "测基线间期：P-A、A-H、H-V（正常值以本院为准）。",
+      "验证 His 电位：确认记录的是近端 His（A 波最大、H-V ≥35 ms）；必要时用 His 束起搏或主动脉无冠窦记录确认；His 导管位置偏远端时可能记录到右束支电位（RBBB 患者尤甚），会造成假象。",
+      "测基线间期：P-A、A-H、H-V（正常值以本院为准）；观察 AH 曲线有无跳跃/多次中断。",
       "评估逆传：心室 S1S1 起搏（如 600→400 ms）看 V-A 传导是否存在、是否递减、最早心房激动点在哪（His 区/CS 口提示间隔；CS 远端提示左侧游离壁）。",
       "诱发：心房程序刺激（S1S1 400–600 ms，S1S2 10 ms 递减，一般不超过 2 个期外刺激）；不能诱发时加异丙肾上腺素或 burst 起搏。记录诱发方式（S1S2/burst、有无 AH 跳跃、是否需异丙肾）。",
       "诱发成功后先记录稳定的临床心动过速：周长（TCL）、AH/HA/V-A、最早心房激动顺序、QRS 形态，然后再做各起搏 maneuver。",
       "常规 maneuver 顺序（按体表线索与诱发情况取舍）：His 不应期 PVC → 心室超速起搏（VOP）→ His 旁起搏（多在基线/窦律做）→ 心房期外刺激/重置 → 心房拖带；每步做完先判读结果再决定下一步。"
+    ],
+    "pitfalls": [
+      {
+        "text": "His 导管记录到的不是近端 His：导管偏远端时可记录到右束支电位，制造「orthodromic His capture」等假象；先确认 His 是近端（A 波最大、HV ≥35 ms）。",
+        "exampleIds": ["e009"]
+      },
+      {
+        "text": "基线 EPS 阴性就排除旁路：异丙肾上腺素激发可揭示隐匿性旁路，也需改刺激部位/周期重复诱发。",
+        "exampleIds": ["e149"]
+      },
+      {
+        "text": "诱发方案过激：≥3 个期外刺激可诱发非临床性室速/室颤（40–50%），除非临床需要，一般不超过 2 个。"
+      },
+      {
+        "text": "诱发成功后急着做 maneuver，未先完整记录稳定临床心动过速的周长、房室关系、最早心房激动顺序与 QRS 形态。"
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "难以诱发 / 不能诱发",
+        "how": "换刺激部位（冠状窦、左房）、加异丙肾上腺素、重复 S1S2 或 burst；考虑自主神经张力影响。"
+      },
+      {
+        "dx": "诱发出多种心动过速",
+        "how": "记录每一种的机制（周长、诱发方式、最早心房激动顺序、房室关系），勿把非临床性心律失常当临床心动过速。"
+      }
     ],
     "advantages": [
       "可重复诱发，为后续所有起搏 maneuver 提供条件。"
@@ -236,7 +854,24 @@
       "刺激过激可诱发非临床性心律失常（Josephson 第 1 章：除非问题需要，期外刺激不超过 2 个）。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.1 General Principles and Techniques of Electrophysiologic Investigation"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.1 General Principles and Techniques of Electrophysiologic Investigation.",
+        "note": "导管配置、验证近端 His、程序刺激方案与期外刺激的安全上限。"
+      },
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "诱发后的六轴评估与 maneuver 顺序。"
+      },
+      {
+        "citation": "Nagashima K, Wakamatsu Y, Okumura Y. J Cardiovasc Electrophysiol. doi:10.1111/jce.14506 (accepted article).",
+        "exampleId": "e009",
+        "note": "RBBB 时 His 导管记录到右束支电位，形成「假性 orthodromic His 夺获」。"
+      },
+      {
+        "citation": "Wang T, Zheng X. Front Cardiovasc Med. 2026;13:1925026.",
+        "exampleId": "e149",
+        "note": "基线 EPS 阴性、异丙肾上腺素揭露出隐匿性右前间隔旁路。"
+      }
     ]
   },
   {
@@ -247,28 +882,94 @@
       "lab.entry"
     ],
     "criteria": [
-      "基线间期：AH 约 45–140 ms，HV 约 25–55 ms（Josephson 第 1 章：HV 35–55 ms；各实验室正常值以本院为准）。",
-      "逆传：VA 传导是否存在、经房室结还是旁路（递减传导 vs 全或无）、最早心房激动点。",
-      "诱发方式、起始 AH 跳跃与旁路前传可提供机制线索。"
+      "基线间期：AH 约 45–140 ms，HV 约 35–55 ms（Josephson 第 1 章：HV 35–55 ms；各实验室正常值以本院为准）。",
+      "逆传：VA 传导是否存在、经房室结还是旁路（递减传导 vs 全或无）、最早心房激动点与心房激动顺序。",
+      "双径路生理：AH 跳跃（常见切点 50 ms，亦有 60/70 ms 标准，以本院为准）、回波、AH 曲线多次中断提示多条径路；一个心房冲动经快、慢径同时下传产生 1 个 P 后 2 个 QRS（1:2 心室反应）是双径路的特异标志。",
+      "阻滞线起搏（RV 基底部 vs 心尖部）：SA1（基底部）> SA2（心尖部）为房室结逆传；SA1 < SA2 为旁路逆传（Mokhtar 2026）。",
+      "His 旁起搏（窦律或基线）：低输出（纯右室夺获）vs 高输出（His+右室夺获）比较刺激-心房间期（SA）和心房顺序；结论只代表基线逆传路径，心动过速中逆传路径可能不同。",
+      "诱发方式与起始：S1S2 还是 burst；起始 AH 有无跳跃；诱发周长；是否需要异丙肾上腺素；异丙肾可揭示基线隐匿的旁路。"
     ],
     "howto": [
       "A-H：最早心房电位 → His 起点（正常约 45–140 ms）；H-V：His 起点 → 最早心室激动（多导联确认，约 35–55 ms）。",
-      "心房 S1S2 递减找双径路：记录 AH 跳跃（通常以明显跳跃为双径路标志，以本院标准为准）及心房回波；AH 曲线多次中断提示多径路。",
+      "心房 S1S2 递减找双径路：记录 AH 跳跃及心房回波；AH 曲线多次中断提示多径路；注意 1:2 心室反应（DAVNNT 的基质）。",
       "心室 S1S1 起搏（600→400 ms）看逆传：V-A 是否递减（房室结/慢旁路）还是固定（快旁路）；记录最早心房激动点与心房激动顺序。",
+      "阻滞线起搏：探查导管置右室基底部（冠状窦水平、三尖瓣环约 4 点钟，无 His 电位）以 600 ms 起搏测 SA1，再向心尖移动 2–3 cm 测 SA2。",
       "His 旁起搏（窦律或基线）：低输出（纯 RV 夺获）vs 高输出（His+RV 夺获）比较刺激-心房间期（SA）和心房顺序。",
       "记录诱发方式与起始：S1S2 还是 burst；起始 AH 有无跳跃；是否需要异丙肾上腺素。",
       "若心动过速诱发失败：换刺激部位/周期重复程序刺激、加异丙肾上腺素，或先做 His 旁起搏评估逆传后再诱发。"
     ],
+    "pitfalls": [
+      {
+        "text": "把基线 His 旁起搏/纯 His 起搏的结性反应当作排除慢传导旁路的证据：窦律下它只显示房室结逆传，可掩盖慢传导旁路。",
+        "exampleIds": ["e008"]
+      },
+      {
+        "text": "基线 VA 递减就认定房室结逆传：递减传导也可见于慢旁路（decremental AP），需在心动过速时用 His 不应期室早/拖带判断。"
+      },
+      {
+        "text": "基线 EPS 阴性就排除旁路：异丙肾上腺素激发可揭示隐匿性旁路。",
+        "exampleIds": ["e149"]
+      },
+      {
+        "text": "AH 无跳跃就排除双径路或 AVNRT：部分非典型 AVNRT/慢径参与的心动过速基线 AH 曲线可无典型跳跃。"
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "房室结双径路",
+        "how": "AH 跳跃、回波；1:2 心室反应（一个 P 后两个 QRS）是双径路生理的特异标志。"
+      },
+      {
+        "dx": "隐匿性旁路",
+        "how": "心室起搏 VA 固定（全或无）、最早心房激动偏心（游离壁）或间隔/CS 口；His 旁起搏旁路反应；异丙肾可揭示。"
+      },
+      {
+        "dx": "房室结逆传",
+        "how": "VA 递减、最早心房激动在 His/CS 口、His 旁起搏结性反应、RV 心尖起搏 VA 更短（SA1 > SA2）。"
+      },
+      {
+        "dx": "慢传导旁路（PJRT）",
+        "how": "基线可只显示房室结逆传（假阴性）；需异丙肾、拖带及 His 不应期室早相关判断。"
+      }
+    ],
     "advantages": [
-      "为后续所有 maneuver 建立基线，也是判读 His 不应期 PVC 等的前提。"
+      "为后续所有 maneuver 建立基线，也是判读 His 不应期 PVC 等的前提。",
+      "阻滞线起搏与 His 旁起搏提供两种互补的基线逆传路径判断。"
     ],
     "limitations": [
       "逆传 His 约 15% 记录不到，会影响 ΔHA 等指标。",
-      "AH 受自主神经影响大，需在同次检查内对照。"
+      "AH 受自主神经影响大，需在同次检查内对照。",
+      "基线逆传路径不等于心动过速时的逆传路径（旁路可仅旁观或仅在心动过速中逆传）。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.1 General Principles and Techniques of Electrophysiologic Investigation",
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.1 General Principles and Techniques of Electrophysiologic Investigation.",
+        "note": "AH/HV 正常值与基线间期测量。"
+      },
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "双径路生理、逆传 VA 特性与诱发方式在六轴评估中的地位。"
+      },
+      {
+        "citation": "Mokhtar AT, Skanes AC, Leong-Sit P, et al. Heart Rhythm. 2026;■:1-7.",
+        "exampleId": "e119",
+        "note": "阻滞线起搏法：SA1 < SA2 提示旁路，SA1 > SA2 提示房室结逆传。"
+      },
+      {
+        "citation": "Katritsis DG. Heart Rhythm. 2026;23(2):485-493.",
+        "exampleId": "e122",
+        "note": "双径路的解剖基础：慢径为房室结下延伸，快径为房间隔连接。"
+      },
+      {
+        "citation": "Rhim ES, Hillis MB, Mark GE, Ho RT. J Cardiovasc Electrophysiol. 2008;19(5):559-561.",
+        "exampleId": "e008",
+        "note": "窦律下纯 His/His 旁起搏只显示房室结逆传，可掩盖慢传导旁路。"
+      },
+      {
+        "citation": "Wang T, Zheng X. Front Cardiovasc Med. 2026;13:1925026.",
+        "exampleId": "e149",
+        "note": "基线 EPS 阴性、异丙肾上腺素激发揭示隐匿性旁路。"
+      }
     ]
   },
   {
@@ -279,27 +980,90 @@
       "lab.entry"
     ],
     "criteria": [
-      "在 His 束不应期发放心室期外刺激：若提前激动心房（心房预激）且心房激动顺序与心动过速相同 → 证明存在逆传旁路参与（AVRT）。",
-      "预激指数 >90% 心动周期提示间隔或右侧旁路；左侧旁路常需两个期外刺激或双侧心室起搏。",
-      "慢传导（递减）旁路可表现为 VA 延长/延迟或终止（假阴性）。"
+      "在 His 束不应期发放心室期外刺激（S1S2，联律间期 10 ms 递减）：若提前激动心房（心房预激）且心房激动顺序与心动过速相同 → 证明存在逆传旁路参与（AVRT）。",
+      "预激指数 = 室早联律间期（V-V）/ 心动过速周长 ×100%：>90% 提示间隔或右侧旁路；左侧旁路常需两个期外刺激或双侧心室起搏。",
+      "慢传导（递减）旁路可表现为 VA 延长/延迟或终止（假阴性）；使心房延迟且顺序不变同样证明旁路参与，不是阴性结果。",
+      "His 不应期室早终止心动过速并伴 VA 阻滞（下一个 A 未被预热/被阻断）→ 提示旁路参与（AVRT）；但单纯「终止」不特异：AVNRT 伴旁观连接或 His 不应期室早终止 AVNRT 也可见。",
+      "阴性结果（既不能提前也不能延迟心房）不能排除旁路参与（尤其慢旁路、左侧旁路）；需第二刺激、双侧心室起搏或改从 LV 起搏。",
+      "判读前必须确认 PVC 真的落在 His 不应期：同步记录 His 电位，室早没有提前/夺获 His；并确认心房是否被提前/延迟（看局部心房电图）。"
     ],
     "howto": [
       "在心动过速中经 RV 导管发放单次室早（S1S2，联律间期 10 ms 递减）。",
       "同步盯住 His 电位：联律间期缩短到室早不再提前或夺获 His（落在 His 不应期）为止；以落在 His 不应期的 PVC 用于判读。",
       "同时观察：① 心房是否被提前（提前且心房激动顺序与心动过速一致）；② 心房是否被推迟（延迟）；③ 心动过速是否终止；并测提前或延迟的毫秒数。",
-      "判读：提前 → 旁路参与（AVRT）；不变 → 不能提前心房（不支持 AVRT）；推迟或伴终止 → 提示递减传导旁路。",
-      "左侧旁路可加第二个室早或改从 LV 起搏；慢旁路注意假阴性。"
+      "判读：提前 → 旁路参与（AVRT）；延迟（顺序不变）→ 递减传导旁路参与；不变 → 不能提前/延迟心房（不支持旁路参与，但需考虑左侧/慢旁路假阴性）；伴 VA 阻滞终止 → 旁路参与。",
+      "左侧旁路可加第二个室早或改从 LV 起搏；慢旁路注意假阴性；观察 H-H 间期变化识别隐匿性束室旁路。"
+    ],
+    "pitfalls": [
+      {
+        "text": "只看「室早后心动过速终止」就认为是 AVRT：His 不应期室早终止 AVNRT、或终止伴旁观连接也可见，终止本身不是旁路参与的证据。",
+        "exampleIds": ["e033", "e026"]
+      },
+      {
+        "text": "His 不应期室早使心房「延迟」就当作阴性结果：递减传导旁路可表现为延迟（post-excitation）而非提前，同样是旁路参与的证据。",
+        "exampleIds": ["e031"]
+      },
+      {
+        "text": "只发一次左侧室早：左侧旁路常需第二个期外刺激或双侧心室起搏；单个室早预激指数 <90% 也不排除间隔/右侧旁路。"
+      },
+      {
+        "text": "没确认 PVC 真正落在 His 不应期（His 电位被提前或夺获）就判读，结果无效。"
+      },
+      {
+        "text": "His 不应期室早使 H2 提前且无心房传导：可能来自隐匿性束室旁路，而不是双房室结传导。",
+        "exampleIds": ["e037"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "顺向型 AVRT（旁路参与）",
+        "how": "PVC 提前心房且顺序同心动过速 → 确诊；或延迟心房（递减旁路）；或伴 VA 阻滞终止。"
+      },
+      {
+        "dx": "AVNRT",
+        "how": "PVC 不能提前也不能延迟心房；除非合并旁观慢旁路/连接。"
+      },
+      {
+        "dx": "AVNRT + 旁观旁路",
+        "how": "PVC 可提前心房（旁路旁观）但不能证明其参与；需终止/消融后验证、看自身心动过速是否依赖旁路。"
+      },
+      {
+        "dx": "房性心动过速",
+        "how": "PVC 常不能重置；若 PVC 提前 P 且顺序异常，需警惕旁观旁路。"
+      }
     ],
     "advantages": [
-      "证明旁路参与心动过速的直接证据。"
+      "证明旁路参与心动过速的直接证据，且不受拖带指标假象影响。"
     ],
     "limitations": [
       "慢旁路/左侧旁路可出现假阴性。",
-      "必须确认刺激真的落在 His 不应期且提前夺获心房，否则判读无效。",
-      "AVNRT 合并旁观者旁路时也可见心房提前——不能证明该旁路参与心动过速。"
+      "必须确认刺激真的落在 His 不应期，否则判读无效。",
+      "AVNRT 合并旁观者旁路时也可见心房提前——不能证明该旁路参与心动过速；心室不参与的心动过速（房速）也可被旁观旁路影响。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "His 不应期 VPD/心房预激、预激指数与慢旁路的假阴性。"
+      },
+      {
+        "citation": "Benditt DG, et al. Role of extrastimulus site and tachycardia cycle length in inducibility of atrial preexcitation by premature ventricular stimulation during reciprocating tachycardia. Am J Cardiol. 1987;60(10):811-819. doi:10.1016/0002-9149(87)91029-0",
+        "note": "室早刺激部位与联律间期（预激指数）对心房预激发的影响。"
+      },
+      {
+        "citation": "Divakara Menon SM, et al. J Cardiovasc Electrophysiol. 2009;20(6):702-704.",
+        "exampleId": "e031",
+        "note": "His 不应期室早延迟心房激动且顺序不变 = 递减旁路参与折返。"
+      },
+      {
+        "citation": "Bansal S, Berger RD, Spragg DD. Heart Rhythm. 2015;12(4):845-846.",
+        "exampleId": "e033",
+        "note": "His 同步室早终止心动过速不等于旁路参与折返。"
+      },
+      {
+        "citation": "Doi A, Moriwaki K, Oshita T, et al. JACC Clin Electrophysiol. 2026;12(1):203-216.",
+        "exampleId": "e037",
+        "note": "His 不应期室早提前 H2 且无心房传导：隐匿性束室旁路折返的关键证据。"
+      }
     ]
   },
   {
@@ -311,27 +1075,94 @@
     ],
     "criteria": [
       "心室超速起搏夺获心房后停止起搏，看停止后的顺序：V-A-V（一个逆传 A 后出现下一 H/QRS）→ 房室结或旁路依赖（AVNRT/AVRT）；V-A-A-V（下一 H/QRS 前有两个 A）→ 房速。",
-      "必须排除 pseudo V-A-A-V：逆传 V-A 大于起搏周长（少见 AVNRT 或慢旁路）或 HV 长（A 在 V 前）造成假象；第一个 A 落在起搏周长上的才是被拖带的 A。",
-      "前提：心室起搏确实 1:1 逆传夺获心房（约 80% 患者可做到），否则无法判读。"
+      "必须排除 pseudo V-A-A-V：逆传 V-A 大于起搏周长（少见 AVNRT 或慢旁路）或 HV 长（A 在 V 前）造成假象；第一个 A 落在起搏周长上的才是被拖带的 A；用 His 电位作标记看 V-A-H 序列。",
+      "前提：心室起搏确实 1:1 逆传夺获心房（约 80% 患者可做到），且心房周长被拉到起搏周长、心房激动顺序与心动过速一致，否则无法判读。",
+      "停起搏后第 1、2 个心房波的间距等于起搏周长 → 提示 pseudo V-A-A-V（第一个 A 是被拖带的最后一个 A）。",
+      "其他陷阱：起搏时 VA 文氏/可变传导可呈假性 VA 分离或 V-A-A-V；AH 间期超过心动过速周长可产生假 A-A-V 反应；右室基底部起搏可误夺获 His-Purkinje 使 SA/PPI 假性缩短。",
+      "若无法 1:1 逆传夺获（约 20% 患者），改用其他 maneuver（His 不应期室早、His 旁起搏、心房刺激等）；若心动过速不能被拖带但可被重置，也别只依赖 VOP（非典型 AVNRT 伴旁观连接）。",
+      "拖带停止后同时记录 PPI、SA-VA、ΔHA（见 V-A-V 节点）以及 V-A-A-V（见 V-A-A-V 节点）。"
     ],
     "howto": [
-      "心室超速起搏（VOP）：从 RV 起搏，PCL 比心动过速周长短 10–30 ms（常用 −10～−20 ms）。",
+      "心室超速起搏（VOP）：从 RV 心尖起搏，PCL 比心动过速周长短 10–30 ms（常用 −10～−20 ms）。",
       "持续起搏数秒直到 1:1 逆传夺获心房：确认心房周长被拉长到 PCL、心房激动顺序同心动过速，并找到落在起搏周长上的最后一个被拖带的 A。",
       "停止起搏，逐搏记录停止后的序列：V-A-V（一个逆传 A 后出现下一 H/QRS）还是 V-A-A-V（下一 H/QRS 前有两个 A）。",
-      "先排假 V-A-A-V：看第一个 A 是否落在起搏周长上（属于最后一次拖带）；用 His 电位作标记画 V-A-H 间期来判断。",
+      "先排假 V-A-A-V：看第一个 A 是否落在起搏周长上（属于最后一次拖带）；用 His 电位作标记画 V-A-H 间期来判断；确认第二个 A 的形态/顺序是否与心动过速时相同。",
       "计算 PPI（起搏后间期）、SA-VA、ΔHA（见 V-A-V 节点），供区分 AVNRT 与 AVRT。",
       "若无法 1:1 逆传夺获（约 20% 患者），改用其它 maneuver（His 不应期 PVC、His 旁起搏、心房刺激等）。"
+    ],
+    "pitfalls": [
+      {
+        "text": "停起搏后看到 V-A-A-V 就诊断房速：先看第一个 A 是否落在起搏周长上（最后一个被拖带的 A），并排除长 HV / V-A>PCL 造成的 pseudo V-A-A-V。",
+        "exampleIds": ["e088", "e018", "e183"]
+      },
+      {
+        "text": "起搏已见 VA 传导就判读：必须确认心房周长被拉到 PCL、心房激动顺序同心动过速、并找到最后一个被拖带的 A。"
+      },
+      {
+        "text": "把右室基底部起搏误夺获 His-Purkinje 当作 AVRT 证据（SA/PPI 假性缩短）。",
+        "exampleIds": ["e191"]
+      },
+      {
+        "text": "起搏时 VA 文氏/无法 1:1 夺获仍按 V-A-V / V-A-A-V 判读。",
+        "exampleIds": ["e135"]
+      },
+      {
+        "text": "只在一种起搏部位/一种周长做 VOP：起搏部位与周长可影响反应及假象；VOP 不能拖带时还需其他 maneuver。",
+        "exampleIds": ["e052"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "房性心动过速（V-A-A-V）",
+        "how": "两个 A 都不是拖带 A；下一 H/QRS 前有两个 A；A-A 间期 >PCL；SA-VA 负值；PPI-TCL 长。"
+      },
+      {
+        "dx": "AVNRT / AVRT（V-A-V）",
+        "how": "一个逆传 A 后紧跟下一 H/QRS；再以 ΔHA、最短 V-A、His 不应期室早等进一步区分。"
+      },
+      {
+        "dx": "pseudo V-A-A-V",
+        "how": "第一个 A 落在起搏周长上，或 V-A>PCL/长 HV；用 H 标记看 V-A-H 序列，别数错被拖带的最后一个 A。"
+      }
     ],
     "advantages": [
       "单一 maneuver 就能把房速从所有房室依赖型心动过速中分出来。"
     ],
     "limitations": [
       "V-A-V 只能区分房速与 AVNRT/AVRT，不能进一步区分 AVNRT 与 AVRT。",
-      "pseudo V-A-A-V 会造成误判。",
+      "pseudo V-A-A-V 与双重心房反应等会造成误判。",
       "约 20% 患者无法实现 1:1 逆传夺获。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "V-A-V vs V-A-A-V 的判定、pseudo V-A-A-V 的识别与 VA 夺获前提。"
+      },
+      {
+        "citation": "Veenhuyzen GD, Quinn FR, Wilton SB, et al. PACE. 2011;34(6):767-782.",
+        "exampleId": "e088",
+        "note": "VOP 后 A-A-V 反应的判读与 pseudo A-A-V 陷阱：第 1、2 个心房波间距等于起搏周长。"
+      },
+      {
+        "citation": "Crawford TC, Morady F, Pelosi F Jr. Heart Rhythm. 2007;4:1364-1365.",
+        "exampleId": "e018",
+        "note": "AH 超过心动过速周长时，非典型 AVNRT 可呈假 A-A-V 反应。"
+      },
+      {
+        "citation": "Bogossian H, Hasan F, Zarse M. Herzschr Elektrophys. 2020;31:224-227.",
+        "exampleId": "e183",
+        "note": "慢逆传旁路可造成伪 V-A-A-V 序列。"
+      },
+      {
+        "citation": "Kawamura M, Vedantham V, Dewland TA, Scheinman MM. Heart Rhythm. 2014;11(5):904-906.",
+        "exampleId": "e135",
+        "note": "长文氏 VA 传导可伪装成 VA 分离或 V-A-A-V。"
+      },
+      {
+        "citation": "Nakashima T, Nagase M, Usui T, et al. J Cardiovasc Electrophysiol. 2024;35:2242-2245.",
+        "exampleId": "e191",
+        "note": "右室基底部 VOP 误夺获传导系统，使 SA/PPI 假性缩短。"
+      }
     ]
   },
   {
@@ -342,17 +1173,58 @@
       "lab.vop"
     ],
     "criteria": [
-      "ΔHA = HA(心动过速) − HA(起搏)：<0 ms → AVNRT；>+30 ms → 间隔旁路 AVRT；记录不到逆传 His 时用 H-Asvt − V-Apace（AVNRT 恒 < −30 ms）。",
-      "最短 V-A：<65 ms → 典型 AVNRT；>65 ms → 隐匿旁路 AVRT（间隔旁路 AVRT 不低于 70 ms）。",
-      "His 不应期 PVC 提前心房且心房顺序同心动过速 → 旁路参与；His 旁起搏、同侧束支阻滞对周长的影响可辅助。"
+      "ΔHA（Josephson 定义）= HA(心动过速) − HA(起搏/拖带)：<0 ms → AVNRT；>+30 ms → 间隔旁路 AVRT；记录不到逆传 His 时用 H-Asvt − V-Apace（AVNRT 恒 < −30 ms）。注意文献中也有相反定义（拖带时 HA − 心动过速时 HA：<20 ms 支持 PJRT/ORT，>40 ms 支持非典型 AVNRT/NFRT）——引用数值前必须先确认符号方向。",
+      "最短 V-A：<65 ms → 典型 AVNRT（PPV 约 95%）；>65 ms → 隐匿旁路 AVRT（间隔旁路 AVRT 不低于 70 ms）。",
+      "His 不应期室早提前心房且心房顺序同心动过速 → 旁路参与（AVRT）；延迟心房（顺序不变）→ 递减旁路参与。",
+      "同侧束支阻滞：V-A 及周长延长 >35 ms → 游离壁旁路（右侧 RBBB，左侧 LBBB）；间隔旁路及 AVNRT 不变或 ≤25 ms。",
+      "拖带指标：PPI-TCL ≥115 ms 支持 AVNRT（短 RP 心动过速），长 RP 心动过速用 125 ms（Ho 2013）；慢传导旁路在拖带时递减可使 PPI-TCL、SA-VA、ΔHA 假性增大而呈 AVNRT 样标准——拖带指标冲突时以 His 不应期室早/ΔHA 验证。",
+      "辅助证据：最早心房激动点（居中 vs 偏心）、多重心房 breakthroughs（约 50% AVNRT 可见，单旁路/房速不会）、局部 VA 指数、RV 心尖 vs 基底部起搏的 SA 差异。"
     ],
     "howto": [
       "VOP 停止后确认 V-A-V（一个 A 后紧跟下一 H/QRS）；记录可辨认的逆传 His（记录不到时用 HAsvt − VApace）。",
       "测 ΔHA 与最短 V-A：按 Josephson 定义 ΔHA = HA（心动过速）− HA（起搏/拖带）——<0 ms → AVNRT；>+30 ms → 间隔旁路 AVRT。最短 V-A：<65 ms → 典型 AVNRT；>65 ms → 隐匿旁路 AVRT。",
-      "找最早心房电位：对照 HRA、CS 各极、His 区，确定最早 A 的位置与顺序（居中 vs 偏心）。",
-      "加做 His 不应期 PVC：能提前心房且顺序同心动过速 → 旁路参与（AVRT）；不能 → 支持 AVNRT 或慢旁路等。",
+      "找最早心房电位：对照 HRA、CS 各极、His 区，确定最早 A 的位置与顺序（居中 vs 偏心）；看有无多个近同步的心房 breakthroughs。",
+      "加做 His 不应期 PVC：能提前心房且顺序同心动过速 → 旁路参与（AVRT）；延迟心房 → 递减旁路；不能 → 支持 AVNRT（注意旁观旁路与左侧/慢旁路假阴性）。",
       "需要时加 His 旁起搏（基线）与束支阻滞观察：同侧 BBB 使 V-A 及周长延长 >35 ms → 游离壁旁路。",
       "综合上述证据下结论，不要依赖单一指标。"
+    ],
+    "pitfalls": [
+      {
+        "text": "ΔHA 符号定义不同：Josephson 定义（HAsvt − HApace）<0 → AVNRT、>+30 ms → 间隔旁路；Ho 等用相反方向（HApace − HAsvt）<20 ms 支持 PJRT、>40 ms 支持非典型 AVNRT。引用数值时不看定义会得出相反结论。",
+        "exampleIds": ["e008", "e181"]
+      },
+      {
+        "text": "只凭拖带指标（PPI-TCL / SA-VA / ΔHA）诊断：慢传导旁路拖带时显著递减可使这些指标假性增大，呈现 AVNRT 样标准。",
+        "exampleIds": ["e145", "e179", "e186"]
+      },
+      {
+        "text": "合并 RBBB 时 His 导管可能记录到右束支电位，产生「假性 orthodromic His 夺获」；先确认记录到的确实是 His 电位。",
+        "exampleIds": ["e009"]
+      },
+      {
+        "text": "用 H-Asvt − V-Apace 时不核对逆传 His 是否可辨认；记录不到逆传 His 时应改用该指标，而不是硬用 ΔHA。"
+      },
+      {
+        "text": "最短 V-A 测量不完整：需在心速最快时、所有部位（HRA/CS/His）找最早 A；非典型 AVNRT 的 V-A 可 >150 ms，单看 V-A 阈值会把非典型 AVNRT 误判为 AVRT。"
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "AVNRT",
+        "how": "ΔHA <0、最短 V-A <65 ms（典型）、His 不应期室早不能提前心房、最早 A 居中、多重心房 breakthroughs、PPI-TCL 长。"
+      },
+      {
+        "dx": "间隔旁路 AVRT",
+        "how": "ΔHA >+30 ms、最短 V-A ≥70 ms、His 不应期室早提前心房、His 旁起搏旁路反应。"
+      },
+      {
+        "dx": "游离壁旁路 AVRT",
+        "how": "同侧束支阻滞延长 VA/周长 >35 ms、最早 A 偏心（游离壁侧）。"
+      },
+      {
+        "dx": "慢传导旁路（PJRT）",
+        "how": "拖带指标可似 AVNRT；His 不应期室早延迟/提前心房且顺序不变是决定性证据。"
+      }
     ],
     "advantages": [
       "组合使用可较稳定地区分 AVNRT 与 AVRT。"
@@ -360,10 +1232,42 @@
     "limitations": [
       "ΔHA 依赖可记录的逆传 His（约 15% 记录不到）。",
       "最短 V-A 判读依赖找到最早心房电位（HRA/CS/房室交界）。",
-      "非典型 AVNRT 的 V-A 可 >150 ms，与慢旁路混淆。"
+      "非典型 AVNRT 的 V-A 可 >150 ms，与慢旁路混淆；慢旁路拖带指标可假性 AVNRT 样。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "ΔHA、最短 V-A 65 ms 切点、束支阻滞对周长的影响、多重心房 breakthroughs 的原始定义。"
+      },
+      {
+        "citation": "Michaud GF, Tada H, Chough S, et al. Differentiation of atypical atrioventricular node re-entrant tachycardia from orthodromic reciprocating tachycardia using a septal accessory pathway by the response to ventricular pacing. J Am Coll Cardiol. 2001;38(4):1163-1167. doi:10.1016/s0735-1097(01)01480-2",
+        "note": "心室起搏反应鉴别非典型 AVNRT 与间隔旁路 AVRT（ΔHA / 起搏后 His-A 指标）。"
+      },
+      {
+        "citation": "Ho RT, Frisch DR, Pavri BB, et al. Circ Arrhythm Electrophysiol. 2013;6:597-605.",
+        "exampleId": "e071",
+        "note": "长 RP 室上速拖带：PPI-TCL 界值 125 ms 优于 115 ms。"
+      },
+      {
+        "citation": "Rhim ES, Hillis MB, Mark GE, Ho RT. J Cardiovasc Electrophysiol. 2008;19(5):559-561.",
+        "exampleId": "e008",
+        "note": "PPI 与 SAVA 结论冲突时用 ΔHA 仲裁；注意不同文献 ΔHA 符号方向相反。"
+      },
+      {
+        "citation": "Ho RT. Curr Treat Options Cardio Med. 2015;17:12.",
+        "exampleId": "e181",
+        "note": "相反符号定义的 ΔHA：拖带时 HA − 心动过速时 HA <20 ms 支持 PJRT、>40 ms 支持结性心动过速（非典型 AVNRT）。"
+      },
+      {
+        "citation": "Bennett MT, et al. Circ Arrhythm Electrophysiol. 2011;4:506-509.",
+        "exampleId": "e145",
+        "note": "慢传导间隔旁路拖带可呈 AVNRT 样标准，需其他方法验证。"
+      },
+      {
+        "citation": "Kim R, Kusumoto F, Hsu S, Greenberg ML. Heart Rhythm. 2012;9(12):2083-2085.",
+        "exampleId": "e179",
+        "note": "逆传递减时拖带指标可误判 AVNRT，His 不应期室早后激动心房定 ORT。"
+      }
     ]
   },
   {
@@ -376,24 +1280,92 @@
     "criteria": [
       "真正的 V-A-A-V：停止心室起搏后，在下一 H/QRS 前有两个 A——第二个 A 来自心房电路被重置后的再次心房激动。",
       "先排 pseudo V-A-A-V：第一个 A 若落在起搏周长上（是最后一次被拖带的 A），实为 V-A-V；用 H 作标记看 V-A-H 间期。",
-      "确认真房速后可再用心房拖带/隐匿性拖带区分折返与局灶。"
+      "确认真房速后可再用心房拖带/隐匿性拖带区分折返与局灶。",
+      "其他支持房速的证据：SA-VA 负值（Adeliño 2025：房速全部为负，AVNRT/AVRT 全部为正，AUC 1）；PPI-TCL 长（≥115 ms）；A2-H*-V* 序列（Maruyama 2022：特异性 100%、敏感性 84%）；VA 不 linking；VOP 时房室分离且心房率不变；不同房起搏后恢复 VA 可变。",
+      "V-A-A-V 不是房速专属：快-慢型 AVNRT 可因 AH 超过心动过速周长、双心房反应、上慢径路等呈假 V-A-A-V；ΔAA >26 ms 支持快-慢型 AVNRT。旁观旁路或慢旁路也可造成第二个 A。",
+      "VOP 不能拖带但可被重置（非典型 AVNRT 伴旁观连接）时，不要仅凭 VOP 反应判定房速。"
     ],
     "howto": [
       "VOP 停止后见下一 H/QRS 前有两个 A（V-A-A-V）时，先量第一个 A 的位置。",
       "若第一个 A 落在起搏周长上（即最后一次被拖带的 A）→ 实为 V-A-V（pseudo V-A-A-V）；用 His 电位标记看 V-A-H-V 而不是 V-A-A-V。",
-      "确认真 V-A-A-V：两个 A 都不是起搏拖带的最后一个 A；必要时与窦律/房速时心房顺序对比。",
-      "确认真房速后：做心房拖带/隐匿性拖带，测 PPI−TCL，判断大折返 vs 局灶。",
-      "长 HV 或慢旁路时容易把序列读错，需格外核对。"
+      "确认真 V-A-A-V：两个 A 都不是起搏拖带的最后一个 A；第二个 A 的形态/顺序与心动过速时一致；必要时与窦律/房速时心房顺序对比。",
+      "确认真房速后：做心房拖带/隐匿性拖带，测 PPI−TCL，判断大折返 vs 局灶；也可看 SA-VA（负值支持房速）、A2-H*-V* 序列与 VA 是否 linking。",
+      "长 HV 或慢旁路时容易把序列读错，需格外核对；必要时换起搏部位/周长重复。"
+    ],
+    "pitfalls": [
+      {
+        "text": "看到 V-A-A-V 就诊断房速：V-A-A-V 不是房速专属；快-慢型 AVNRT、旁观旁路、双心房反应均可模拟。",
+        "exampleIds": ["e018", "e173", "e200"]
+      },
+      {
+        "text": "pseudo V-A-A-V：第一个 A 落在起搏周长上 / V-A>PCL / 长 HV 时，实为 V-A-V。",
+        "exampleIds": ["e088", "e183"]
+      },
+      {
+        "text": "不看 A-A 间期：停起搏后第 1、2 个 A 的间距 = PCL 提示 pseudo；真房速的 A-A 间期常 >PCL。"
+      },
+      {
+        "text": "VOP 不能拖带就放弃：VOP 不能拖带但可重置时，需用其他 maneuver 判断房速 vs 非典型 AVNRT。",
+        "exampleIds": ["e052"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "房性心动过速（局灶/折返）",
+        "how": "真 V-A-A-V；SA-VA 负值；PPI-TCL 长；A2-H*-V* 序列；VA 不 linking；房室阻滞下持续。"
+      },
+      {
+        "dx": "非典型 AVNRT（假 V-A-A-V）",
+        "how": "pseudo V-A-A-V：AH 长、第二个 A 来自双心房反应或上慢径逆传；ΔAA >26 ms；His 不应期室早/ΔHA 支持。"
+      },
+      {
+        "dx": "AVRT（慢旁路假 V-A-A-V）",
+        "how": "V-A>PCL 或慢逆传延迟；His 不应期室早提前或延迟心房。"
+      },
+      {
+        "dx": "旁观旁路/连接",
+        "how": "第二个 A 形态与顺序异常（bystander AP），室早/起搏可终止但不伴 VA 阻滞。"
+      }
     ],
     "advantages": [
-      "房速诊断的核心证据。"
+      "房速诊断的核心证据。",
+      "同时列出 SA-VA、A2-H*-V* 等可独立佐证房速的指标。"
     ],
     "limitations": [
       "pseudo V-A-A-V 是经典陷阱。",
-      "长 HV 或慢旁路时更容易误读。"
+      "长 HV 或慢旁路时更容易误读。",
+      "V-A-A-V 不是房速专属，必须结合第二 A 的起源、SA-VA 与 VA linking 等综合判断。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "V-A-A-V 的机制、pseudo V-A-A-V 的识别（第一个 A 落在起搏周长上、用 H 标记看 V-A-H）。"
+      },
+      {
+        "citation": "Adeliño R, et al. Rev Esp Cardiol. 2025. doi:10.1016/j.rec.2025.03.005",
+        "exampleId": "e086",
+        "note": "SA-VA 负值诊断房速：房速全部为负，AVNRT/AVRT 全部为正（AUC 1）。"
+      },
+      {
+        "citation": "Maruyama M, Yamabe H, Takatsuki S, et al. JACC Clin Electrophysiol. 2022;8(10):1289-1300.",
+        "exampleId": "e137",
+        "note": "A2-H*-V* 序列仅见于房速（特异性 100%、敏感性 84%）。"
+      },
+      {
+        "citation": "Kaneko Y, et al. Pacing Clin Electrophysiol. 2022;45(7):839-852.",
+        "exampleId": "e173",
+        "note": "V-A-A-V 不等于房速；ΔAA >26 ms 支持快-慢型 AVNRT。"
+      },
+      {
+        "citation": "Gauri AJ, Knight BP. J Cardiovasc Electrophysiol. 2004;15(2):241-243.",
+        "exampleId": "e200",
+        "note": "起搏后双心房反应不一定是房速；看第二个心房波形态是否与心动过速相同。"
+      },
+      {
+        "citation": "Veenhuyzen GD, Quinn FR, Wilton SB, et al. PACE. 2011;34(6):767-782.",
+        "exampleId": "e088",
+        "note": "pseudo A-A-V：停起搏后第 1、2 个心房波间距等于起搏周长。"
+      }
     ]
   },
   {
@@ -404,16 +1376,58 @@
       "lab.entry"
     ],
     "criteria": [
-      "在 His 记录导管远端起搏 RV 基底部：低输出（不夺获 His）vs 高输出（夺获 His）；比较两种情况的 V-A 间期与心房激动顺序。",
-      "His 夺获与否 V-A 与心房顺序均相同 → 旁路逆传；V-A 随 His 夺获而缩短 → 房室结逆传。",
-      "局限：递减旁路或左侧旁路可被误判为结性；同时夺获心房会造成假象；QRS 变窄只是 His 夺获的替代指标，有 His 电位时以 His 电位为准。"
+      "在 His 记录导管远端起搏 RV 基底部：低输出（不夺获 His）vs 高输出（夺获 His）；比较两种情况下的 V-A 间期与心房激动顺序。",
+      "His 夺获与否 V-A 与心房顺序均相同 → 旁路逆传；V-A 随 His 夺获而缩短且顺序不变 → 房室结逆传。",
+      "判读 His 夺获：QRS 变窄只是 His 夺获的替代指标——可见 His 电位时以 His 电位并入起搏钉/消失为准；一过性 HV 阻滞可让 QRS 不变窄而 SA 已缩短（假性旁路反应）。",
+      "局限：递减旁路或左侧旁路可被误判为结性；同时夺获心房造成假象；2:1 His 夺获 + HH 交替可模拟旁路反应；慢径纵向分离可致 VA 反常延长；结室旁路可在相邻起搏部位呈不同反应。",
+      "一定要确认起搏点在 RV 基底部（His 导管远端所在位置），不是 RV 心尖；从 His 位置稍向心室侧移动，反应可能从旁路型变为结性型。",
+      "结合阻滞线起搏（RV 基底部 vs 心尖：SA1 > SA2 为房室结、SA1 < SA2 为旁路）与低/高输出 His 旁起搏，提高基线逆传判断的可靠性。"
     ],
     "howto": [
       "起搏导管放在 His 记录导管远端/前下方（右室基底靠近 His 区）。",
       "先低输出起搏（只夺获右室心肌：QRS 宽、无 His 夺获）→ 再逐渐升高输出（夺获 His：QRS 变窄、His 电位并入起搏钉）；也可先高输出再逐步降低。",
       "两种夺获下分别测刺激-心房间期（SA/VA）和心房激动顺序：房室结逆传 → His 夺获后 SA 缩短（VA 缩短）；旁路逆传 → His 夺获与否 SA 与心房顺序都不变。",
-      "排混杂：① 高输出直接夺获心房（SA 明显偏短）；② 一过性 HV 阻滞或 2:1 His 夺获可让 QRS 不变窄/VA 看似相同（假旁路反应）——换起搏周长重复；③ 有 His 电位时以 His 电位是否夺获为准。",
-      "局限：递减旁路/左侧旁路可假阴性；必要时用其它证据（心室起搏 VA 特征、His 不应期 PVC、心动过速中 ΔHA 等）。"
+      "排混杂：① 高输出直接夺获心房（SA 明显偏短、顺序改变）；② 一过性 HV 阻滞或 2:1 His 夺获可让 QRS 不变窄/VA 看似相同（假旁路反应）——换起搏周长重复；③ 有 His 电位时以 His 电位是否夺获为准。",
+      "局限：递减旁路/左侧旁路可假阴性；必要时用其它证据（心室起搏 VA 特征、His 不应期室早、心动过速中 ΔHA 等）。"
+    ],
+    "pitfalls": [
+      {
+        "text": "只看 QRS 是否变窄判断 His 夺获：一过性 HV 阻滞使 QRS 不变窄而 SA 已缩短，易误判为旁路反应；有 His 电位时以 His 电位为准。",
+        "exampleIds": ["e001"]
+      },
+      {
+        "text": "固定一个起搏周长就下结论：2:1 His 夺获 + HH 交替可抵消 VA 变化模拟旁路反应，换几个周长（尤其更慢的）重复。",
+        "exampleIds": ["e002"]
+      },
+      {
+        "text": "把递减旁路/左侧旁路的结性反应当作旁路不存在；也把慢径纵向分离的 VA 反常延长当作旁路证据。",
+        "exampleIds": ["e010"]
+      },
+      {
+        "text": "高输出直接夺获心房导致 SA 人为缩短/心房顺序改变：需排除直接心房夺获（SA 明显偏短、顺序变化）。"
+      },
+      {
+        "text": "起搏点稍偏心室侧/远离 His 区时反应可完全不同（隐匿性结室旁路在相邻部位分别呈旁路型与结性型）。",
+        "exampleIds": ["e084"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "房室结逆传",
+        "how": "His 夺获 → VA 缩短，顺序不变；低/高输出心房顺序一致。"
+      },
+      {
+        "dx": "逆传旁路（间隔/右侧）",
+        "how": "His 夺获与否 VA 与心房顺序均不变；可伴旁观/递减特性。"
+      },
+      {
+        "dx": "递减旁路 / 左侧旁路",
+        "how": "可假性结性反应（VA 先长、His 夺获缩短）——不可靠，需其他证据。"
+      },
+      {
+        "dx": "结室/结束旁路",
+        "how": "可在相邻起搏部位同时呈旁路型与结性型反应；His 不应期室早可终止。"
+      }
     ],
     "advantages": [
       "基线（未诱发或无法诱发时）判断逆传路径的经典方法。"
@@ -421,10 +1435,37 @@
     "limitations": [
       "递减旁路/左侧旁路可假阴性或误导。",
       "高输出直接夺获心房可混淆结果。",
-      "输出递增时 His 夺获可被一过性 HV 阻滞掩盖（QRS 不变窄）——不能只看 QRS 是否变窄。"
+      "输出递增时 His 夺获可被一过性 HV 阻滞或 2:1 His 夺获掩盖（QRS 不变窄、VA 看似相同）——不能只看 QRS 是否变窄。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "His 旁起搏的原理、结性与旁路反应的判定及局限。"
+      },
+      {
+        "citation": "Hirao K, Otomo K, Wang X, et al. Para-Hisian pacing. A new method for differentiating retrograde conduction over an accessory AV pathway from conduction over the AV node. Circulation. 1996;94(5):1027-1035. doi:10.1161/01.cir.94.5.1027",
+        "note": "His 旁起搏的原始方法学文献。"
+      },
+      {
+        "citation": "Bhargav A, Velayutham R, Selvaraj RJ. Pacing Clin Electrophysiol. 2025;48(7):722-724.",
+        "exampleId": "e001",
+        "note": "His 夺获被一过性 HV 阻滞掩盖：SA 缩短但 QRS 不变窄，易误判为旁路逆传。"
+      },
+      {
+        "citation": "Co ML, Ho RT. Heart Rhythm. 2022;19(10):1747-1750.",
+        "exampleId": "e002",
+        "note": "2:1 His 夺获 + HH 交替可模拟旁路样反应；换更慢起搏周长重复。"
+      },
+      {
+        "citation": "Ho RT, Logue JP. J Cardiovasc Electrophysiol. doi:10.1111/jce.13884 (accepted article).",
+        "exampleId": "e010",
+        "note": "His 旁起搏 VA 反常延长：慢径纵向分离，不是旁路证据。"
+      },
+      {
+        "citation": "Yamashita S, Takemoto M, Iwasaki M, Okuda M. Heart Rhythm Case Rep. 2025;11(6):551-554.",
+        "exampleId": "e084",
+        "note": "隐匿性结室旁路：His 旁起搏在相邻部位分别呈旁路型与房室结型反应。"
+      }
     ]
   },
   {
@@ -435,26 +1476,101 @@
       "lab.entry"
     ],
     "criteria": [
-      "心动过速中发放心房期外刺激：观察是否提前、延迟或终止下一个心房波（重置）及恢复周期。",
-      "心房刺激的反应（A-V 关系、His 不应期时的反应）可辅助区分房速与 AVNRT/AVRT（P0 简版）。",
-      "心房刺激还可暴露双径路生理（AH 跳跃、回波）。"
+      "心动过速中发放心房期外刺激（APD/PAC）：观察是否提前、延迟或终止下一个心房波（重置）及恢复周长；这反映心房是否在环路内以及环路能否被侵入。",
+      "His 不应期房性早搏（His-refractory APD）：在 His 不应期发放房早——AVNRT 可提前或延迟 His/心动过速（房早经快径侵入、经慢径逆传）；JET 不能被期外刺激重置；房速能否被重置取决于是否侵入房灶/环路（局灶房速通常不能）；顺向型 AVRT 需经房室结前传才能侵入环路。",
+      "房早后 A-V-V-A 反应：房早后出现 A-V-V-A（伴 VA 阻滞）提示房室结在折返环内；快-慢型 AVNRT 合并上部共同通路时也可出现，不是房速专属。",
+      "房早反应可区分 AVNRT 与交界性心动过速（JET）：His 不应期房早能提前/延迟下一个 His → 折返（AVNRT）而非 JET；JET 时 His 不应期心房刺激不能重置心动过速；房早后两个 HH 之和 > 2 个心动过速周长也不符合 JET。",
+      "单次房早使下一 QRS（His）延迟 → 说明房室结在折返环内（支持 AVNRT，排除 JET/His 内折返等）；房室文氏阻滞不终止心动过速 ≠ 房速（非典型 AVNRT 可有下部共同通路阻滞）。",
+      "VA linking 测试：不同心房起搏部位/时长后恢复的 VA 恒定 → 心房与环 linked（AVNRT/AVRT）；VA 可变 → 房速；房性期前刺激示 VA linking 可排房速，但锁定 AVRT 需 His 不应期室早重整心房波。",
+      "心房刺激还可暴露双径路生理（AH 跳跃、回波）与 1:2 房室传导（DAVNNT）；并可观察早搏后 His 与 A 的关系（A-V-V-A 等）及阻滞位置，判断激动侵入哪条径路。"
     ],
     "howto": [
       "心动过速中经 HRA 或 CS 发放心房期外刺激（单个 S2，联律间期 10 ms 递减，或固定联律间期单次刺激）。",
       "观察是否提前/延迟/终止下一次心房激动（重置）；停止后记录恢复周长；注意是否诱发房颤。",
       "在 His 不应期发放心房早搏（His-refractory APD）：AVNRT 可提前或延迟心动过速，JET 通常不能重置。",
-      "观察早搏后 His 与 A 的关系（例如 A-V-V-A 反应）及阻滞位置，判断激动侵入了哪条径路、是否经过上部共同通路。",
-      "也用于寻找双径路：心房 S1S2 见 AH 跳跃/回波。"
+      "观察早搏后 His 与 A 的关系（例如 A-V-V-A 反应）及阻滞位置，判断激动侵入了哪条径路、是否经过上部/下部共同通路。",
+      "也用于寻找双径路：心房 S1S2 见 AH 跳跃/回波；观察房早前后 HH 间期之和与 2 个心动过速周长的关系（>2×TCL 不符合 JET）。",
+      "VA linking：换不同房起搏部位/时长后恢复心动过速，比较 VA 是否恒定。"
+    ],
+    "pitfalls": [
+      {
+        "text": "A-V-V-A 反应就是房速：快-慢型 AVNRT 合并上部共同通路时，房早后也可出现 A-V-V-A 伴 VA 阻滞。",
+        "exampleIds": ["e003"]
+      },
+      {
+        "text": "房室文氏阻滞不终止心动过速 = 房速：非典型 AVNRT 可有下部共同通路阻滞，单次房早提前下一 His 并延迟心房支持 AVNRT。",
+        "exampleIds": ["e072", "e190"]
+      },
+      {
+        "text": "His 不应期房早能重置下一个 His 是折返（而非交界性心律）的证明，不是「被外源起搏驱动」。",
+        "exampleIds": ["e138"]
+      },
+      {
+        "text": "房早后 P 波脱落/心动过速短暂「改变」就判房速：P 波脱落而 QRS 序列不变是快-慢型 AVNRT 的标志性线索。",
+        "exampleIds": ["e177"]
+      },
+      {
+        "text": "房早后 VA linking 可排房速，但房早后 ΔAH<10 ms 不能排除非典型 AVNRT，需 His 不应期室早锁定 AVRT。",
+        "exampleIds": ["e153"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "房室结折返（AVNRT）",
+        "how": "His 不应期房早可提前/延迟 His 或心动过速；房早后延迟下一 QRS；A-V-V-A 亦可；房室阻滞不终止（下部共同通路）。"
+      },
+      {
+        "dx": "交界性心动过速（JET）",
+        "how": "期外刺激不能诱发/终止或重置；腺苷仅短暂阻滞房室；房早后 HH 之和不符合折返。"
+      },
+      {
+        "dx": "房性心动过速",
+        "how": "VA 不 linking；单次房早不能稳定提前 P（局灶）；可伴房室阻滞。"
+      },
+      {
+        "dx": "顺向型 AVRT",
+        "how": "房早经房室结前传可重置（旁路逆传）；His 不应期室早预激/延迟心房锁定旁路。"
+      }
     ],
     "advantages": [
-      "评估心房是否参与环路、能否重置心动过速。"
+      "评估心房是否参与环路、能否重置心动过速。",
+      "可与 JET、AVNRT、房速、AVRT 的关键鉴别点逐一对应。"
     ],
     "limitations": [
       "刺激可能终止心动过速或诱发心房颤动。",
-      "结果受刺激部位、起搏周期与联律间期影响。"
+      "结果受刺激部位、起搏周期与联律间期影响。",
+      "A-V-V-A 等反应并非某一机制专属，需结合房早前后 HH/AA 间期与 His 不应期室早综合判读。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "心房刺激、重置、V-A linking 与 His 不应期房早在机制鉴别中的作用。"
+      },
+      {
+        "citation": "Yoshimura S, Nakatani Y, Kaseno K, Nakamura K, Naito S. J Arrhythm. 2023;39(6):965-968.",
+        "exampleId": "e003",
+        "note": "快-慢型 AVNRT 伴上部共同通路：房早后可出现 A-V-V-A 伴 VA 阻滞；房早可提前 His 并区分 JET。"
+      },
+      {
+        "citation": "Itoh T, Kimura M, Ishida Y, Tomita H. J Cardiovasc Electrophysiol. 2018; doi:10.1111/jce.13646.",
+        "exampleId": "e072",
+        "note": "单次房早提前下一 His 并延迟心房，支持非典型 AVNRT；房室文氏阻滞不终止不等于房速。"
+      },
+      {
+        "citation": "Arias MA, Puchol A, Castellanos E, Morady F. Heart Rhythm. 2010;7(9):1333-1335.",
+        "exampleId": "e190",
+        "note": "单次心房期前刺激使下一 QRS 延迟，提示房室结在折返环内。"
+      },
+      {
+        "citation": "Mohanan Nair KK, et al. Indian Pacing Electrophysiol J. 2016;16(6):205-208.",
+        "exampleId": "e153",
+        "note": "房早后 VA linking 可排房速，His 不应期室早重整心房波锁定 AVRT。"
+      },
+      {
+        "citation": "Padanilam BJ, Arunthamakun J, Joshi N, et al. Heart Rhythm. 2025;doi:10.1016/j.hrthm.2025.06.027.",
+        "exampleId": "e138",
+        "note": "His 不应期房早能重置下一个 His = 折返，而非交界性心律。"
+      }
     ]
   },
   {
@@ -465,27 +1581,111 @@
       "lab.entry"
     ],
     "criteria": [
-      "心房拖带：起搏后间期（PPI）与心动过速周长（TCL）的差 PPI-TCL 可区分房速与大折返房速，并定位关键峡部（隐匿性拖带）。",
-      "ΔHA（心动过速时的 H-A 与起搏时 H-A 之差）有助于区分房速与 AVNRT/AVRT（P0 简版，详见 Josephson 第 7 章）。",
-      "起搏部位越靠近环路/峡部，PPI 越接近 TCL。"
+      "心房拖带：起搏后间期（PPI）与心动过速周长（TCL）之差 PPI−TCL 可区分房速与大折返房速，并定位关键峡部（隐匿性拖带：PPI 接近 TCL、心房激动顺序与体表 P/F 波形态同心动过速）。",
+      "心室拖带的 SA−VA：起搏拖带时刺激-心房间期（SA）减心动过速 VA 间期，≥85 ms 支持 AVNRT，<85 ms 支持 AVRT；慢传导间隔旁路可呈 AVNRT 样拖带标准（Bennett 2011），需结合其他证据。",
+      "PPI−TCL：短 RP 心动过速 ≥115 ms 提示 AVNRT；长 RP 心动过速界值用 125 ms（Ho 2013：<125 ms 可排除非典型 AVNRT，>125 ms 不能确诊）；非典型房扑的 PPI−TCL 可为负（慢传导峡部）。",
+      "ΔHA（Josephson 定义：HA(心动过速) − HA(起搏/拖带)）：<0 ms → AVNRT；>+30 ms → 间隔旁路 AVRT；记录不到逆传 His 时用 H-Asvt − V-Apace（AVNRT 恒 < −30 ms）。相反符号定义（拖带时 HA − 心动过速时 HA）：<20 ms 支持 PJRT/ORT，>40 ms 支持非典型 AVNRT/NFRT（Ho）——引用前先确认符号方向。",
+      "起搏部位越靠近环路/峡部，PPI 越接近 TCL；不同起搏部位 PPI 不同；心室拖带首选 RV 心尖，RV 基底部可误夺获 His-Purkinje 使 SA/PPI 假短。",
+      "判读前提：稳定夺获（最好为隐匿性拖带、无融合）、不终止心动过速；拖带指标互相矛盾时用 ΔHA 仲裁；慢传导旁路可使拖带指标假性增大（AVNRT 样）；不要依赖单一指标。",
+      "补充：心房拖带时 AH 反常缩短、以及 His 不应期室早，可推翻 AVNRT 样拖带指标而指向 ORT。"
     ],
     "howto": [
       "拖带起搏：从心室（RV）或心房（HRA/CS）发放 S1S1，PCL 比心动过速周长短 10–30 ms，持续数秒，直至夺获且不终止心动过速。",
-      "停止起搏后测 PPI（起搏后间期，最后刺激→恢复的第一个环路上激动）− TCL；记录停止后的序列（V-A-V / V-A-A-V）。",
-      "心室拖带时测 ΔHA（按 Josephson 定义：HA（心动过速）− HA（拖带））与 SAVA（SA−VA），与 PPI 一起判读；互相矛盾时用 ΔHA 仲裁。",
+      "停止起搏后测 PPI（起搏后间期，最后刺激 → 恢复的第一个环路上激动）− TCL；记录停止后的序列（V-A-V / V-A-A-V）。",
+      "心室拖带时测 ΔHA（按 Josephson 定义：HA（心动过速）− HA（拖带））与 SA−VA（SA−VA），与 PPI 一起判读；互相矛盾时用 ΔHA 仲裁。",
       "心房拖带/大折返房速：找隐匿性拖带——心房激动顺序与体表 P 波形态同心动过速、刺激信号至局部电位间期 = 传导时间、PPI 接近 TCL → 起搏点在关键峡部附近；PPI 越长离环路越远。",
       "判读前提：稳定夺获（最好为隐匿性拖带、无融合）、不终止心动过速；不同起搏部位 PPI 不同。"
     ],
+    "pitfalls": [
+      {
+        "text": "把 PPI−TCL 115 ms 界值套用到所有 SVT：长 RP 心动过速用 125 ms；非典型房扑的 PPI−TCL 甚至可为负；慢传导旁路可 >115/125 ms 假装 AVNRT。",
+        "exampleIds": ["e071", "e012", "e186"]
+      },
+      {
+        "text": "拖带指标互相矛盾时不知取舍：ΔHA（按 Josephson 定义）可作为仲裁。",
+        "exampleIds": ["e008"]
+      },
+      {
+        "text": "PPI−TCL >115 ms 就诊断 AVNRT，忽略慢传导旁路递减可使 PPI 假性延长；His 不应期室早可推翻拖带指标。",
+        "exampleIds": ["e179", "e186"]
+      },
+      {
+        "text": "右室基底部起搏误夺获 His-Purkinje 使 SA/PPI 假性缩短，误判 AVRT。",
+        "exampleIds": ["e191"]
+      },
+      {
+        "text": "ΔHA 符号约定混淆（Josephson 定义与 Ho 定义方向相反）；不确认定义就直接引用切点。",
+        "exampleIds": ["e008", "e181"]
+      },
+      {
+        "text": "未确认稳定夺获/隐匿性拖带（有融合、终止）就测 PPI。"
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "AVNRT",
+        "how": "PPI−TCL 长（≥115/125 ms）、SA−VA ≥85 ms、ΔHA <0（Josephson 定义）、His 不应期室早不能提前心房。"
+      },
+      {
+        "dx": "顺向型 AVRT（含慢旁路）",
+        "how": "PPI−TCL 短（<115 ms，长 RP <125 ms）、SA−VA <85 ms、ΔHA >+30 ms；慢旁路可假性 AVNRT 样，需 His 不应期室早。"
+      },
+      {
+        "dx": "房速（大折返）",
+        "how": "心房拖带 PPI−TCL 接近 0、隐匿性拖带、SA−VA 负值。"
+      },
+      {
+        "dx": "局灶房速",
+        "how": "拖带不能/重置后非进行性，PPI 长，房室阻滞下持续。"
+      }
+    ],
     "advantages": [
-      "房速/房扑机制判断与峡部定位的核心工具。"
+      "房速/房扑机制判断与峡部定位的核心工具。",
+      "多个指标（PPI−TCL、SA−VA、ΔHA）可交叉验证。"
     ],
     "limitations": [
       "需要稳定夺获、无融合且不终止心动过速。",
-      "拖带对心房的非特异性影响会干扰房速鉴别时的判读。"
+      "拖带对心房的非特异性影响会干扰房速鉴别时的判读。",
+      "慢传导旁路、递减传导及起搏部位会影响指标，使其假性偏向另一机制。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias",
-      "Josephson 7th ed., Ch.9 Atrial Flutter and Fibrillation"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "ΔHA、PPI、拖带与重置在 SVT 鉴别中的定义。"
+      },
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.9 Atrial Flutter and Fibrillation.",
+        "note": "隐匿性拖带、PPI 与峡部定位。"
+      },
+      {
+        "citation": "Knight BP, Zivin A, Souza J, et al. A technique for the rapid diagnosis of atrial tachycardia in the electrophysiology laboratory. J Am Coll Cardiol. 1999;33(3):775-781. doi:10.1016/s0735-1097(98)00614-7",
+        "note": "PPI−TCL 快速诊断房速的经典文献。"
+      },
+      {
+        "citation": "Ho RT, Frisch DR, Pavri BB, et al. Circ Arrhythm Electrophysiol. 2013;6:597-605.",
+        "exampleId": "e071",
+        "note": "长 RP 室上速拖带：PPI-TCL 125 ms 优于 115 ms。"
+      },
+      {
+        "citation": "Bennett MT, et al. Circ Arrhythm Electrophysiol. 2011;4:506-509.",
+        "exampleId": "e145",
+        "note": "慢传导间隔旁路拖带可呈 AVNRT 样标准，需其他方法验证。"
+      },
+      {
+        "citation": "Rhim ES, Hillis MB, Mark GE, Ho RT. J Cardiovasc Electrophysiol. 2008;19(5):559-561.",
+        "exampleId": "e008",
+        "note": "PPI 与 SAVA 结论冲突时用 ΔHA 仲裁；注意符号方向。"
+      },
+      {
+        "citation": "Ho RT, Patel U, Weitz HH. Heart Rhythm. 2010;7:714-715.",
+        "exampleId": "e186",
+        "note": "拖带指标均指向 AVNRT，但 His 不应期室早延迟心房并重置，确诊慢旁路 AVRT。"
+      },
+      {
+        "citation": "Johner N, Namdar M, Shah DC. J Cardiovasc Electrophysiol. 2025;36:2692-2711.",
+        "exampleId": "e012",
+        "note": "非典型房扑：PPI−TCL 为负提示慢传导峡部。"
+      }
     ]
   },
   {
@@ -497,19 +1697,97 @@
       "lab.atrial-extrastimulus"
     ],
     "criteria": [
-      "典型（慢-快型）：短 RP、QRS 末端逆传 P（假性 r'/S）；非典型（快-慢型）：长 RP，V-A 可 >150 ms。",
-      "支持点：最短 V-A <65 ms、ΔHA <0 ms、His 不应期 PVC 不能提前心房、无旁路参与证据。",
-      "双径路生理（AH 跳跃、回波）是基质，但不等于一定就是临床心动过速的机制。"
+      "典型（慢-快型）：短 RP、QRS 末端逆传 P（假性 r'/S）；非典型（快-慢型）：长 RP，V-A 可 >150 ms；慢-慢型：V-A 可变、常 >150 ms。",
+      "支持点：最短 V-A <65 ms（典型，PPV 约 95%）、ΔHA <0 ms（Josephson 定义）、His 不应期室早不能提前心房、无旁路参与证据。",
+      "双径路生理（AH 跳跃、回波）是基质，但不等于一定就是临床心动过速的机制；1:2 心室反应是双径路的特异标志。",
+      "解剖基础：典型 AVNRT 折返环在 Koch 三角内，慢径 = 房室结下延伸，快径 = 房间隔工作心肌至房室结的连接。",
+      "非典型 AVNRT：长 RP；I 导联 P 波正向或等电位；最早心房激动在 His/CS 口（或左房下外侧延伸等变异）；His 不应期房早可重置；PPI−TCL >125 ms；His 不应期室早不能提前心房。",
+      "AVNRT 中心房是旁观者：约 13% 可伴房室阻滞；房室阻滞/腺苷阻滞后心动过速持续不能排除 AVNRT。",
+      "鉴别警示：结室/结束旁路折返、交界性心动过速、DAVNNT、以及 His 旁房速经慢径前传均可模拟 AVNRT；多重心房 breakthroughs（约 50%）是 AVNRT 的特征之一。"
+    ],
+    "pitfalls": [
+      {
+        "text": "His 不应期室早终止心动过速就认为不是 AVNRT：AVNRT 也可被 His 不应期室早终止（尤其合并旁观连接），终止本身非特异。",
+        "exampleIds": ["e026", "e033"]
+      },
+      {
+        "text": "PPI−TCL 115 ms 一刀切：长 RP 的非典型 AVNRT 需用 125 ms，且慢旁路可假性延长。",
+        "exampleIds": ["e071", "e060"]
+      },
+      {
+        "text": "房室阻滞/腺苷后心动过速持续就排除 AVNRT：心房是旁观者，AVNRT 可耐受房室阻滞。",
+        "exampleIds": ["e195", "e177"]
+      },
+      {
+        "text": "偏心逆传/左侧消融成功就诊断旁路：非典型 AVNRT 可呈偏心逆传或慢径左房下外侧延伸。",
+        "exampleIds": ["e064", "e098"]
+      },
+      {
+        "text": "His 旁房速经慢径前传可伪装成典型 AVNRT：PAC 不重置是关键；不是所有短 RP 窄 QRS 都是 AVNRT。",
+        "exampleIds": ["e155", "e222"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "顺向型 AVRT",
+        "how": "最短 V-A >65 ms（间隔 ≥70 ms）、ΔHA >+30 ms、His 不应期室早提前心房、同侧 BBB 延长 VA >35 ms（游离壁）。"
+      },
+      {
+        "dx": "房性心动过速",
+        "how": "房室阻滞/分离不终止、VA 不 linking、V-A-A-V、心房拖带、P 波形态异常。"
+      },
+      {
+        "dx": "PJRT / 慢传导旁路 AVRT",
+        "how": "无休止长 RP；His 不应期室早延迟或提前心房且顺序不变；PPI−TCL <125 ms 支持 ORT。"
+      },
+      {
+        "dx": "交界性心动过速（JET）",
+        "how": "不能被期外刺激诱发/终止、腺苷仅短暂阻滞；His 不应期房早不能重置。"
+      },
+      {
+        "dx": "结室/结束旁路折返（NFRT）",
+        "how": "His 不应期室早终止/重置；房室分离下持续；慢径消融无效；AH 间期异常。"
+      }
     ],
     "advantages": [
-      "多数可由 VOP + ΔHA / 最短 V-A 组合确诊。"
+      "多数可由 VOP + ΔHA / 最短 V-A 组合确诊。",
+      "房室阻滞耐受、多重心房 breakthroughs 等特征有助排除 AVRT/房速。"
     ],
     "limitations": [
       "非典型 AVNRT 与房速、慢旁路 AVRT 易混。",
-      "合并旁观者旁路时 His 不应期 PVC 可假阳性。"
+      "合并旁观者旁路或结室旁路时 His 不应期室早可假阳性/终止心动过速。",
+      "慢径可呈左侧延伸/偏心逆传，容易误判为旁路。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "AVNRT 的典型/非典型定义、诊断切点与多重心房 breakthroughs。"
+      },
+      {
+        "citation": "Katritsis DG. Heart Rhythm. 2026;23(2):485-493.",
+        "exampleId": "e122",
+        "note": "典型 AVNRT 折返环在 Koch 三角内；慢径为房室结下延伸、快径为房间隔连接。"
+      },
+      {
+        "citation": "Ng KS, Lauer MR, Young C, et al. Am J Cardiol. 1996;77(12):1129-1132.",
+        "exampleId": "e017",
+        "note": "长 RP 心动过速 I 导联 P 波正向/等电位支持非典型 AVNRT。"
+      },
+      {
+        "citation": "Ho RT, Frisch DR, Pavri BB, et al. Circ Arrhythm Electrophysiol. 2013;6:597-605.",
+        "exampleId": "e071",
+        "note": "长 RP 室上速 PPI−TCL 125 ms 界值。"
+      },
+      {
+        "citation": "Jastrzebski M. PACE. 2007;30(12):1542-1545.",
+        "exampleId": "e064",
+        "note": "偏心逆传与左侧消融成功可发生于非典型 AVNRT，His 前室早不预激心房可排除旁间隔旁路。"
+      },
+      {
+        "citation": "Liu R, Gu W, Ma H, Xiong N. J Electrocardiol. 2026;96:154358.",
+        "exampleId": "e155",
+        "note": "His 旁房速经慢径前传可伪装成典型 AVNRT，PAC 不重置是关键。"
+      }
     ]
   },
   {
@@ -523,20 +1801,99 @@
     ],
     "criteria": [
       "顺向型：房室结/His-Purkinje 前传、旁路逆传；RP 固定（不随周期变化），最短 V-A >65 ms（间隔旁路不低于 70 ms）。",
-      "确诊旁路参与：His 不应期 PVC 提前心房且心房顺序同心动过速；His 旁起搏或 ΔHA >+30 ms 提示间隔旁路。",
-      "同侧束支阻滞使 V-A 与周长延长 >35 ms 可定位游离壁旁路（右侧 RBBB，左侧 LBBB）。"
+      "确诊旁路参与：His 不应期室早提前心房且心房顺序同心动过速；His 旁起搏或 ΔHA >+30 ms 提示间隔旁路。",
+      "同侧束支阻滞使 V-A 与周长延长 >35 ms 可定位游离壁旁路（右侧 RBBB，左侧 LBBB）；间隔旁路不变或 ≤25 ms。",
+      "慢传导（递减）旁路（含 PJRT、Coumel）：长 RP、无休止/持续性、年轻；His 不应期室早可延迟（而非提前）心房且顺序不变；拖带指标可假性 AVNRT 样（PPI−TCL 假性延长）。",
+      "AVRT 必须 1:1 房室与室房传导：房室阻滞/分离（自发、腺苷或机械）终止心动过速；若阻滞后心动过速持续则排除 AVRT。",
+      "旁路定位：最早逆传心房激动顺序、束支阻滞影响、起搏标测（上游插入点）、三维标测最早逆传心房激动点；间隔旁路与 AVNRT 的逆传心房激动顺序可以几乎相同。",
+      "逆向型 AVRT：旁路前传、房室结/第二旁路逆传；宽 QRS、预激；少见（约 5–10%），需与室速及预激性房扑鉴别。",
+      "相关特殊情形：多条旁路（10–30%）、Mahaim/房束旁路（前向递减、无逆传）、心外膜/冠状窦肌旁路；显性预激危险分层（房颤最短预激 R-R <220 ms 为高危）。"
+    ],
+    "pitfalls": [
+      {
+        "text": "以 RP 固定就诊断 AVRT：AVNRT 也有固定 RP；需最短 V-A、His 不应期室早、ΔHA 等。"
+      },
+      {
+        "text": "拖带指标像 AVNRT 就排除 AVRT：慢传导旁路递减可致 PPI−TCL/ΔHA 假性延长；His 不应期室早延迟或提前心房可推翻。",
+        "exampleIds": ["e179", "e186"]
+      },
+      {
+        "text": "房室阻滞（腺苷或机械）后心动过速持续：AVRT 必须 1:1 传导，阻滞后持续可排除 AVRT（指向 AVNRT/房速）。",
+        "exampleIds": ["e212"]
+      },
+      {
+        "text": "把偏心心房激动/左侧消融成功当作旁路证据：非典型 AVNRT 可偏心逆传、慢径可左侧延伸。",
+        "exampleIds": ["e064"]
+      },
+      {
+        "text": "窦律无预激、基线 EPS 阴性就排除旁路：隐匿性旁路可在异丙肾上腺素激发后显现。",
+        "exampleIds": ["e149"]
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "AVNRT",
+        "how": "最短 V-A <65 ms、ΔHA <0、His 不应期室早不能提前心房、居中激动（可多重心房 breakthroughs）。"
+      },
+      {
+        "dx": "房性心动过速",
+        "how": "VOP 后 V-A-A-V、VA 不 linking、房室阻滞不终止、PPI−TCL 长。"
+      },
+      {
+        "dx": "慢传导/递减旁路（PJRT）",
+        "how": "无休止长 RP、年轻；His 不应期室早延迟心房且顺序不变；下壁 P 波深倒。"
+      },
+      {
+        "dx": "结室/结束旁路折返（NFRT）",
+        "how": "His 不应期室早终止、房室分离下持续、AH 间期异常；慢径消融无效。"
+      },
+      {
+        "dx": "Mahaim/房束旁路介导的逆向型 AVRT",
+        "how": "窦律无 delta 波、前向递减传导，LBBB 型宽 QRS，心房递增起搏暴露预激。"
+      }
     ],
     "advantages": [
-      "组合标准可证明旁路参与并初步定位。"
+      "组合标准可证明旁路参与并初步定位。",
+      "慢旁路/PJRT 的识别要点单独列出，减少漏诊。"
     ],
     "limitations": [
       "慢传导/递减旁路可有不典型表现（假阴性或长 RP）。",
-      "多条旁路时表现复杂。",
+      "多条旁路、心外膜/冠状窦肌旁路时表现复杂，消融可能失败或复发。",
       "间隔旁路与 AVNRT 的逆传心房激动顺序可以几乎相同。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias",
-      "Josephson 7th ed., Ch.8 Preexcitation Syndromes"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "顺向型 AVRT 的 V-A 特征、His 不应期 VPD、束支阻滞定位与慢旁路表现。"
+      },
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.8 Preexcitation Syndromes.",
+        "note": "旁路分类与定位、束支阻滞 V-A 标准、逆向型 AVRT 与多条旁路。"
+      },
+      {
+        "citation": "Brugada J, et al. 2019 ESC Guidelines for the management of patients with supraventricular tachycardia. Eur Heart J. 2020;41(5):655-720.",
+        "note": "AVRT 的临床识别与处理。"
+      },
+      {
+        "citation": "Kim R, Kusumoto F, Hsu S, Greenberg ML. Heart Rhythm. 2012;9(12):2083-2085.",
+        "exampleId": "e179",
+        "note": "逆传递减时拖带指标可误判 AVNRT，His 不应期室早后激动心房定 ORT。"
+      },
+      {
+        "citation": "Ho RT, Patel U, Weitz HH. Heart Rhythm. 2010;7:714-715.",
+        "exampleId": "e186",
+        "note": "拖带指标均指向 AVNRT，但 His 不应期室早延迟心房并重置，确诊慢旁路 AVRT。"
+      },
+      {
+        "citation": "Intini A, Stambler B, Varma N. J Cardiovasc Electrophysiol. 2003;14(12):1379-1381.",
+        "exampleId": "e212",
+        "note": "房室阻滞下心动过速持续排除 AVRT；His 早搏终止排除房速。"
+      },
+      {
+        "citation": "Wang T, Zheng X. Front Cardiovasc Med. 2026;13:1925026.",
+        "exampleId": "e149",
+        "note": "异丙肾上腺素激发揭示基线隐匿的右前间隔旁路。"
+      }
     ]
   },
   {
@@ -550,10 +1907,56 @@
     "criteria": [
       "房速：心房电路或灶，房室结与心室非必需；可耐受房室阻滞，房室分离不终止心动过速。",
       "VOP 后 V-A-A-V（排除 pseudo）、无 V-A linking；心房拖带/隐匿性拖带用于机制与峡部定位。",
-      "房速分类：折返性（窦房结折返、心房内折返）、自律性、触发活动。"
+      "房速分类：非折返（自律性、触发活动）、局灶折返、宏折返（新分类，Kahle 2026）。",
+      "诊断证据：SA−VA 负值（房速全部为负，AVNRT/AVRT 全部为正）；PPI−TCL 长；A2-H*-V* 序列仅见于房速（特异性 100%）；不同房起搏后 VA 可变；心室刺激不能影响心动过速；VOP 时房室分离且心房率不变；房早不能重置（局灶）。",
+      "与 AVNRT/AVRT 鉴别要点：房室阻滞下继续；P 波形态与心房激动顺序异常；VA linking 缺如；His 不应期房早不能重置；拖带反应。",
+      "房速起源定位：P 波形态/电轴（V1 正向 → 左房等）；冠状窦激活模式；高密度标测；拖带/隐匿性拖带寻找关键峡部。",
+      "特殊类型：窦房结折返性心动过速（P 波同窦律）、大折返房速/非典型房扑、房室结周围/卵圆窝/心耳起源的局灶房速、冠状窦参与环路的折返性房速。"
+    ],
+    "pitfalls": [
+      {
+        "text": "V-A-A-V 就是房速：快-慢型 AVNRT 等可呈假 V-A-A-V。",
+        "exampleIds": ["e018", "e173"]
+      },
+      {
+        "text": "用腺苷/房室阻滞反应判定机制：草率；某些触发活动房速可被腺苷终止，而 AVNRT 可耐受房室阻滞。"
+      },
+      {
+        "text": "认为房速一定耐受房室阻滞：AVNRT 也可耐受阻滞；反之 AVRT 不能。"
+      },
+      {
+        "text": "用单一指标（V-A-A-V、SA−VA、PPI 等）诊断房速：需多指标与起搏操作联合。",
+        "exampleIds": ["e214"]
+      },
+      {
+        "text": "长 RP + 房室阻滞不终止就直接诊断房速：仍要想到快-慢型 AVNRT/慢径（房早反应、His 不应期房早可重置）。",
+        "exampleIds": ["e072", "e190", "e177"]
+      },
+      {
+        "text": "混淆局灶房速与折返性房速/大折返：看拖带（隐匿性拖带、PPI−TCL）和是否可重复诱发及终止方式。"
+      }
+    ],
+    "differentials": [
+      {
+        "dx": "非典型 AVNRT",
+        "how": "I 导联 P 波正向/等电位、His 周围最早心房激动、PPI−TCL >125 ms、His 不应期房早重置、不出现 A2-H*-V* 序列。"
+      },
+      {
+        "dx": "顺向型 AVRT（慢旁路/PJRT）",
+        "how": "His 不应期室早提前/延迟心房、VA linking、无休止病程、下壁 P 波深倒。"
+      },
+      {
+        "dx": "典型/非典型心房扑动（大折返房速）",
+        "how": "F 波、CS 激活模式、拖带/隐匿性拖带、PPI−TCL ≈0 定位峡部。"
+      },
+      {
+        "dx": "交界性心动过速（JET）/ DAVNNT",
+        "how": "JET 不能被程序刺激诱发/终止、房室分离；DAVNNT 为 1 个 P 后 2 个 QRS。"
+      }
     ],
     "advantages": [
-      "VOP + 心房拖带是房速诊断与定位的核心。"
+      "VOP + 心房拖带是房速诊断与定位的核心。",
+      "列出 SA−VA、A2-H*-V* 等可独立佐证房速的指标。"
     ],
     "limitations": [
       "pseudo V-A-A-V 造成假阳性。",
@@ -561,7 +1964,35 @@
       "局灶与折返房速的区别需进一步拖带/标测确认。"
     ],
     "refs": [
-      "Josephson 7th ed., Ch.7 Supraventricular Tachycardias"
+      {
+        "citation": "Josephson ME. Clinical Cardiac Electrophysiology, 7th ed. Ch.7 Supraventricular Tachycardias.",
+        "note": "房速的定义、机制分类、V-A linking 与起搏反应。"
+      },
+      {
+        "citation": "Adeliño R, et al. Rev Esp Cardiol. 2025. doi:10.1016/j.rec.2025.03.005",
+        "exampleId": "e086",
+        "note": "SA−VA 负值诊断房速（AUC 1）。"
+      },
+      {
+        "citation": "Maruyama M, Yamabe H, Takatsuki S, et al. JACC Clin Electrophysiol. 2022;8(10):1289-1300.",
+        "exampleId": "e137",
+        "note": "A2-H*-V* 序列仅见于房速（特异性 100%、敏感性 84%）。"
+      },
+      {
+        "citation": "Kahle AK, et al. Herzschr Elektrophys. 2026. doi:10.1007/s00399-026-01148-3",
+        "exampleId": "e013",
+        "note": "房速新分类：非折返、局灶折返与宏折返。"
+      },
+      {
+        "citation": "Vaishnav AS, Vyas A, Lokhandwala Y. J Innov Card Rhythm Manag. 2021;12(1):4372-4374.",
+        "exampleId": "e124",
+        "note": "VOP 出现房室分离且心房率不变即可确诊房速。"
+      },
+      {
+        "citation": "Ito T, Kaneko Y, Taniguchi Y, et al. PACE. 2000;23(12):2128-2130.",
+        "exampleId": "e045",
+        "note": "心室刺激不能影响心动过速、心房周长先变，提示房速而非 AVNRT。"
+      }
     ]
   }
 ]

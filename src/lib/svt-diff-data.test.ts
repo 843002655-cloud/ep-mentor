@@ -35,8 +35,17 @@ const NODE_IDS = [
 
 describe("svt-diff data", () => {
   it("nodes.json passes validation and has the 21 expected ids in order", () => {
-    assert.deepEqual(validateNodes(nodes), []);
+    assert.deepEqual(validateNodes(nodes, examples), []);
     assert.deepEqual(nodes.map((n) => n.id), NODE_IDS);
+  });
+  it("every node has pitfalls, differentials and refs with notes; no leftover P0 placeholders", () => {
+    for (const n of nodes) {
+      assert.ok(n.pitfalls.length >= 3, `${n.id} needs >=3 pitfalls`);
+      assert.ok(n.differentials.length >= 2, `${n.id} needs >=2 differentials`);
+      assert.ok(n.refs.length >= 3, `${n.id} needs >=3 refs`);
+      const blob = JSON.stringify(n);
+      assert.ok(!/P0|暂不展开|简版/.test(blob), `${n.id} still contains placeholder text`);
+    }
   });
   it("examples.json passes validation", () => {
     assert.deepEqual(validateExamples(examples, nodes), []);
