@@ -6,6 +6,7 @@ import {
   buildAskMessages,
   createDailyQuota,
   runAsk,
+  retrieveForAsk,
 } from "./svt-diff-ask";
 import type { SvtExample, SvtNode } from "./svt-diff";
 
@@ -24,15 +25,15 @@ const node: SvtNode = {
 const ex: SvtExample = {
   id: "e001",
   kind: "mechanism",
-  title_zh: "示例例",
-  source: { citation: "c", files: ["a.pdf"] },
+  title_zh: "His 旁起搏的假性旁路反应",
+  source: { citation: "Author A. J Test Electrophysiol. 2025;1:1-2.", files: ["a.pdf"] },
   tags: { nodes: ["lab.vop"], traps: [] },
   figures: [{ src: "/svt-diff/e001/fig1.webp", label: "F1" }],
-  stem: "题干内容",
+  stem: "题干内容 His 旁起搏 QRS 不变窄但 SA 缩短",
   question: "机制？",
   options: ["A", "B", "C", "D"],
   answerIndex: 1,
-  explanation: ["解析内容"],
+  explanation: ["解析内容 假性旁路反应"],
   takeaway: "要点",
   reviewed: false,
 };
@@ -78,10 +79,42 @@ describe("svt-diff ask", () => {
     assert.ok(sys.includes("房速"));
     assert.ok(sys.includes("定义出处"));
   });
+  it("example context includes the example's source citation", () => {
+    const req = { scope: "example" as const, exampleId: "e001", question: "机制？" };
+    const ctx = resolveAskContext(req, [node], [ex]);
+    assert.equal(ctx.ok, true);
+    const msgs = buildAskMessages(req, ctx.ok ? ctx.ctx : {});
+    assert.ok(msgs[0].content.includes("文献出处：Author A. J Test Electrophysiol. 2025;1:1-2."));
+  });
   it("free-scope system prompt does not assume attached material", () => {
     const msgs = buildAskMessages({ scope: "free", question: "q" }, {});
     assert.ok(!msgs[0].content.includes("材料未提及"));
     assert.ok(!msgs[0].content.includes("下面给出的材料"));
+  });
+  it("retrieves related site material for free-scope questions and injects it into the system context", async () => {
+    assert.equal(retrieveForAsk({ scope: "free", question: "q" }, {}, [node], [ex]).length, 0);
+    let captured: { role: string; content: string }[] = [];
+    const r = await runAsk(
+      { scope: "free", question: "His 旁起搏 QRS 不变窄 SA 缩短 假性旁路反应 机制" },
+      [node],
+      [ex],
+      {
+        ask: async (messages) => {
+          captured = messages;
+          return "答案";
+        },
+      }
+    );
+    assert.equal(r.status, 200);
+    const sys = captured[0].content;
+    assert.ok(sys.includes("站内资料检索结果"));
+    assert.ok(sys.includes("例子 e001"));
+    assert.ok(sys.includes("Author A. J Test Electrophysiol."));
+    assert.ok(sys.includes("优先据此回答"));
+  });
+  it("does not include the current node itself among retrieval hits", () => {
+    const hits = retrieveForAsk({ scope: "node", nodeId: "lab.vop", question: "V-A-V 反应" }, { node }, [node], [ex]);
+    assert.ok(hits.every((h) => h.doc.id !== "node:lab.vop"));
   });
   it("daily quota accumulates per ip and resets next day", () => {
     let t = Date.UTC(2026, 11, 20, 1, 0, 0);

@@ -2,7 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import type { ChatCompletionMessageParam } from "openai/resources";
 import nodesJson from "@/data/svt-diff/nodes.json";
 import examplesJson from "@/data/svt-diff/examples.json";
+import kbJson from "@/data/svt-diff/kb.json";
 import type { SvtNode, SvtExample } from "@/lib/svt-diff";
+import type { KbSection } from "@/lib/svt-diff-retrieval";
 import { validateAskRequest, createDailyQuota, runAsk, ASK_DAILY_LIMIT } from "@/lib/svt-diff-ask";
 import { checkRateLimit } from "@/lib/rate-limit";
 
@@ -11,6 +13,7 @@ export const runtime = "nodejs";
 
 const nodes = nodesJson as unknown as SvtNode[];
 const examples = examplesJson as unknown as SvtExample[];
+const kb = kbJson as unknown as KbSection[];
 const quota = createDailyQuota(ASK_DAILY_LIMIT);
 
 function getIp(request: NextRequest): string {
@@ -51,6 +54,7 @@ export async function POST(request: NextRequest) {
       });
       return r.choices[0]?.message?.content || "";
     },
+    kb,
   });
 
   if (result.status === 200) {

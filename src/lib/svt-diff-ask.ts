@@ -3,6 +3,14 @@
  * 纯逻辑，无外部依赖，方便单测；DeepSeek 调用在 app/api/svt-diff/ask/route.ts。
  */
 import type { SvtExample, SvtNode } from "./svt-diff";
+import {
+  buildRetrievalCorpus,
+  createRetriever,
+  truncateSnippet,
+  type KbSection,
+  type RetrievalHit,
+  type SvtRetriever,
+} from "./svt-diff-retrieval";
 
 export type AskScope = "node" | "example" | "free";
 export type AskMessage = { role: "user" | "assistant"; content: string };
@@ -26,6 +34,17 @@ const SYSTEM_PROMPT_BASE =
   "你是心脏电生理教学助手，用简体中文回答，结论先行、分点、尽量不超过 300 字（用户要求展开除外）。" +
   "不编造数字或文献；不评价具体真实患者的诊疗决策。";
 const MATERIAL_RULE = "基于下面给出的材料推理，材料没写到的就说材料未提及。";
+const RETRIEVAL_RULE =
+  "下面还有从本站资料库（例子库、决策节点、Josephson 电生理教材知识库）按问题关键词检索到的相关条目，" +
+  "请优先据此回答；引用时注明条目给出的例子编号或教材章节出处。" +
+  "检索条目没有覆盖的内容，可补充你的一般知识，但要说明不是来自本站资料；不要编造文献。";
+const RETRIEVAL_TOP_K = 6;
+const RETRIEVAL_SNIPPET_CHARS = 600;
+
+const retrieverCache = new WeakMap<
+  SvtNode[],
+  { examples: SvtExample[]; kb: KbSection[]; retriever: SvtRetriever }
+>();
 
 function readString(v: unknown): string {
   return typeof v === "string" ? v : "";
@@ -105,6 +124,7 @@ function describeExample(e: SvtExample): string {
   const opts = e.options.map((o, i) => `${"ABCD"[i]}. ${o}`).join("\n");
   return [
     "【当前例子上文】" + e.title_zh,
+    "文献出处：" + e.source.citation + (e.source.doi ? `（doi:${e.source.doi}）` : ""),
     "题干：" + e.stem,
     "问题：" + e.question,
     "选项：\n" + opts,
@@ -114,11 +134,68 @@ function describeExample(e: SvtExample): string {
   ].join("\n");
 }
 
-export function buildAskMessages(req: AskRequest, ctx: AskContext): AskRoleMessage[] {
+export function getSvtRetriever(
+  nodes: SvtNode[],
+  examples: SvtExample[],
+  kb: KbSection[] = []
+): SvtRetriever {
+  const cached = retrieverCache.get(nodes);
+  if (cached && cached.examples === examples && cached.kb === kb) return cached.retriever;
+  const retriever = createRetriever(buildRetrievalCorpus(nodes, examples, kb));
+  retrieverCache.set(nodes, { examples, kb, retriever });
+  return retriever;
+}
+
+function buildRetrievalQuery(req: AskRequest, ctx: AskContext): string {
+  if (ctx.node) return `${ctx.node.title} ${req.question}`;
+  if (ctx.example) return `${ctx.example.title_zh} ${req.question}`;
+  const lastUser = [...(req.history || [])].reverse().find((h) => h.role === "user");
+  return lastUser ? `${lastUser.content} ${req.question}` : req.question;
+}
+
+/** 按问题检索站内资料（节点/例子/Josephson 知识库），排除当前对象本身 */
+export function retrieveForAsk(
+  req: AskRequest,
+  ctx: AskContext,
+  nodes: SvtNode[],
+  examples: SvtExample[],
+  kb: KbSection[] = []
+): RetrievalHit[] {
+  const excludeIds: string[] = [];
+  if (ctx.node) excludeIds.push(`node:${ctx.node.id}`);
+  if (ctx.example) excludeIds.push(`example:${ctx.example.id}`);
+  try {
+    return getSvtRetriever(nodes, examples, kb).search(buildRetrievalQuery(req, ctx), {
+      topK: RETRIEVAL_TOP_K,
+      excludeIds,
+    });
+  } catch {
+    return [];
+  }
+}
+
+export function formatRetrievedHits(hits: RetrievalHit[], maxChars = RETRIEVAL_SNIPPET_CHARS): string {
+  const lines = hits.map(({ doc }) => {
+    let header: string;
+    if (doc.kind === "example") header = `[例子 ${doc.refId}｜${doc.title}｜出处：${doc.source}]`;
+    else if (doc.kind === "node") header = `[节点 ${doc.refId}｜${doc.title}]`;
+    else header = `[Josephson 7e 知识库｜${doc.source}]`;
+    return `${header}\n${truncateSnippet(doc.text, maxChars)}`;
+  });
+  return "【站内资料检索结果（按相关度排序）】\n" + lines.join("\n\n");
+}
+
+export function buildAskMessages(
+  req: AskRequest,
+  ctx: AskContext,
+  hits: RetrievalHit[] = []
+): AskRoleMessage[] {
   const hasContext = Boolean(ctx.node || ctx.example);
   const parts = [hasContext ? `${SYSTEM_PROMPT_BASE}${MATERIAL_RULE}` : SYSTEM_PROMPT_BASE];
+  if (hits.length > 0) parts.push(RETRIEVAL_RULE);
   if (ctx.node) parts.push(describeNode(ctx.node));
   if (ctx.example) parts.push(describeExample(ctx.example));
+  if (hits.length > 0) parts.push(formatRetrievedHits(hits));
   const messages: AskRoleMessage[] = [{ role: "system", content: parts.join("\n\n") }];
   for (const h of req.history || []) messages.push({ role: h.role, content: h.content });
   messages.push({ role: "user", content: req.question });
@@ -147,7 +224,7 @@ export async function runAsk(
   req: unknown,
   nodes: SvtNode[],
   examples: SvtExample[],
-  deps: { ask: (messages: AskRoleMessage[]) => Promise<string> }
+  deps: { ask: (messages: AskRoleMessage[]) => Promise<string>; kb?: KbSection[] }
 ): Promise<
   { status: 200; answer: string } | { status: 400 | 503; error: string }
 > {
@@ -155,7 +232,8 @@ export async function runAsk(
   if (!v.ok) return { status: 400, error: v.error };
   const r = resolveAskContext(v.value, nodes, examples);
   if (!r.ok) return { status: 400, error: r.error };
-  const messages = buildAskMessages(v.value, r.ctx);
+  const hits = retrieveForAsk(v.value, r.ctx, nodes, examples, deps.kb || []);
+  const messages = buildAskMessages(v.value, r.ctx, hits);
   try {
     const answer = (await deps.ask(messages)).trim();
     if (!answer) return { status: 503, error: "AI 暂不可用，请稍后再试" };
