@@ -8,6 +8,7 @@ export type FlowMapProps = {
   currentId: string;
   onNavigate: (nodeId: string) => void;
   onOpenExamples: (nodeId: string) => void;
+  onOpenExample: (exampleId: string) => void;
   onAskAI: (nodeId: string) => void;
 };
 
@@ -36,7 +37,7 @@ function Section({ title, items, icon }: { title: string; items: string[]; icon:
   );
 }
 
-export default function FlowMap({ nodes, examples, currentId, onNavigate, onOpenExamples, onAskAI }: FlowMapProps) {
+export default function FlowMap({ nodes, examples, currentId, onNavigate, onOpenExamples, onOpenExample, onAskAI }: FlowMapProps) {
   const current = nodes.find((n) => n.id === currentId) || nodes[0];
   if (!current) return null;
 
@@ -141,7 +142,7 @@ export default function FlowMap({ nodes, examples, currentId, onNavigate, onOpen
             {exs.slice(0, 5).map((e) => (
               <button
                 key={e.id}
-                onClick={() => onOpenExamples(current.id)}
+                onClick={() => onOpenExample(e.id)}
                 className="w-full text-left text-sm px-3 py-2 rounded-lg border border-[#E8ECF0] dark:border-slate-700 hover:border-[#1B4F8A] dark:hover:border-blue-400 text-[#3D5166] dark:text-slate-300 transition-colors"
               >
                 {e.title_zh}

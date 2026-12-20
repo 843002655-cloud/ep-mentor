@@ -69,6 +69,13 @@ function Inner() {
     syncUrl({ tab: "examples", node: nodeId, ex: id });
   };
 
+  const openExample = (id: string) => {
+    setExampleNodeFilter(null);
+    setExId(id);
+    setTab("examples");
+    syncUrl({ tab: "examples", node: nodeId, ex: id });
+  };
+
   const askNode = (id: string) => {
     const n = nodes.find((x) => x.id === id);
     setAskTarget({ scope: "node", nodeId: id, title: n?.title || id });
@@ -115,6 +122,7 @@ function Inner() {
               syncUrl({ tab: "map", node: id, ex: exId });
             }}
             onOpenExamples={openExamplesForNode}
+            onOpenExample={openExample}
             onAskAI={askNode}
           />
         )}
