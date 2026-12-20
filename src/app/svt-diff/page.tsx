@@ -170,11 +170,6 @@ function Inner() {
             initialNodeFilter={exampleNodeFilter || filterParam}
             onSelect={selectExample}
             onBack={backNodeId ? () => backToOriginNode(backNodeId) : undefined}
-            backLabel={
-              backNodeId
-                ? `决策地图 · ${nodes.find((n) => n.id === backNodeId)?.title || backNodeId}`
-                : undefined
-            }
             onAskAI={askExample}
             onGoNode={goNode}
           />

@@ -10,7 +10,6 @@ export type ExampleLibraryProps = {
   initialNodeFilter?: string | null;
   onSelect: (id: string | null) => void;
   onBack?: () => void;
-  backLabel?: string;
   onAskAI: (exampleId: string) => void;
   onGoNode: (nodeId: string) => void;
 };
@@ -29,7 +28,6 @@ export default function ExampleLibrary({
   initialNodeFilter,
   onSelect,
   onBack,
-  backLabel,
   onAskAI,
   onGoNode,
 }: ExampleLibraryProps) {
@@ -68,7 +66,7 @@ export default function ExampleLibrary({
                 onClick={onBack}
                 className="text-sm px-3 py-1.5 rounded-lg bg-[#1B4F8A] text-white hover:bg-[#154070]"
               >
-                ← 返回上一页{backLabel ? `：${backLabel}` : ""}
+                ← 返回上一步
               </button>
             ) : (
               <button
@@ -141,7 +139,7 @@ export default function ExampleLibrary({
                     onClick={onBack}
                     className="text-sm px-3 py-1.5 rounded-lg border border-[#1B4F8A] text-[#1B4F8A] dark:border-blue-400 dark:text-blue-400 hover:bg-[#EBF2FA] dark:hover:bg-slate-700 transition-colors"
                   >
-                    ← 返回上一步：{backLabel || "决策地图"}
+                    ← 返回上一步
                   </button>
                 )}
               </div>
@@ -181,7 +179,7 @@ export default function ExampleLibrary({
                   onClick={onBack}
                   className="text-sm px-3 py-1.5 rounded-lg border border-[#C5D3E0] dark:border-slate-600 text-[#3D5166] dark:text-slate-300 hover:border-[#1B4F8A]"
                 >
-                  ← 返回上一步：{backLabel || "决策地图"}
+                  ← 返回上一步
                 </button>
               )}
               {selected.tags.nodes.map((nid) => (
