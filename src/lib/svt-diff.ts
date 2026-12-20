@@ -43,13 +43,35 @@ export type SvtNode = {
 
 export type SvtExampleKind = "mechanism" | "case" | "review_point" | "background";
 
+export type SvtFigureQuiz = {
+  question: string;
+  options: string[];
+  answerIndex: number;
+  explanation: string[];
+  takeaway: string;
+};
+
+export type SvtFigureImage = { src: string; w?: number; h?: number };
+
+/** 例子里的一张原文图：展示 + 中文图注/解读 + 随图一题 */
+export type SvtFigure = {
+  key: string; // "fig1"… 同一例子内唯一
+  label: string; // "Figure 1" / "Figure S2" / "未标注图"
+  src: string; // 第一张图的 webp 路径（列表缩略图/兼容用）
+  images?: SvtFigureImage[]; // 多面板时列出全部图；缺省即 [src]
+  caption_zh?: string;
+  note_zh?: string[];
+  caption_orig?: string;
+  quiz?: SvtFigureQuiz;
+};
+
 export type SvtExample = {
   id: string;
   kind: SvtExampleKind;
   title_zh: string;
   source: { citation: string; doi?: string; files: string[] };
   tags: { nodes: string[]; traps: string[] };
-  figures: { src: string; label: string; caption_zh?: string }[];
+  figures: SvtFigure[];
   stem: string;
   question: string;
   options: string[];
@@ -212,12 +234,48 @@ export function validateExamples(examples: SvtExample[], nodes: SvtNode[]): stri
     if (!Array.isArray(e.figures)) {
       errors.push(`${tag}: figures must be an array`);
     } else {
-      // 允许 figures 为空（P1 有极少数文献无可抽取的图），但非空时每张都要合法
+      // 允许 figures 为空（少数文献没有图 / background 例子），但非空时每张图都要完整
+      const figKeys = new Set<string>();
       e.figures.forEach((f, k) => {
-        if (!f || typeof f !== "object" || !isNonEmptyString(f.src) || !f.src.startsWith("/svt-diff/")) {
-          errors.push(`${tag}: figure[${k}] src must start with /svt-diff/`);
+        const ftag = `${tag}: figure[${k}]`;
+        if (!f || typeof f !== "object") {
+          errors.push(`${ftag} not an object`);
+          return;
         }
-        if (!f || !isNonEmptyString(f.label)) errors.push(`${tag}: figure[${k}] label required`);
+        if (!isNonEmptyString(f.key) || !/^fig\d+$/.test(f.key)) errors.push(`${ftag} invalid key`);
+        else if (figKeys.has(f.key)) errors.push(`${ftag} duplicate key ${f.key}`);
+        else figKeys.add(f.key);
+        if (!isNonEmptyString(f.src) || !f.src.startsWith("/svt-diff/")) errors.push(`${ftag} src must start with /svt-diff/`);
+        if (!isNonEmptyString(f.label)) errors.push(`${ftag} label required`);
+        if (f.images !== undefined) {
+          if (!Array.isArray(f.images) || f.images.length === 0) errors.push(`${ftag} images must be non-empty array`);
+          else
+            f.images.forEach((im, j) => {
+              if (!im || !isNonEmptyString(im.src) || !im.src.startsWith("/svt-diff/")) {
+                errors.push(`${ftag} images[${j}] src must start with /svt-diff/`);
+              }
+            });
+        }
+        if (!isNonEmptyString(f.caption_zh)) errors.push(`${ftag} caption_zh required`);
+        if (!isNonEmptyStringArray(f.note_zh)) errors.push(`${ftag} note_zh required`);
+        const q = f.quiz;
+        if (!q || typeof q !== "object") {
+          errors.push(`${ftag} quiz required`);
+        } else {
+          if (!isNonEmptyString(q.question)) errors.push(`${ftag} quiz.question required`);
+          if (!Array.isArray(q.options) || q.options.length !== 4) {
+            errors.push(`${ftag} quiz.options must have exactly 4 items`);
+          } else {
+            const trimmed = q.options.map((o) => (typeof o === "string" ? o.trim() : ""));
+            if (trimmed.some((o) => o.length === 0)) errors.push(`${ftag} quiz.options must be non-empty`);
+            if (new Set(trimmed).size !== trimmed.length) errors.push(`${ftag} quiz.options must be distinct`);
+          }
+          if (!Number.isInteger(q.answerIndex) || q.answerIndex < 0 || q.answerIndex > 3) {
+            errors.push(`${ftag} quiz.answerIndex must be integer 0-3`);
+          }
+          if (!isNonEmptyStringArray(q.explanation)) errors.push(`${ftag} quiz.explanation required`);
+          if (!isNonEmptyString(q.takeaway)) errors.push(`${ftag} quiz.takeaway required`);
+        }
       });
     }
 
@@ -259,12 +317,69 @@ export function filterExamples(
   });
 }
 
+export type SvtQuestionKind = "figure" | "summary";
+
+/** 练习题：每个例子 = 若干「随图题」+ 1 道「综合题」 */
+export type SvtQuestion = {
+  id: string; // 图题 "e001#fig2"；综合题 "e001"
+  exampleId: string;
+  kind: SvtQuestionKind;
+  figureKey?: string;
+  figureLabel?: string;
+  prompt: string;
+  options: string[];
+  answerIndex: number;
+  explanation: string[];
+  takeaway: string;
+};
+
+export function figureQuestionId(exampleId: string, figureKey: string): string {
+  return `${exampleId}#${figureKey}`;
+}
+
+export function exampleQuestions(e: SvtExample): SvtQuestion[] {
+  const out: SvtQuestion[] = [];
+  for (const f of e.figures || []) {
+    if (!f.quiz) continue;
+    out.push({
+      id: figureQuestionId(e.id, f.key),
+      exampleId: e.id,
+      kind: "figure",
+      figureKey: f.key,
+      figureLabel: f.label,
+      prompt: f.quiz.question,
+      options: f.quiz.options,
+      answerIndex: f.quiz.answerIndex,
+      explanation: f.quiz.explanation,
+      takeaway: f.quiz.takeaway,
+    });
+  }
+  out.push({
+    id: e.id,
+    exampleId: e.id,
+    kind: "summary",
+    prompt: e.question,
+    options: e.options,
+    answerIndex: e.answerIndex,
+    explanation: e.explanation,
+    takeaway: e.takeaway,
+  });
+  return out;
+}
+
+/** 练习题库：默认跳过 background 例子；顺序为例子顺序（每例：先各图题、后综合题） */
+export function allQuestions(examples: SvtExample[], includeBackground = false): SvtQuestion[] {
+  return examples.filter((e) => includeBackground || e.kind !== "background").flatMap(exampleQuestions);
+}
+
 export function initialPracticeQueue(
   examples: SvtExample[],
   initialExampleId?: string | null
 ): string[] | null {
   if (!initialExampleId) return null;
-  return examples.some((e) => e.id === initialExampleId) ? [initialExampleId] : null;
+  const ex = examples.find((e) => e.id === initialExampleId);
+  if (!ex) return null;
+  return exampleQuestions(ex).map((q) => q.id);
 }
 
 export function emptyProgress(): QuizProgress {
@@ -292,7 +407,7 @@ export function parseProgress(raw: string | null): QuizProgress {
     if (
       !d ||
       typeof d !== "object" ||
-      d.version !== 1 ||
+      (d.version !== 1 && d.version !== 2) ||
       typeof d.answered !== "object" ||
       d.answered === null ||
       Array.isArray(d.answered) ||

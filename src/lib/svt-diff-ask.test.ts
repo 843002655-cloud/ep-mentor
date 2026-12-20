@@ -28,7 +28,22 @@ const ex: SvtExample = {
   title_zh: "His 旁起搏的假性旁路反应",
   source: { citation: "Author A. J Test Electrophysiol. 2025;1:1-2.", files: ["a.pdf"] },
   tags: { nodes: ["lab.vop"], traps: [] },
-  figures: [{ src: "/svt-diff/e001/fig1.webp", label: "F1" }],
+  figures: [
+    {
+      key: "fig1",
+      label: "F1",
+      src: "/svt-diff/e001/fig1.webp",
+      caption_zh: "示例图注",
+      note_zh: ["示例解读"],
+      quiz: {
+        question: "图题？",
+        options: ["A", "B", "C", "D"],
+        answerIndex: 0,
+        explanation: ["图题解析"],
+        takeaway: "图题要点",
+      },
+    },
+  ],
   stem: "题干内容 His 旁起搏 QRS 不变窄但 SA 缩短",
   question: "机制？",
   options: ["A", "B", "C", "D"],

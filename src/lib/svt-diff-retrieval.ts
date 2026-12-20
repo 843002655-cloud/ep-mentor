@@ -98,6 +98,11 @@ export function buildRetrievalCorpus(
       `要点：${e.takeaway}`,
       `问题：${e.question}`,
       ...(e.explanation || []),
+      ...(e.figures || []).flatMap((f) => [
+        `${f.label}：${f.caption_zh || ""}`,
+        ...(f.note_zh || []),
+        ...(f.quiz ? [`随图题：${f.quiz.question} ${f.quiz.options.join(" / ")} 答案：${f.quiz.options[f.quiz.answerIndex]} ${f.quiz.takeaway}`] : []),
+      ]),
       `文献出处：${e.source.citation}`,
     ];
     docs.push({

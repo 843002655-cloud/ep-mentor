@@ -62,6 +62,25 @@ describe("svt-diff data", () => {
     for (const e of examples) {
       for (const f of e.figures) {
         assert.ok(fs.existsSync(path.join(process.cwd(), "public", f.src)), `missing ${f.src}`);
+        for (const im of f.images || []) {
+          assert.ok(fs.existsSync(path.join(process.cwd(), "public", im.src)), `missing ${im.src}`);
+        }
+      }
+    }
+  });
+  it("multi-figure coverage: most examples carry >=2 figures and every figure has caption, notes and a quiz", () => {
+    const withFigs = examples.filter((e) => e.figures.length > 0);
+    const totalFigs = examples.reduce((a, e) => a + e.figures.length, 0);
+    assert.ok(withFigs.length >= 200, `only ${withFigs.length} examples with figures`);
+    assert.ok(totalFigs >= 800, `only ${totalFigs} figures total`);
+    const multi = examples.filter((e) => e.figures.length >= 2).length;
+    assert.ok(multi >= 150, `only ${multi} examples with >=2 figures`);
+    for (const e of examples) {
+      for (const f of e.figures) {
+        assert.ok(f.caption_zh && f.caption_zh.length > 0, `${e.id}/${f.key} caption`);
+        assert.ok(f.note_zh && f.note_zh.length > 0, `${e.id}/${f.key} notes`);
+        assert.ok(f.quiz && f.quiz.options.length === 4, `${e.id}/${f.key} quiz`);
+        assert.ok(f.images && f.images.length >= 1, `${e.id}/${f.key} images`);
       }
     }
   });

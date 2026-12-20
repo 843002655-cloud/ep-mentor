@@ -131,6 +131,21 @@ function describeExample(e: SvtExample): string {
     "正确答案：" + "ABCD"[e.answerIndex] + ". " + e.options[e.answerIndex],
     "解析：\n" + e.explanation.map((s) => `- ${s}`).join("\n"),
     "一句话要点：" + e.takeaway,
+    ...(e.figures && e.figures.length > 0
+      ? [
+          "文献图片：",
+          ...e.figures.map((f) => {
+            const lines = [`- ${f.label}｜中文图注：${f.caption_zh || ""}`];
+            if (f.note_zh && f.note_zh.length > 0) lines.push(`  解读：${f.note_zh.join("；")}`);
+            if (f.quiz) {
+              lines.push(
+                `  随图题：${f.quiz.question}｜答案：${"ABCD"[f.quiz.answerIndex]}. ${f.quiz.options[f.quiz.answerIndex]}｜要点：${f.quiz.takeaway}`
+              );
+            }
+            return lines.join("\n");
+          }),
+        ]
+      : []),
   ].join("\n");
 }
 
