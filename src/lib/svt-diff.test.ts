@@ -8,6 +8,7 @@ import {
   emptyProgress,
   recordAnswer,
   parseProgress,
+  initialPracticeQueue,
   type SvtNode,
   type SvtExample,
 } from "./svt-diff";
@@ -91,5 +92,11 @@ describe("svt-diff helpers", () => {
     assert.deepEqual(parseProgress(JSON.stringify({ answered: {} })), emptyProgress());
     const ok = parseProgress(JSON.stringify({ version: 1, answered: { e001: { chosen: 1, correct: true } }, wrong: [] }));
     assert.equal(ok.answered.e001.chosen, 1);
+  });
+  it("initialPracticeQueue deep-links a single example, else null", () => {
+    assert.deepEqual(initialPracticeQueue([ex], "e001"), ["e001"]);
+    assert.equal(initialPracticeQueue([ex], "e999"), null);
+    assert.equal(initialPracticeQueue([ex], null), null);
+    assert.equal(initialPracticeQueue([ex], undefined), null);
   });
 });

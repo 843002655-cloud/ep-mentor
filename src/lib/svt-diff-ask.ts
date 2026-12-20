@@ -24,8 +24,8 @@ const SCOPES: AskScope[] = ["node", "example", "free"];
 
 const SYSTEM_PROMPT_BASE =
   "你是心脏电生理教学助手，用简体中文回答，结论先行、分点、尽量不超过 300 字（用户要求展开除外）。" +
-  "基于下面给出的材料推理，不编造数字或文献；材料没写到的就说材料未提及。" +
-  "不评价具体真实患者的诊疗决策。";
+  "不编造数字或文献；不评价具体真实患者的诊疗决策。";
+const MATERIAL_RULE = "基于下面给出的材料推理，材料没写到的就说材料未提及。";
 
 function readString(v: unknown): string {
   return typeof v === "string" ? v : "";
@@ -112,7 +112,8 @@ function describeExample(e: SvtExample): string {
 }
 
 export function buildAskMessages(req: AskRequest, ctx: AskContext): AskRoleMessage[] {
-  const parts = [SYSTEM_PROMPT_BASE];
+  const hasContext = Boolean(ctx.node || ctx.example);
+  const parts = [hasContext ? `${SYSTEM_PROMPT_BASE}${MATERIAL_RULE}` : SYSTEM_PROMPT_BASE];
   if (ctx.node) parts.push(describeNode(ctx.node));
   if (ctx.example) parts.push(describeExample(ctx.example));
   const messages: AskRoleMessage[] = [{ role: "system", content: parts.join("\n\n") }];

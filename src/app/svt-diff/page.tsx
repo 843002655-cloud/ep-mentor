@@ -44,14 +44,17 @@ function Inner() {
   };
 
   const switchTab = (t: Tab) => {
+    const keepEx = t === "examples" ? exId : null;
+    if (t !== "examples") setExId(null);
     setTab(t);
-    syncUrl({ tab: t, node: nodeId, ex: exId });
+    syncUrl({ tab: t, node: nodeId, ex: keepEx });
   };
 
   const goNode = (id: string) => {
     setNodeId(id);
+    setExId(null);
     setTab("map");
-    syncUrl({ tab: "map", node: id, ex: exId });
+    syncUrl({ tab: "map", node: id, ex: null });
   };
 
   const openExamplesForNode = (id: string) => {
@@ -129,7 +132,13 @@ function Inner() {
         )}
 
         {tab === "practice" && (
-          <QuizRunner examples={examples} nodes={nodes} onAskAI={askExample} onGoNode={goNode} />
+          <QuizRunner
+            examples={examples}
+            nodes={nodes}
+            initialExampleId={exId}
+            onAskAI={askExample}
+            onGoNode={goNode}
+          />
         )}
       </div>
 

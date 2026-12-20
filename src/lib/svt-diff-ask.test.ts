@@ -65,6 +65,11 @@ describe("svt-diff ask", () => {
     assert.ok(msgs.some((m) => m.role === "user" && m.content.includes("为什么不是旁路")));
     assert.ok(msgs.some((m) => m.content === "上一个问题"));
   });
+  it("free-scope system prompt does not assume attached material", () => {
+    const msgs = buildAskMessages({ scope: "free", question: "q" }, {});
+    assert.ok(!msgs[0].content.includes("材料未提及"));
+    assert.ok(!msgs[0].content.includes("下面给出的材料"));
+  });
   it("daily quota accumulates per ip and resets next day", () => {
     let t = Date.UTC(2026, 11, 20, 1, 0, 0);
     const q = createDailyQuota(2, () => t);

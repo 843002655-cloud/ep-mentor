@@ -181,6 +181,14 @@ export function filterExamples(
   });
 }
 
+export function initialPracticeQueue(
+  examples: SvtExample[],
+  initialExampleId?: string | null
+): string[] | null {
+  if (!initialExampleId) return null;
+  return examples.some((e) => e.id === initialExampleId) ? [initialExampleId] : null;
+}
+
 export function emptyProgress(): QuizProgress {
   return { answered: {}, wrong: [] };
 }

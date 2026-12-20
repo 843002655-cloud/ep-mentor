@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   emptyProgress,
+  initialPracticeQueue,
   parseProgress,
   recordAnswer,
   type QuizProgress,
@@ -15,6 +16,7 @@ const STORAGE_KEY = "svtdiff.progress.v1";
 export type QuizRunnerProps = {
   examples: SvtExample[];
   nodes: SvtNode[];
+  initialExampleId?: string | null;
   onAskAI: (exampleId: string) => void;
   onGoNode: (nodeId: string) => void;
 };
@@ -30,13 +32,14 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-export default function QuizRunner({ examples, nodes, onAskAI, onGoNode }: QuizRunnerProps) {
+export default function QuizRunner({ examples, nodes, initialExampleId, onAskAI, onGoNode }: QuizRunnerProps) {
   const [progress, setProgress] = useState<QuizProgress>(emptyProgress);
   const [loaded, setLoaded] = useState(false);
-  const [queue, setQueue] = useState<string[]>([]);
+  const deepLinkQueue = initialPracticeQueue(examples, initialExampleId);
+  const [queue, setQueue] = useState<string[]>(deepLinkQueue || []);
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
-  const [mode, setMode] = useState<Mode | null>(null);
+  const [mode, setMode] = useState<Mode | null>(deepLinkQueue ? "sequential" : null);
 
   useEffect(() => {
     let raw: string | null = null;
