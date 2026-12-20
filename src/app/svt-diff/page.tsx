@@ -33,23 +33,32 @@ function Inner() {
   const [nodeId, setNodeId] = useState(sp.get("node") || nodes[0].id);
   const [exId, setExId] = useState<string | null>(sp.get("ex"));
   const [exampleNodeFilter, setExampleNodeFilter] = useState<string | null>(null);
-  const [exampleOrigin, setExampleOrigin] = useState<{ nodeId: string } | null>(null);
   const [askTarget, setAskTarget] = useState<AskTarget | null>(null);
 
-  const syncUrl = (next: { tab: Tab; node?: string; ex?: string | null }) => {
+  // 从决策地图节点点进例子时把来源节点写进 URL（?from=nodeId），这样刷新/重载后仍能"返回节点"
+  const fromParam = sp.get("from");
+  const backNodeId = fromParam && nodes.some((n) => n.id === fromParam) ? fromParam : null;
+  const filterParam = sp.get("filter");
+
+  const syncUrl = (next: {
+    tab: Tab;
+    node?: string;
+    ex?: string | null;
+    from?: string | null;
+    filter?: string | null;
+  }) => {
     const params = new URLSearchParams();
     params.set("tab", next.tab);
     if (next.tab === "map" && (next.node || nodeId)) params.set("node", next.node || nodeId);
+    if (next.tab === "examples" && next.filter) params.set("filter", next.filter);
     if (next.tab === "examples" && next.ex) params.set("ex", next.ex);
+    if (next.tab === "examples" && next.ex && next.from) params.set("from", next.from);
     router.replace(`/svt-diff?${params.toString()}`, { scroll: false });
   };
 
   const switchTab = (t: Tab) => {
     const keepEx = t === "examples" ? exId : null;
-    if (t !== "examples") {
-      setExId(null);
-      setExampleOrigin(null);
-    }
+    if (t !== "examples") setExId(null);
     setTab(t);
     syncUrl({ tab: t, node: nodeId, ex: keepEx });
   };
@@ -65,27 +74,22 @@ function Inner() {
     setExampleNodeFilter(id);
     setExId(null);
     setTab("examples");
-    syncUrl({ tab: "examples", node: nodeId, ex: null });
+    syncUrl({ tab: "examples", node: nodeId, ex: null, filter: id });
   };
 
   const selectExample = (id: string | null) => {
-    setExampleOrigin(null);
     setExId(id);
     syncUrl({ tab: "examples", node: nodeId, ex: id });
   };
 
   const openExample = (id: string) => {
     setExampleNodeFilter(null);
-    setExampleOrigin({ nodeId });
     setExId(id);
     setTab("examples");
-    syncUrl({ tab: "examples", node: nodeId, ex: id });
+    syncUrl({ tab: "examples", node: nodeId, ex: id, from: nodeId });
   };
 
-  const backToOriginNode = () => {
-    if (!exampleOrigin) return;
-    const targetNode = exampleOrigin.nodeId;
-    setExampleOrigin(null);
+  const backToOriginNode = (targetNode: string) => {
     setExId(null);
     setNodeId(targetNode);
     setTab("map");
@@ -148,12 +152,12 @@ function Inner() {
             examples={examples}
             nodes={nodes}
             selectedId={exId}
-            initialNodeFilter={exampleNodeFilter}
+            initialNodeFilter={exampleNodeFilter || filterParam}
             onSelect={selectExample}
-            onBack={exampleOrigin ? backToOriginNode : undefined}
+            onBack={backNodeId ? () => backToOriginNode(backNodeId) : undefined}
             backLabel={
-              exampleOrigin
-                ? `决策地图 · ${nodes.find((n) => n.id === exampleOrigin.nodeId)?.title || exampleOrigin.nodeId}`
+              backNodeId
+                ? `决策地图 · ${nodes.find((n) => n.id === backNodeId)?.title || backNodeId}`
                 : undefined
             }
             onAskAI={askExample}
