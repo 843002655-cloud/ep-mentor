@@ -129,12 +129,22 @@ export default function ExampleLibrary({
             </ol>
 
             {!showAnswer ? (
-              <button
-                onClick={() => setShowAnswer(true)}
-                className="text-sm px-4 py-2 rounded-lg bg-[#1B4F8A] text-white hover:bg-[#154070] transition-colors"
-              >
-                显示答案
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={() => setShowAnswer(true)}
+                  className="text-sm px-4 py-2 rounded-lg bg-[#1B4F8A] text-white hover:bg-[#154070] transition-colors"
+                >
+                  显示答案
+                </button>
+                {onBack && (
+                  <button
+                    onClick={onBack}
+                    className="text-sm px-3 py-1.5 rounded-lg border border-[#1B4F8A] text-[#1B4F8A] dark:border-blue-400 dark:text-blue-400 hover:bg-[#EBF2FA] dark:hover:bg-slate-700 transition-colors"
+                  >
+                    ← 返回上一步：{backLabel || "决策地图"}
+                  </button>
+                )}
+              </div>
             ) : (
               <div className="space-y-3 pt-2">
                 <div>
@@ -166,6 +176,14 @@ export default function ExampleLibrary({
               >
                 🤖 问 AI 为什么
               </button>
+              {onBack && (
+                <button
+                  onClick={onBack}
+                  className="text-sm px-3 py-1.5 rounded-lg border border-[#C5D3E0] dark:border-slate-600 text-[#3D5166] dark:text-slate-300 hover:border-[#1B4F8A]"
+                >
+                  ← 返回上一步：{backLabel || "决策地图"}
+                </button>
+              )}
               {selected.tags.nodes.map((nid) => (
                 <button
                   key={nid}
