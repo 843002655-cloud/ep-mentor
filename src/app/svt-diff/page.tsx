@@ -46,6 +46,7 @@ function Inner() {
     ex?: string | null;
     from?: string | null;
     filter?: string | null;
+    push?: boolean;
   }) => {
     const params = new URLSearchParams();
     params.set("tab", next.tab);
@@ -53,7 +54,9 @@ function Inner() {
     if (next.tab === "examples" && next.filter) params.set("filter", next.filter);
     if (next.tab === "examples" && next.ex) params.set("ex", next.ex);
     if (next.tab === "examples" && next.ex && next.from) params.set("from", next.from);
-    router.replace(`/svt-diff?${params.toString()}`, { scroll: false });
+    const url = `/svt-diff?${params.toString()}`;
+    if (next.push) router.push(url, { scroll: false });
+    else router.replace(url, { scroll: false });
   };
 
   const switchTab = (t: Tab) => {
@@ -86,7 +89,7 @@ function Inner() {
     setExampleNodeFilter(null);
     setExId(id);
     setTab("examples");
-    syncUrl({ tab: "examples", node: nodeId, ex: id, from: nodeId });
+    syncUrl({ tab: "examples", node: nodeId, ex: id, from: nodeId, push: true });
   };
 
   const backToOriginNode = (targetNode: string) => {
