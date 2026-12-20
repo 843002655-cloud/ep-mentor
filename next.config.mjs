@@ -69,6 +69,16 @@ const nextConfig = {
           },
         ],
       },
+      {
+        // 室上速鉴别页更新频繁：页面 HTML 不走浏览器缓存，避免部署后仍看到旧版
+        source: "/svt-diff",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+        ],
+      },
     ];
   },
 };
